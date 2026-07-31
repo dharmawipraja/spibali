@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/700.css';
+@import '@fontsource/roboto/900.css';
+@import '@fontsource/roboto-slab/700.css';
+
+@theme {
+  --color-navy: #05376c;
+  --color-orange: #e57930;
+  --color-blue-bright: #4296ff;
+  --color-body: #7a7a7a;
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Roboto Slab', ui-serif, serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply font-sans text-body; }
+h1, h2, h3, h4 { @apply font-heading text-navy; }

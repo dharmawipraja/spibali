@@ -1,0 +1,17 @@
+{
+  "order": 1,
+  "name": "SPINERS Kitchen",
+  "description": "Laboratorium praktikum berstandar international.",
+  "gallery": [
+    "/src/assets/facilities/kitchen-01.jpg",
+    "/src/assets/facilities/kitchen-02.jpg",
+    "/src/assets/facilities/kitchen-03.jpg",
+    "/src/assets/facilities/kitchen-04.jpg",
+    "/src/assets/facilities/kitchen-05.jpg",
+    "/src/assets/facilities/kitchen-06.jpg",
+    "/src/assets/facilities/kitchen-07.jpg",
+    "/src/assets/facilities/kitchen-08.jpg",
+    "/src/assets/facilities/kitchen-09.jpg",
+    "/src/assets/facilities/kitchen-10.jpg"
+  ]
+}

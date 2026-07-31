@@ -1,0 +1,11 @@
+RewriteEngine On
+Redirect 301 /beranda/ https://spibali.id/
+Redirect 301 /beranda https://spibali.id/
+ErrorDocument 404 /404.html
+
+<FilesMatch "\.(js|css|webp|avif|jpg|jpeg|png|svg|woff2|mp4)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.html$">
+  Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>

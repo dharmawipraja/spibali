@@ -1,0 +1,56 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from '../components/Gallery.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const page = (await getEntry('pages', 'lokasi'))!.data;
+const s = (await getEntry('settings', 'site'))!.data;
+const igImagesGlob = import.meta.glob<{ default: ImageMetadata }>('/src/assets/ig/*.{jpg,png}', { eager: true });
+const igImages = Object.entries(igImagesGlob)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, m]) => m.default)
+  .slice(0, 8);
+---
+<BaseLayout title={page.title} description={page.description}>
+  <section class="bg-navy px-4 py-12 text-center text-white"><h1 class="text-3xl md:text-4xl text-white">{page.heroTitle}</h1></section>
+
+  <section class="mx-auto max-w-4xl px-4 py-12"><p>{page.intro}</p></section>
+
+  <section class="px-4 pb-12">
+    <div class="mx-auto max-w-4xl space-y-8">
+      {page.sections.map((sec) => (
+        <div>
+          <h2 class="text-2xl">{sec.heading}</h2>
+          <p class="mt-3 whitespace-pre-line">{sec.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="px-4 pb-12">
+    <div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+      <div class="rounded-lg border border-navy/10 p-6 shadow-sm">
+        <p>{s.address}</p>
+        <div class="mt-4">
+          <MapEmbed query={s.address} label="Kampus SPI" />
+        </div>
+      </div>
+      <div class="rounded-lg border border-navy/10 p-6 shadow-sm">
+        <p>{s.address2}</p>
+        <div class="mt-4">
+          <MapEmbed query={s.address2} label="SPINERS Garden Villa" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 pb-12">
+    <div class="mx-auto max-w-6xl">
+      <Gallery images={igImages} alt="Galeri Kampus SPI Bali" />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

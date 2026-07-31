@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+interface Props { images: ImageMetadata[]; alt: string }
+const { images, alt } = Astro.props;
+---
+<div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+  {images.map((img, i) => <Image src={img} alt={`${alt} ${i + 1}`} width={640} class="aspect-[4/3] w-full rounded-lg object-cover" />)}
+</div>

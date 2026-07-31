@@ -1,0 +1,8 @@
+{
+  "order": 2,
+  "name": "Food and Beverage Service + Bar and Barista",
+  "accreditation": "178/LA-LPK/XI/2018",
+  "description": "Jurusan yang berfokus untuk menghasilkan tenaga kerja profesional pada bidang FnB Service dan Bar dengan posisi pekerjaan seperti Waiter/Waitress, Bartender dan juga Barista. Pembelajaran akan dilaksanakan dari materi dasar hingga materi tingkat lanjut dengan mempelajari materi seperti Sequence of Service, mengenal berbagai jenis bahan minuman alkohol dan non-alkohol serta cara pembuatannya, mengenal berbagai jenis biji kopi dan cara pengolahannya serta mata kuliah pendukung lainnya. Jurusan ini telah terakreditasi dengan nomor akreditasi: 178/LA-LPK/XI/2018",
+  "careers": ["Waiter/Waitress", "Bartender", "Barista"],
+  "image": "/src/assets/major-fb-service.webp"
+}

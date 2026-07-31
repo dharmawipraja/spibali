@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import logo from '../assets/logo-alt.webp';
+import { ROUTES } from '../lib/routes';
+const settings = (await getEntry('settings', 'site'))!.data;
+
+const pageLinks = [
+  { label: 'Home', href: ROUTES.home },
+  { label: 'SPINERS Study Program', href: ROUTES.study },
+  { label: 'SPINERS Career Program', href: ROUTES.career },
+  { label: 'Company Profile', href: ROUTES.sejarah },
+  { label: 'Virtual Campus Tour', href: ROUTES.fasilitas },
+  { label: 'Lokasi & Galeri', href: ROUTES.lokasi },
+];
+
+const socialLinks = [
+  { label: 'LOCATION', href: settings.mapsUrl },
+  { label: 'WHATSAPP', href: `https://wa.me/${settings.whatsapp}` },
+  { label: 'INSTAGRAM', href: settings.instagram },
+  { label: 'FACEBOOK', href: settings.facebook },
+  { label: 'TIK TOK', href: settings.tiktok },
+  { label: 'EMAIL', href: `mailto:${settings.email}` },
+];
+
+const year = 2025;
+---
+<footer class="bg-navy text-white" role="contentinfo">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3">
+    <div>
+      <Image src={logo} alt="Sekolah Perhotelan Internasional" width={240} class="h-16 w-auto" />
+      <address class="mt-4 not-italic leading-relaxed text-white/80">
+        <a href={settings.mapsUrl} target="_blank" rel="noopener" class="block hover:text-orange">{settings.address}</a>
+        <span class="mt-2 block">{settings.phone}</span>
+        <a href={`mailto:${settings.email}`} class="mt-2 block hover:text-orange">{settings.email}</a>
+      </address>
+    </div>
+    <nav aria-label="Tautan halaman">
+      <h2 class="font-heading text-lg text-white">Halaman</h2>
+      <ul class="mt-4 space-y-2">
+        {pageLinks.map((link) => (
+          <li><a href={link.href} class="text-white/80 hover:text-orange">{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <nav aria-label="Tautan sosial">
+      <h2 class="font-heading text-lg text-white">Ikuti Kami</h2>
+      <ul class="mt-4 space-y-2">
+        {socialLinks.map((link) => (
+          <li><a href={link.href} target="_blank" rel="noopener" class="text-white/80 hover:text-orange">{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-sm text-white/70 md:flex-row">
+      <p>&copy; {year} Sekolah Perhotelan Internasional. All rights reserved.</p>
+      <a href="https://www.instagram.com/sirkala.kreatif" target="_blank" rel="noopener" class="hover:text-orange">Designed by Sirkala Kreatif</a>
+    </div>
+  </div>
+</footer>

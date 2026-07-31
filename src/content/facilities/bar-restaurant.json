@@ -1,0 +1,19 @@
+{
+  "order": 2,
+  "name": "SPINERS Bar & Restaurant",
+  "description": "Jurusan yang berfokus untuk menghasilkan tenaga kerja profesional pada bidang FnB Service dan Bar dengan posisi pekerjaan seperti Waiter/Waitress, Bartender dan juga Barista.",
+  "gallery": [
+    "/src/assets/facilities/bar-01.jpg",
+    "/src/assets/facilities/bar-02.jpg",
+    "/src/assets/facilities/bar-03.jpg",
+    "/src/assets/facilities/bar-04.jpg",
+    "/src/assets/facilities/bar-05.jpg",
+    "/src/assets/facilities/bar-06.jpg",
+    "/src/assets/facilities/bar-07.jpg",
+    "/src/assets/facilities/bar-08.jpg",
+    "/src/assets/facilities/bar-09.jpg",
+    "/src/assets/facilities/bar-10.jpg",
+    "/src/assets/facilities/bar-11.jpg",
+    "/src/assets/facilities/bar-12.jpg"
+  ]
+}

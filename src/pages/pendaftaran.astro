@@ -1,0 +1,136 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormField from '../components/FormField.astro';
+const page = (await getEntry('pages', 'pendaftaran'))!.data;
+const s = (await getEntry('settings', 'site'))!.data;
+
+const PROGRAMS = [
+  'Program Tingkat Dasar 1 Tahun (setara Diploma 1)',
+  'Program Tingkat Madya 2 Tahun (setara Diploma 2)',
+  'Program Tingkat Utama 3 Tahun (setara Diploma 3)',
+];
+const JURUSAN = ['Food & Beverage Product', 'Food & Beverage Service + Bar', 'Housekeeping + Front Office'];
+const AGAMA = ['Islam', 'Protestan', 'Katolik', 'Hindu', 'Budha', 'Khonghucu'];
+const SUMBER = ['Sosialisasi sekolah', 'Internet', 'Instagram', 'Tiktok', 'Facebook', 'Alumni', 'Lainnya'];
+const ORIENTASI = ['Hotel di dalam atau luar negeri', 'Kapal pesiar', 'Keduanya'];
+// NOTE: all option lists (PROGRAMS/JURUSAN/gender/AGAMA/SUMBER/ORIENTASI) verified
+// verbatim against the live site's embedded Ninja Forms field JSON (Task 13 parity pass).
+---
+<BaseLayout title={page.title} description={page.description}>
+  <section class="bg-navy px-4 py-12 text-center text-white"><h1 class="text-white text-3xl md:text-4xl">{page.heroTitle}</h1></section>
+  <section class="mx-auto max-w-3xl px-4 py-10">
+    <p class="whitespace-pre-line rounded-lg bg-orange/10 p-4 text-center font-bold text-orange">{page.intro}</p>
+    <h2 class="mt-8 text-center text-2xl">FORM PENDAFTARAN MAHASISWA BARU</h2>
+
+    <form id="daftar" class="mt-8 space-y-10" novalidate={false}>
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+      <fieldset class="space-y-4">
+        <legend class="mb-2 text-xl font-bold text-navy">01. Data Pribadi</legend>
+        <FormField name="email" label="Email" type="email" required />
+        <FormField name="nama_lengkap" label="Nama Lengkap" required />
+        <FormField name="jenis_kelamin" label="Jenis Kelamin" required options={['Laki-laki', 'Perempuan']} />
+        <FormField name="tempat_lahir" label="Tempat Lahir" required />
+        <FormField name="tanggal_lahir" label="Tanggal Lahir" type="date" required />
+        <FormField name="alamat" label="Alamat" required />
+        <FormField name="telepon" label="No. Telepon Aktif" type="tel" required />
+        <FormField name="whatsapp" label="No. Whatsapp Aktif" type="tel" required />
+        <FormField name="agama" label="Agama" required options={AGAMA} />
+        <FormField name="tinggi_badan" label="Tinggi Badan" type="number" required />
+        <FormField name="berat_badan" label="Berat Badan" type="number" required />
+      </fieldset>
+
+      <fieldset class="space-y-4">
+        <legend class="mb-2 text-xl font-bold text-navy">02. Program & Jurusan Yang Dipilih</legend>
+        <FormField name="program" label="Program Yang Dipilih" required options={PROGRAMS} />
+        <FormField name="jurusan" label="Jurusan Yang Dipilih" required options={JURUSAN} />
+      </fieldset>
+
+      <fieldset class="space-y-4">
+        <legend class="mb-2 text-xl font-bold text-navy">03. Data Pendidikan Terakhir</legend>
+        <FormField name="pendidikan_terakhir" label="Pendidikan Terakhir" required placeholder="(contoh: SMA/SMK/MA)" />
+        <FormField name="nama_sekolah" label="Nama Sekolah/Kelas/Jurusan" required placeholder="(contoh: SMA N 1 Denpasar/12 IPA 7/IPA)" />
+        <FormField name="pengalaman_1" label="Pengalaman Training / Kerja" />
+        <FormField name="pengalaman_2" label="Pengalaman Training / Kerja ( jika lebih dari 1 )" />
+      </fieldset>
+
+      <fieldset class="space-y-4">
+        <legend class="mb-2 text-xl font-bold text-navy">04. Data Orang Tua</legend>
+        <FormField name="nama_ayah" label="Nama Ayah" required />
+        <FormField name="nama_ibu" label="Nama Ibu" required />
+        <FormField name="alamat_ortu" label="Alamat Orang Tua" required />
+        <FormField name="pekerjaan_ortu" label="Pekerjaan Orang Tua" required />
+        <FormField name="telepon_ortu" label="No. Telepon Aktif Orang Tua" type="tel" required />
+        <FormField name="whatsapp_ortu" label="No. Whatsapp Aktif Orang Tua" type="tel" required />
+      </fieldset>
+
+      <fieldset class="space-y-4">
+        <legend class="mb-2 text-xl font-bold text-navy">05. Data orang yang dapat dihubungi dalam keadaan darurat/emergency</legend>
+        <FormField name="nama_darurat" label="Nama Kontak Darurat" />
+        <FormField name="alamat_darurat" label="Alamat Kontak Darurat" />
+        <FormField name="telepon_darurat" label="No. Telepon Aktif Kontak Darurat" type="tel" />
+        <FormField name="whatsapp_darurat" label="No. Whatsapp Aktif Kontak Darurat" type="tel" />
+      </fieldset>
+
+      <fieldset class="space-y-4">
+        <legend class="mb-2 text-xl font-bold text-navy">06. Sumber Informasi</legend>
+        <FormField name="sumber_informasi" label="Sumber Informasi" required options={SUMBER} />
+      </fieldset>
+
+      <fieldset class="space-y-4">
+        <legend class="mb-2 text-xl font-bold text-navy">07. Orientasi Kerja</legend>
+        <FormField name="orientasi_kerja" label="Orientasi kerja" options={ORIENTASI} />
+      </fieldset>
+
+      <button type="submit" class="w-full rounded-full bg-orange py-4 text-lg font-bold text-white transition hover:brightness-110">DAFTAR SEKARANG</button>
+    </form>
+
+    <div id="form-success" hidden class="mt-8 rounded-lg bg-green-50 p-6 text-center">
+      <p class="text-xl font-bold text-green-700">Pendaftaran berhasil terkirim !</p>
+      <p class="mt-2">Tim kami akan segera menghubungi kamu melalui WhatsApp.</p>
+    </div>
+    <div id="form-error" hidden class="mt-8 rounded-lg bg-red-50 p-6 text-center">
+      <p class="font-bold text-red-700">Maaf, pengiriman gagal. Silakan coba lagi atau daftar melalui WhatsApp:</p>
+      <a id="wa-fallback" href={`https://wa.me/${s.whatsapp}?text=${encodeURIComponent('Halo, saya ingin mendaftar sebagai mahasiswa baru SPI Bali.')}`}
+         class="mt-3 inline-block rounded-full bg-[#25D366] px-6 py-3 font-bold text-white">Daftar via WhatsApp</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('daftar') as HTMLFormElement;
+  const ok = document.getElementById('form-success')!;
+  const err = document.getElementById('form-error')!;
+  const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    err.hidden = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'MENGIRIM...';
+    const data = Object.fromEntries(new FormData(form).entries());
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: import.meta.env.PUBLIC_WEB3FORMS_KEY,
+          subject: `Pendaftaran Mahasiswa Baru: ${data.nama_lengkap}`,
+          from_name: 'Website SPI Bali',
+          ...data,
+        }),
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      form.hidden = true;
+      ok.hidden = false;
+      ok.scrollIntoView({ behavior: 'smooth' });
+    } catch {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'DAFTAR SEKARANG';
+      err.hidden = false;
+      err.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+</script>

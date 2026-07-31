@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { getEntry } from 'astro:content';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const s = (await getEntry('settings', 'site'))!.data;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'EducationalOrganization',
+      name: 'Sekolah Perhotelan Internasional',
+      url: 'https://spibali.id',
+      telephone: s.phone,
+      email: s.email,
+      address: { '@type': 'PostalAddress', streetAddress: 'Jl. Merdeka No.19, Sumerta Kelod', addressLocality: 'Denpasar', addressRegion: 'Bali', addressCountry: 'ID' },
+      sameAs: [s.instagram, s.facebook, s.tiktok],
+    })} />
+  </head>
+  <body class="bg-white">
+    <Header />
+    <main><slot /></main>
+    <Footer />
+    <WhatsAppButton />
+  </body>
+</html>

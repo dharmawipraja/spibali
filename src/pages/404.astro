@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES } from '../lib/routes';
+---
+
+<BaseLayout title="404 - Sekolah Perhotelan Internasional" description="Halaman tidak ditemukan.">
+  <section class="bg-navy px-4 py-20 text-white">
+    <div class="mx-auto max-w-2xl text-center">
+      <h1 class="text-8xl font-bold text-white">404</h1>
+      <p class="mt-4 text-2xl">Halaman tidak ditemukan.</p>
+      <a href={ROUTES.home} class="mt-8 inline-block rounded-full bg-orange px-8 py-3 font-bold text-navy">Kembali ke Beranda</a>
+    </div>
+  </section>
+</BaseLayout>

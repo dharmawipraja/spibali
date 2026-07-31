@@ -1,0 +1,7 @@
+---
+interface Props { first: string; rest: string }
+const { first, rest } = Astro.props;
+---
+<h2 class="mb-8 text-center text-3xl font-bold md:text-4xl">
+  {first} <span class="text-orange">{rest}</span>
+</h2>

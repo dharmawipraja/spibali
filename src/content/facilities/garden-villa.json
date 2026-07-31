@@ -1,0 +1,18 @@
+{
+  "order": 3,
+  "name": "Room Garden Villa",
+  "description": "Kampus SPI memiliki SPINERS Garden Villa sebagai lab praktikum dilengkapi dengan kitchen, restaurant, bar, dan room berstandar internasional.",
+  "gallery": [
+    "/src/assets/facilities/villa-01.jpg",
+    "/src/assets/facilities/villa-02.jpg",
+    "/src/assets/facilities/villa-03.jpg",
+    "/src/assets/facilities/villa-04.jpg",
+    "/src/assets/facilities/villa-05.jpg",
+    "/src/assets/facilities/villa-06.jpg",
+    "/src/assets/facilities/villa-07.jpg",
+    "/src/assets/facilities/villa-08.jpg",
+    "/src/assets/facilities/villa-09.jpg",
+    "/src/assets/facilities/villa-10.jpg",
+    "/src/assets/facilities/villa-11.jpg"
+  ]
+}

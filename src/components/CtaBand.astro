@@ -1,0 +1,9 @@
+---
+import { getEntry } from 'astro:content';
+import { ROUTES } from '../lib/routes';
+const s = (await getEntry('settings', 'site'))!.data;
+---
+<section class="bg-navy px-4 py-12 text-center text-white">
+  <p class="mx-auto mb-6 max-w-2xl text-xl font-bold">{s.discountHeadline}</p>
+  <a href={ROUTES.pendaftaran} class="inline-block rounded-full bg-orange px-8 py-3 font-bold transition hover:brightness-110">{s.discountCta}</a>
+</section>

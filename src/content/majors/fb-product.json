@@ -1,0 +1,8 @@
+{
+  "order": 1,
+  "name": "Food and Beverage Product",
+  "accreditation": "518/LA-LPK/XII/2021",
+  "description": "Jurusan yang berfokus untuk menghasilkan tenaga kerja profesional pada bidang Culinary dengan posisi pekerjaan seperti Kitchen Steward, Cook, Chef dan posisi pekerjaan lainnya yang ada di dalam kitchen. Pembelajaran akan dilaksanakan dari materi dasar hingga materi tingkat lanjut dengan mempelajari materi seperti Cooking Technique, Cutting Technique, Plating, pemilihan bahan makanan, Pastry Bakery, Kitchen Hygiene Progress dan mata kuliah pendukung lainnya. Jurusan ini telah terakreditasi dengan nomor akreditasi: 518/LA-LPK/XII/2021",
+  "careers": ["Kitchen Steward", "Cook", "Chef"],
+  "image": "/src/assets/major-fb-product.webp"
+}

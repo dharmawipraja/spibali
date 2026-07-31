@@ -1,0 +1,49 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from '../components/Gallery.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { resolveImage } from '../lib/images';
+
+const page = (await getEntry('pages', 'fasilitas'))!.data;
+const facilities = (await getCollection('facilities')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title={page.title} description={page.description}>
+  <section class="bg-navy px-4 py-12 text-center text-white"><h1 class="text-3xl md:text-4xl text-white">{page.heroTitle}</h1></section>
+
+  <section class="mx-auto max-w-4xl px-4 py-12"><p>{page.intro}</p></section>
+
+  <section class="px-4 pb-12">
+    <div class="mx-auto max-w-4xl space-y-8">
+      {page.sections.map((s) => (
+        <div>
+          <h2 class="text-2xl">{s.heading}</h2>
+          <p class="mt-3 whitespace-pre-line">{s.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="px-4 pb-12">
+    <div class="mx-auto max-w-4xl">
+      <VideoEmbed src="/media/campus-tour.mp4" poster={resolveImage('/src/assets/facilities/kitchen-01.jpg')} title="Virtual Campus Tour SPI Bali" />
+    </div>
+  </section>
+
+  <section class="px-4 pb-12">
+    <div class="mx-auto max-w-6xl space-y-12">
+      {facilities.map((f) => (
+        <div>
+          <h3 class="text-xl">{f.data.name}</h3>
+          <p class="mt-2">{f.data.description}</p>
+          <div class="mt-4">
+            <Gallery images={f.data.gallery.map(resolveImage)} alt={f.data.name} />
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

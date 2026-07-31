@@ -1,0 +1,8 @@
+{
+  "order": 5,
+  "kind": "career",
+  "name": "Land Base Career Program",
+  "description": "Land Base Career Program adalah salah satu program karir di Kampus SPI yang siap membantu kamu untuk bisa kerja atau magang di hotel berbintang yang ada di dalam maupun luar negeri ! kamu bisa mengikuti Australia Career & Education Program, America J1 Internship Program, Middle-East Work and Internship Program, dan program karir luar negeri lainnya. Penempatan On The Job Training sepenuhnya akan dibantu oleh Kampus SPI di berbagai hotel berbintang yang ada di Bali !",
+  "highlights": ["Australia Career & Education", "America J1 Internship", "Middle-East Work"],
+  "image": "/src/assets/career-02.webp"
+}
