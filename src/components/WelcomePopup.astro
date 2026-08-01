@@ -1,13 +1,20 @@
 ---
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
-import logo from '../assets/logo.webp';
-import mascots from '../assets/hero-mascots.png';
+import popupLogo from '../assets/popup-logo.png';
+import caringScript from '../assets/caring-script.webp';
+import popupMascots from '../assets/popup-mascots.png';
 import { ROUTES } from '../lib/routes';
 import { SOCIAL_ICONS } from '../lib/social-icons';
 
 const s = (await getEntry('settings', 'site'))!.data;
 const home = (await getEntry('pages', 'home'))!.data;
+
+const ctas = [
+  { label: 'PENDAFTARAN MAHASISWA BARU', href: ROUTES.pendaftaran, bg: 'bg-orange', external: false },
+  { label: 'KE SITUS UTAMA', href: ROUTES.home, bg: 'bg-navy', external: false },
+  { label: 'E-BROSUR', href: s.brosurUrl, bg: 'bg-navy', external: true },
+];
 
 const socials = [
   { label: 'LOCATION', href: s.mapsUrl },
@@ -19,33 +26,39 @@ const socials = [
 ] satisfies { label: keyof typeof SOCIAL_ICONS; href: string }[];
 ---
 <div id="welcome-popup" class="fixed inset-0 z-[70] hidden items-center justify-center p-4">
-  <div data-popup-backdrop class="absolute inset-0 bg-black/60"></div>
+  <div data-popup-backdrop class="absolute inset-0 bg-black/50"></div>
   <div role="dialog" aria-modal="true" aria-label="Selamat datang di SPI Bali"
-       class="relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl md:p-8">
-    <button id="popup-close" aria-label="Tutup" class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-navy/60 transition hover:bg-navy/5 hover:text-navy">
+       class="relative z-10 max-h-[90vh] w-[min(92vw,1088px)] overflow-y-auto rounded-[25px] bg-white px-6 py-8 md:px-10 md:py-10">
+    <button id="popup-close" aria-label="Tutup" class="absolute right-4 top-4 flex h-7 w-7 items-center justify-center rounded-[3px] border border-gray-300 text-gray-400 transition hover:text-gray-600 md:border-0">
       <svg viewBox="0 0 320 512" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"></path></svg>
     </button>
-    <div class="grid items-center gap-6 md:grid-cols-2">
-      <div>
-        <Image src={logo} alt="Sekolah Perhotelan Internasional" width={200} class="h-14 w-auto" />
-        <h2 class="mt-4 font-heading text-lg font-bold text-navy">{home.heroTitle}</h2>
-        <h2 class="mt-2 font-heading text-xl font-extrabold text-orange">{home.heroSubtitle}</h2>
-        <div class="mt-5 flex flex-col gap-3">
-          <a href={ROUTES.pendaftaran} data-popup-cta class="rounded-full bg-orange px-6 py-3 text-center font-bold text-white transition hover:brightness-110">PENDAFTARAN MAHASISWA BARU</a>
-          <a href={ROUTES.home} data-popup-cta class="rounded-full bg-navy px-6 py-3 text-center font-bold text-white transition hover:brightness-110">KE SITUS UTAMA</a>
-          <a href={s.brosurUrl} target="_blank" rel="noopener" data-popup-cta class="rounded-full bg-navy px-6 py-3 text-center font-bold text-white transition hover:brightness-110">E-BROSUR</a>
+    <div class="grid items-center justify-center gap-6 md:grid-cols-[minmax(0,460px)_321px] md:gap-12">
+      <div class="flex flex-col items-center text-center">
+        <Image src={popupLogo} alt="Sekolah Perhotelan Internasional" width={478} class="w-[200px] md:w-[239px]" loading="eager" />
+        <Image src={caringScript} alt="Caring your future" width={374} class="mt-1 w-[160px] md:w-[187px]" loading="eager" />
+        <h2 class="mt-4 max-w-md text-[18px] font-bold leading-normal text-[#424242]">{home.heroTitle}</h2>
+        <h2 class="mt-2 max-w-md text-[25px] font-black leading-tight text-[#424242]">{home.heroSubtitle}</h2>
+        <div class="mt-6 flex w-full flex-col items-center gap-3">
+          {ctas.map((cta) => (
+            <a href={cta.href} data-popup-cta
+               target={cta.external ? '_blank' : undefined} rel={cta.external ? 'noopener' : undefined}
+               class={`relative block w-full max-w-[296px] rounded-[15px] px-9 py-3 text-center text-[15px] font-medium leading-tight text-white transition hover:brightness-110 md:max-w-[259px] ${cta.bg}`}>
+              {cta.label}
+              <svg viewBox="0 0 320 512" class="absolute right-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2 fill-current" aria-hidden="true"><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"></path></svg>
+            </a>
+          ))}
         </div>
-        <ul class="mt-5 flex items-center gap-3">
+        <ul class="mt-6 flex items-center gap-6">
           {socials.map((link) => (
             <li>
-              <a href={link.href} target="_blank" rel="noopener" aria-label={link.label} class="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-white transition hover:bg-orange">
-                <svg viewBox={SOCIAL_ICONS[link.label].viewBox} class="h-4 w-4 fill-current" aria-hidden="true"><path d={SOCIAL_ICONS[link.label].path}></path></svg>
+              <a href={link.href} target="_blank" rel="noopener" aria-label={link.label} class="text-navy transition hover:text-orange">
+                <svg viewBox={SOCIAL_ICONS[link.label].viewBox} class="h-5 w-5 fill-current" aria-hidden="true"><path d={SOCIAL_ICONS[link.label].path}></path></svg>
               </a>
             </li>
           ))}
         </ul>
       </div>
-      <Image src={mascots} alt="Mahasiswa SPI Bali" width={480} class="mx-auto hidden w-full max-w-xs md:block" />
+      <Image src={popupMascots} alt="Mahasiswa SPI Bali" width={642} class="mx-auto hidden w-[321px] md:block" loading="eager" />
     </div>
   </div>
 </div>
