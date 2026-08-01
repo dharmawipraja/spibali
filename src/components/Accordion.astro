@@ -4,15 +4,18 @@
 // box; summary padding 10px with 10px gap; navy 13x15 FA icon LEFT of the 24px/600
 // navy title (chevron-down closed / minus open); title line box 45px (lh ~1.875);
 // each summary carries 1px #D5D8DC top+bottom borders (adjacent rows show a
-// doubled 2px separator, single lines at the group ends) — exactly as live computes.
+// doubled 2px separator between rows); the open content box carries its own full
+// 1px #D5D8DC border — exactly as live computes in both states.
 interface Props { summary: string; groupName: string; open?: boolean }
 const { summary, groupName, open = false } = Astro.props;
 ---
 <details name={groupName} open={open} class="group">
-  <summary class="flex cursor-pointer list-none items-center gap-[10px] border-y border-[#D5D8DC] p-[10px] text-[24px] font-semibold leading-[1.875] text-navy [&::-webkit-details-marker]:hidden">
+  <summary class="flex cursor-pointer list-none items-center gap-[10px] border border-[#D5D8DC] p-[10px] text-[24px] font-semibold leading-[1.875] text-navy [&::-webkit-details-marker]:hidden">
     <svg viewBox="0 0 448 512" class="h-[15px] w-[13px] shrink-0 fill-navy group-open:hidden" aria-hidden="true"><path d="M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"></path></svg>
     <svg viewBox="0 0 448 512" class="hidden h-[15px] w-[13px] shrink-0 fill-navy group-open:block" aria-hidden="true"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg>
     {summary}
   </summary>
-  <div class="pb-3 pl-[34px] pr-[10px] text-[15px] leading-relaxed text-[#4B4F58]"><slot /></div>
+  <!-- Live content box: 10px padding + 11px inner offset (text at x91), 18px/1.86 gray
+       body matching the page paragraphs, inline bold preserved. -->
+  <div class="border border-[#D5D8DC] py-[10px] pl-[21px] pr-[10px] text-lg leading-[1.86] text-body [&_p+p]:mt-4"><slot /></div>
 </details>

@@ -2,7 +2,10 @@
   "order": 3,
   "name": "Housekeeping & Front Office",
   "accreditation": "66/LA-LPN/X/2024",
-  "description": "Jurusan yang berfokus untuk menghasilkan tenaga kerja profesional pada bidang Pelayanan Kamar dengan posisi pekerjaan seperti Housekeeper dan Frontliner (Receptionist). Pembelajaran akan dilaksanakan dari materi dasar hingga materi tingkat lanjut dengan mempelajari materi seperti Cleaning Public Area, Room and Laundry, Bell Boy, Reservation, Check In and Check Out dan mata kuliah pendukung lainnya. Jurusan ini telah terakreditasi dengan nomor akreditasi: 66/LA-LPN/X/2024",
-  "careers": ["Housekeeper", "Receptionist"],
+  "description": "<p>Jurusan yang berfokus untuk m<b>enghasilkan tenaga kerja profesional pada bidang Pelayanan Kamar</b> dengan posisi pekerjaan <b>seperti Housekeeper dan Frontliner (Receptionist)</b>. Pembelajaran akan dilaksanakan dari materi dasar hingga materi tingkat lanjut dengan mempelajari materi seperti Cleaning Public Area, Room and Laundry, Bell Boy, Reservation, Check In and Check Out dan mata kuliah pendukung lainnya. <b>Jurusan ini telah terakreditasi dengan nomor akreditasi: 66/LA-LPN/X/2024</b></p>",
+  "careers": [
+    "Housekeeper",
+    "Receptionist"
+  ],
   "image": "/src/assets/major-hk.png"
 }

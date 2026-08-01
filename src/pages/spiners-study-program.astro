@@ -56,7 +56,7 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
     <div class="mx-auto max-w-[1140px]">
       {programs.map((p) => (
         <Accordion summary={p.data.name} groupName="program-studi">
-          <p>{p.data.description}</p>
+          <div set:html={p.data.description} />
         </Accordion>
       ))}
     </div>
@@ -73,7 +73,7 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
     <div class="mx-auto max-w-[1140px]">
       {majors.map((m) => (
         <Accordion summary={m.data.name} groupName="jurusan">
-          <p>{m.data.description}</p>
+          <div set:html={m.data.description} />
         </Accordion>
       ))}
     </div>
