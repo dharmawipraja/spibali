@@ -17,7 +17,7 @@ const programs = (await getCollection('programs', (p) => p.data.kind === 'career
 const imgWidth = (name: string) => (name.includes('Cruise') ? 322 : 359);
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} />
+  <PageHero title={page.heroTitle} underline="Career Program" />
 
   <!-- Intro: two-column (probed): 1.1 collage 379px left, 18px/1.86 copy right, 20px gap. -->
   <section class="mx-auto max-w-6xl px-4 pb-12">
