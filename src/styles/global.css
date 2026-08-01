@@ -37,3 +37,14 @@ body { @apply font-sans text-body; }
   .chaty-pulse { animation: none; }
   .hover-float { transition: none; }
 }
+
+/* Animated-headline squiggle draw (live: Elementor animated-headline widget). The
+   generic [data-anim] hidden rule must not hide the heading text — only the path
+   is opacity-hidden until the 1.2s dash animation draws it on scroll-into-view. */
+[data-anim='headline-dash'] { visibility: visible; }
+[data-anim='headline-dash'] path { stroke-dasharray: 0, 1500; opacity: 0; transition: 0.3s; }
+[data-anim='headline-dash'].e-animated path { animation: elementor-headline-dash 1.2s ease forwards; }
+@keyframes elementor-headline-dash { 0% { stroke-dasharray: 0, 1500; opacity: 1; } 100% { stroke-dasharray: 1500, 1500; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-anim='headline-dash'] path { stroke-dasharray: 1500, 1500; opacity: 1; animation: none; }
+}

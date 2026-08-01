@@ -52,7 +52,8 @@ const s = (await getEntry('settings', 'site'))!.data;
         for (const e of entries) {
           if (e.isIntersecting) {
             const el = e.target as HTMLElement;
-            el.classList.add('animated', el.dataset.anim!);
+            if (el.dataset.anim === 'headline-dash') el.classList.add('e-animated');
+            else el.classList.add('animated', el.dataset.anim!);
             io.unobserve(el);
           }
         }
