@@ -2,10 +2,19 @@
   "title": "SPINERS Study Program - Sekolah Perhotelan Internasional",
   "description": "Kampus SPI menyediakan 3 Program Studi dan 3 Jurusan yang bisa kamu pilih sesuai kebutuhan mu untuk meningkatkan karir di industri perhotelan dan kapal pesiar.",
   "heroTitle": "SPINERS Study Program",
-  "intro": "Kampus SPI menyediakan 3 Program Studi dan 3 Jurusan yang bisa kamu pilih sesuai kebutuhan mu untuk meningkatkan karir di industri perhotelan dan kapal pesiar.",
+  "intro": "Kampus SPI <b>menyediakan 3 Program Studi dan 3 Jurusan</b> yang bisa kamu pilih sesuai kebutuhan mu untuk meningkatkan karir di industri perhotelan dan kapal pesiar.",
   "sections": [
-    { "heading": "Program Studi", "body": "Program studi di Kampus SPI dirancang khusus dengan kurikulum berstandar internasional sesuai kebutuhan industri perhotelan dan kapal pesiar, dengan <strong>mengedepankan praktikum lebih banyak dibandingkan dengan teori</strong>, terbagi menjadi 70% praktikum dan 30% teori, bersama instruktur atau dosen berpengalaman yang masih aktif di industri perhotelan dan kapal pesiar. Dengan kurikulum tersebut mahasiswa bisa mendapatkan pengalaman yang nyata sesuai bidang keahlian yang dipilih dan bisa segera disalurkan bekerja di industri perhotelan dan kapal pesiar di luar negeri, berikut 3 Program Studi yang ada di Kampus SPI:" },
-    { "heading": "Jurusan", "body": "Jurusan di Kampus SPI sudah disesuaikan dengan kebutuhan industri perhotelan dan kapal pesiar sehingga mahasiswa fokus pada satu bidang keahlian dan menjadi profesional pada bidang keahlian yang dipilih. Berikut 3 Jurusan di Kampus SPI:" },
-    { "heading": "Konsultasi Karir Gratis", "body": "Mau konsultasi karir GRATIS ? atau informasi biaya kuliah di Kampus SPI ? kamu bisa kontak WhatsApp Kampus SPI DISINI !" }
+    {
+      "heading": "Program Studi",
+      "body": "<p><b>Program studi di Kampus SPI</b> dirancang khusus dengan kurikulum berstandar internasional sesuai kebutuhan industri perhotelan dan kapal pesiar, dengan <b>mengedepankan praktikum lebih banyak dibandingkan dengan teori, </b>terbagi&nbsp;menjadi 70% praktikum dan 30% teori, bersama instruktur atau dosen berpengalaman yang masih aktif di industri perhotelan dan kapal pesiar.</p><p>Dengan kurikulum tersebut <b>mahasiswa bisa mendapatkan pengalaman yang nyata sesuai bidang keahlian yang dipilih</b> dan bisa segera disalurkan bekerja di industri perhotelan dan kapal pesiar di luar negeri, berikut <b>3 Program Studi yang ada di Kampus SPI:</b></p>"
+    },
+    {
+      "heading": "Jurusan",
+      "body": "<b>Jurusan di Kampus SPI </b>sudah disesuaikan dengan kebutuhan industri perhotelan dan kapal pesiar sehingga <b>mahasiswa fokus pada satu bidang keahlian dan menjadi profesional pada bidang keahlian yang dipilih</b>. Berikut 3 Jurusan di Kampus SPI:"
+    },
+    {
+      "heading": "Konsultasi Karir Gratis",
+      "body": "Mau konsultasi karir GARTIS ? atau informasi biaya kuliah di Kampus SPI ? kamu bisa kontak WhatsApp Kampus SPI <a href=\"http://wa.me/6287761424284\"><strong>DISINI</strong></a>&nbsp;!"
+    }
   ]
 }

@@ -1,22 +1,16 @@
 ---
-// Shared single-open accordion item, matching live's Elementor "e-n-accordion" widget.
-// Uses the native <details name="..."> exclusive-group attribute — opening one item
-// auto-closes its siblings sharing the same groupName, with zero JavaScript. See
-// MASTER-FIX-PLAN.md 1.10.
-//
-// Usage — wrap a `.map()` of these in a `divide-y divide-navy/10 border border-navy/10`
-// container (each page owns that wrapper since group membership/order is page-specific);
-// body content is the component's default slot (not a named slot — named slots can't be
-// dynamically generated per loop-index in Astro's compiler, a default slot sidesteps that
-// entirely and is passed through fine from inside a `.map()`).
+// Shared single-open accordion item, matching live's Elementor "e-n-accordion" widget
+// (probed on /spiners-study-program/): native <details name> exclusive group; summary
+// row 1140px wide with the icon LEFT of the 24px/600 navy title (FA chevron-down when
+// closed, FA minus when open), light separators between items.
 interface Props { summary: string; groupName: string; open?: boolean }
 const { summary, groupName, open = false } = Astro.props;
 ---
-<details name={groupName} open={open} class="group p-2.5">
-  <summary class="flex cursor-pointer items-center justify-between text-[15px] font-normal text-navy">
+<details name={groupName} open={open} class="group py-[11px]">
+  <summary class="flex cursor-pointer list-none items-center gap-3 text-[24px] font-semibold text-navy [&::-webkit-details-marker]:hidden">
+    <svg viewBox="0 0 448 512" class="h-4 w-4 shrink-0 fill-current group-open:hidden" aria-hidden="true"><path d="M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"></path></svg>
+    <svg viewBox="0 0 448 512" class="hidden h-4 w-4 shrink-0 fill-current group-open:block" aria-hidden="true"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg>
     {summary}
-    <span class="group-open:hidden" aria-hidden="true">▾</span>
-    <span class="hidden group-open:inline" aria-hidden="true">−</span>
   </summary>
-  <div class="pt-3"><slot /></div>
+  <div class="pb-2 pl-7 pt-3 text-[15px] leading-relaxed text-[#4B4F58]"><slot /></div>
 </details>

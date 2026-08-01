@@ -1,18 +1,19 @@
 ---
 import { getEntry, getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Accordion from '../components/Accordion.astro';
 import CtaBand from '../components/CtaBand.astro';
-import studyCollage from '../assets/study-hero-collage.webp';
-import heroMascots from '../assets/hero-mascots.png';
-import caringTagline from '../assets/caring-banner.webp';
 import Divider from '../components/Divider.astro';
+import bgTexture from '../assets/bg-texture.webp';
+import bandPhoto from '../assets/study-hero-collage.webp';
+import programCard from '../assets/study-diploma2.webp';
+import jurusanCollage from '../assets/study-diploma3.webp';
+import caringTagline from '../assets/caring-banner.webp';
 
 const page = (await getEntry('pages', 'study'))!.data;
-const settings = (await getEntry('settings', 'site'))!.data;
 const programs = (await getCollection('programs', (p) => p.data.kind === 'study')).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -23,29 +24,37 @@ function section(key: string): string {
   if (body === undefined) throw new Error(`pages/study.json is missing required section heading: "${key}"`);
   return body;
 }
+// Live styles the DISINI WhatsApp link blue+underline inside the konsultasi line.
 const consultText = section('Konsultasi Karir Gratis').replace(
-  'DISINI',
-  `<a href="https://wa.me/${settings.whatsapp}" target="_blank" rel="noopener" class="font-bold underline">DISINI</a>`,
+  '<a href=',
+  '<a class="font-bold text-[#0133B7] underline" href=',
 );
+const bg = await getImage({ src: bgTexture, width: 1600 });
 ---
 <BaseLayout title={page.title} description={page.description}>
   <PageHero title={page.heroTitle} />
-  <section class="mx-auto max-w-4xl px-4 pb-6"><p>{page.intro}</p></section>
 
-  <!-- Hero image band (3.1): live's 5-student collage with decorative splashes and the
-       "Caring your future" tagline baked into the artwork. -->
-  <section class="mx-auto max-w-5xl px-4 pb-12">
-    <Image src={studyCollage} alt="SPINERS Study Program" width={1600} class="w-full" loading="eager" />
+  <!-- Hero band (probed live at 1280): texture bg, 650px tall — 2.1 group photo 672px
+       centered 56px from top, then a 1140px rounded-[15px] translucent box with the
+       intro copy in 18px near-white, band closes with ~46px padding. -->
+  <section class="bg-cover bg-center bg-no-repeat" style={`background-image:url(${bg.src})`}>
+    <div class="px-4 pb-[46px] pt-[56px]">
+      <Image src={bandPhoto} alt="Mahasiswa SPI Bali — Caring your future" width={1344} class="mx-auto w-full max-w-[672px]" loading="eager" fetchpriority="high" />
+      <div class="mx-auto mt-[9px] w-full max-w-[1140px] rounded-[15px] bg-white/25 px-[10px] py-[10px]">
+        <p class="text-center text-lg leading-relaxed text-[#F5F5F5]" set:html={page.intro} />
+      </div>
+    </div>
   </section>
 
   <Divider />
   <section class="px-4 pb-12">
     <SectionHeading first="Program" rest="Studi" />
-    <div class="mx-auto grid max-w-5xl gap-8 pb-10 md:grid-cols-2 md:items-center">
-      <p set:html={section('Program Studi')} />
-      <Image src={heroMascots} alt="Mahasiswa SPI Bali" width={640} class="mx-auto w-full max-w-sm rounded-lg" />
+    <!-- Live geometry: 2.2 card 436px left at x80, copy 664px at x536 (18px/1.86 gray). -->
+    <div class="mx-auto grid max-w-[1120px] items-start gap-5 pb-10 md:grid-cols-[436px_1fr]">
+      <Image src={programCard} alt="Caring Your Future — Program Studi SPI Bali" width={872} class="w-full max-w-[436px]" />
+      <div class="text-lg leading-[1.86] [&_p+p]:mt-4" set:html={section('Program Studi')} />
     </div>
-    <div class="mx-auto max-w-4xl divide-y divide-navy/10 border border-navy/10">
+    <div class="mx-auto max-w-[1140px] divide-y divide-[#d4d8dd] border-y border-[#d4d8dd]">
       {programs.map((p) => (
         <Accordion summary={p.data.name} groupName="program-studi">
           <p>{p.data.description}</p>
@@ -57,11 +66,12 @@ const consultText = section('Konsultasi Karir Gratis').replace(
   <Divider />
   <section class="px-4 pb-12">
     <SectionHeading first="" rest="Jurusan" />
-    <div class="mx-auto grid max-w-5xl gap-8 pb-10 md:grid-cols-2 md:items-center">
-      <p>{section('Jurusan')}</p>
-      <Image src={studyCollage} alt="Jurusan SPINERS Study Program" width={1600} class="mx-auto w-full max-w-sm rounded-lg" />
+    <!-- Live geometry: 2.3 collage 602px left at x80, copy 498px at x702. -->
+    <div class="mx-auto grid max-w-[1120px] items-start gap-5 pb-10 md:grid-cols-[602px_1fr]">
+      <Image src={jurusanCollage} alt="Jurusan SPINERS Study Program" width={1204} class="w-full max-w-[602px]" />
+      <div class="text-lg leading-[1.86]" set:html={section('Jurusan')} />
     </div>
-    <div class="mx-auto max-w-4xl divide-y divide-navy/10 border border-navy/10">
+    <div class="mx-auto max-w-[1140px] divide-y divide-[#d4d8dd] border-y border-[#d4d8dd]">
       {majors.map((m) => (
         <Accordion summary={m.data.name} groupName="jurusan">
           <p>{m.data.description}</p>
@@ -70,12 +80,13 @@ const consultText = section('Konsultasi Karir Gratis').replace(
     </div>
   </section>
 
-  <!-- Mid-page WhatsApp consult banner (3.3) -->
+  <!-- Mid-page WhatsApp consult banner — live: gradient band, 24px/700 near-white copy
+       (verbatim incl. the site's own "GARTIS" typo), caring script beneath. -->
   <section class="px-4 py-14">
-    <div class="mx-auto max-w-4xl rounded-2xl bg-[linear-gradient(188deg,var(--color-blue-bright)_0%,#1337D5_100%)] p-8 text-center text-white md:mx-[calc(50%-50vw)] md:w-screen md:max-w-none md:rounded-none">
-      <div class="mx-auto max-w-3xl">
-        <p class="text-lg font-bold" set:html={consultText} />
-        <Image src={caringTagline} alt="Caring your future" width={400} class="mx-auto mt-6 w-48" />
+    <div class="mx-auto max-w-4xl rounded-2xl bg-[linear-gradient(188deg,var(--color-blue-bright)_0%,#1337D5_100%)] p-8 text-center md:mx-[calc(50%-50vw)] md:w-screen md:max-w-none md:rounded-none">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-2xl font-bold text-[#F5F5F5]" set:html={consultText} />
+        <Image src={caringTagline} alt="Caring your future" width={556} class="mx-auto mt-4 w-[278px]" />
       </div>
     </div>
   </section>
