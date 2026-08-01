@@ -46,16 +46,17 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
        No visible HTML heading/paragraph/buttons on live's hero band itself (confirmed via
        live screenshot with popup dismissed) — kept accessible via sr-only heading/intro. -->
   <section
-    class="bg-cover bg-center bg-no-repeat py-6 md:bg-fixed md:py-10"
+    class="relative aspect-[32/11] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
     style={`background-image:url(${bg.src})`}
   >
     <h1 class="sr-only">{page.heroTitle}</h1>
     <p class="sr-only">{page.heroSubtitle}</p>
-    <div class="mx-auto flex max-w-6xl items-center gap-1 px-1 sm:gap-3 sm:px-4">
-      <Image src={heroSplash} alt="Mahasiswa SPI Bali" width={700} class="w-[34%] shrink-0" loading="eager" fetchpriority="high" />
-      <Image src={heroTextGraphic} alt="Bisa kerja ke Kapal Pesiar!! Di Umur 18 Tahun" width={700} class="w-[42%] shrink-0" loading="eager" fetchpriority="high" />
-      <Image src={heroShip} alt="Guaranteed Work On Board" width={500} class="w-[24%] shrink-0" />
-    </div>
+    <!-- Layer geometry measured off live at 1280w (band ≈440px tall, below-header coords):
+         students 0,112 w384 · text 398,90 w484 · ship 999,197 w266 — expressed as % so the
+         composition scales with the band at every viewport, matching live's proportions. -->
+    <Image src={heroSplash} alt="Mahasiswa SPI Bali" width={768} class="absolute left-0 top-[25.5%] w-[30%]" loading="eager" fetchpriority="high" />
+    <Image src={heroTextGraphic} alt="Bisa kerja ke Kapal Pesiar!! Di Umur 18 Tahun" width={968} class="absolute left-[31.1%] top-[20.5%] w-[37.8%]" loading="eager" fetchpriority="high" />
+    <Image src={heroShip} alt="Guaranteed Work On Board" width={532} class="absolute left-[78%] top-[44.8%] w-[20.8%]" loading="eager" />
   </section>
 
   <section class="mx-auto max-w-4xl px-4 py-10">
