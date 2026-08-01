@@ -4,6 +4,6 @@ interface Props { src: string; poster: ImageMetadata; title: string }
 const { src, poster, title } = Astro.props;
 const optimizedPoster = await getImage({ src: poster, width: 900, format: 'webp' });
 ---
-<video controls preload="none" poster={optimizedPoster.src} title={title} class="w-full rounded-lg shadow-lg">
+<video controls preload="none" poster={optimizedPoster.src} title={title} class="w-full">
   <source src={src} type="video/mp4" />
 </video>

@@ -2,6 +2,7 @@
 import { getEntry, getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { resolveImage } from '../lib/images';
@@ -13,7 +14,7 @@ const programs = (await getCollection('programs', (p) => p.data.kind === 'study'
 const majors = (await getCollection('majors')).sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <section class="bg-navy px-4 py-12 text-center text-white"><h1 class="text-3xl md:text-4xl text-white">{page.heroTitle}</h1></section>
+  <PageHero title={page.heroTitle} />
   <section class="mx-auto max-w-4xl px-4 py-12"><p>{page.intro}</p></section>
   <section class="px-4 pb-12">
     <SectionHeading first="Program" rest="Studi" />
@@ -33,7 +34,7 @@ const majors = (await getCollection('majors')).sort((a, b) => a.data.order - b.d
     </div>
   </section>
   <section class="px-4 pb-12">
-    <SectionHeading first="Pilihan" rest="Jurusan" />
+    <SectionHeading first="" rest="Jurusan" />
     <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
       {majors.map((m) => (
         <article class="overflow-hidden rounded-lg shadow-md">
@@ -48,5 +49,5 @@ const majors = (await getCollection('majors')).sort((a, b) => a.data.order - b.d
       ))}
     </div>
   </section>
-  <CtaBand />
+  <CtaBand photo />
 </BaseLayout>

@@ -1,9 +1,9 @@
 ---
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import Gallery from '../components/Gallery.astro';
 import MapEmbed from '../components/MapEmbed.astro';
-import CtaBand from '../components/CtaBand.astro';
 
 const page = (await getEntry('pages', 'lokasi'))!.data;
 const s = (await getEntry('settings', 'site'))!.data;
@@ -14,7 +14,7 @@ const igImages = Object.entries(igImagesGlob)
   .slice(0, 8);
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <section class="bg-navy px-4 py-12 text-center text-white"><h1 class="text-3xl md:text-4xl text-white">{page.heroTitle}</h1></section>
+  <PageHero title={page.heroTitle} />
 
   <section class="mx-auto max-w-4xl px-4 py-12"><p>{page.intro}</p></section>
 
@@ -51,6 +51,4 @@ const igImages = Object.entries(igImagesGlob)
       <Gallery images={igImages} alt="Galeri Kampus SPI Bali" />
     </div>
   </section>
-
-  <CtaBand />
 </BaseLayout>

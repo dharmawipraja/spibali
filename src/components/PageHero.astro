@@ -1,0 +1,21 @@
+---
+// Shared secondary-page hero heading band. Live has NO navy band on any of these
+// six pages (study/career/fasilitas/lokasi/sejarah/pendaftaran) — the heading sits
+// directly on the white page background. See MASTER-FIX-PLAN.md 1.3.
+//
+// `underline` optionally names the exact trailing substring of `title` that should
+// get the orange swoosh underline (e.g. pendaftaran's "Your Future Career Starts
+// Here" only underlines "Starts Here"). When omitted, the whole title is underlined.
+import Underline from './Underline.astro';
+interface Props { title: string; underline?: string }
+const { title, underline } = Astro.props;
+const idx = underline ? title.indexOf(underline) : -1;
+const before = idx >= 0 ? title.slice(0, idx) : '';
+const target = idx >= 0 ? (underline as string) : title;
+const after = idx >= 0 ? title.slice(idx + (underline as string).length) : '';
+---
+<section class="px-4 pt-12 pb-8 text-center">
+  <h1 class="font-heading text-[50px] font-black text-navy">
+    {before}<Underline>{target}</Underline>{after}
+  </h1>
+</section>

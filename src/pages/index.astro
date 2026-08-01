@@ -42,8 +42,8 @@ function section(key: string): string {
         <p class="mt-4 text-xl font-bold text-orange">{page.heroSubtitle}</p>
         <p class="mt-4 text-white/90">{page.intro}</p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href={ROUTES.pendaftaran} class="rounded-full bg-orange px-6 py-3 font-bold">PENDAFTARAN MAHASISWA BARU</a>
-          <a href={s.brosurUrl} target="_blank" rel="noopener" class="rounded-full border-2 border-white px-6 py-3 font-bold">E-BROSUR</a>
+          <a href={ROUTES.pendaftaran} class="rounded-[40px] bg-orange px-6 py-3 font-medium">PENDAFTARAN MAHASISWA BARU</a>
+          <a href={s.brosurUrl} target="_blank" rel="noopener" class="rounded-[40px] border-2 border-white px-6 py-3 font-medium">E-BROSUR</a>
         </div>
       </div>
       <Image src={heroMascots} alt="Mahasiswa SPI Bali" width={800} class="mx-auto w-full max-w-md" loading="eager" fetchpriority="high" />
@@ -67,7 +67,7 @@ function section(key: string): string {
         <p>{section('SPINERS Career Program')} <a href={ROUTES.career} class="font-bold text-blue-bright underline">Baca selengkapnya disini</a></p>
         <p>{section('SPINERS Career Program 2')} <a href={s.instagram} target="_blank" rel="noopener" class="font-bold text-blue-bright underline">testimoni mahasiswa disini !</a></p>
       </div>
-      <div class="mt-6 text-center"><a href={ROUTES.career} class="inline-block rounded-full bg-orange px-6 py-3 font-bold text-white">Selengkapnya</a></div>
+      <div class="mt-6 text-center"><a href={ROUTES.career} class="inline-block rounded-[40px] bg-orange px-6 py-3 font-medium text-white">Selengkapnya</a></div>
     </div>
   </section>
 
@@ -79,7 +79,7 @@ function section(key: string): string {
           <Image src={resolveImage(m.data.image)} alt={m.data.name} width={640} class="aspect-4/3 object-cover" />
           <div class="flex grow flex-col p-5">
             <h3 class="text-lg">{m.data.name}</h3>
-            <a href={ROUTES.study} class="mt-auto inline-block self-start rounded-full bg-navy px-5 py-2.5 font-bold text-white">Selengkapnya</a>
+            <a href={ROUTES.study} class="mt-auto inline-block self-start rounded-[40px] bg-navy px-5 py-2.5 font-medium text-white">Selengkapnya</a>
           </div>
         </div>
       ))}
@@ -92,7 +92,7 @@ function section(key: string): string {
       <VideoEmbed src="/media/campus-tour.mp4" poster={resolveImage('/src/assets/facilities/kitchen-01.jpg')} title="Virtual Campus Tour SPI Bali" />
       <div>
         <p>{section('Virtual Campus Tour')}</p>
-        <a href={ROUTES.fasilitas} class="mt-6 inline-block rounded-full bg-navy px-6 py-3 font-bold text-white">Selengkapnya</a>
+        <a href={ROUTES.fasilitas} class="mt-6 inline-block rounded-[40px] bg-navy px-6 py-3 font-medium text-white">Selengkapnya</a>
       </div>
     </div>
   </section>
@@ -111,10 +111,10 @@ function section(key: string): string {
       <div>
         <p>{section('Our Company Profile')}</p>
         <p class="mt-3">Berikut company profile dari 3 lembaga yang ada di Yayasan Cahaya Persada:</p>
-        <a href={ROUTES.sejarah} class="mt-6 inline-block rounded-full bg-navy px-6 py-3 font-bold text-white">Selengkapnya</a>
+        <a href={ROUTES.sejarah} class="mt-6 inline-block rounded-[40px] bg-navy px-6 py-3 font-medium text-white">Selengkapnya</a>
       </div>
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand photo />
 </BaseLayout>

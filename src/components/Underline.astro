@@ -1,0 +1,26 @@
+---
+// Shared orange hand-drawn underline swoosh, matching live's Elementor "Animated
+// Headline" widget (marker: underline). Path + stroke captured via live DOM
+// inspection (browser devtools on https://spibali.id/ — the widget renders this
+// <svg> client-side via JS, so it never appears in raw HTML). See MASTER-FIX-PLAN.md
+// 1.3/1.5.
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+---
+<span class={`relative inline-block whitespace-nowrap ${className}`}>
+  <slot />
+  <svg
+    class="pointer-events-none absolute left-1/2 top-1/2 h-[calc(100%+20px)] w-[calc(100%+20px)] -translate-x-1/2 -translate-y-1/2 overflow-visible"
+    viewBox="0 0 500 150"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M7.7,145.6C109,125,299.9,116.2,401,121.3c42.1,2.2,87.6,11.8,87.3,25.7"
+      fill="none"
+      stroke="#e57930"
+      stroke-width="9"
+    ></path>
+  </svg>
+</span>

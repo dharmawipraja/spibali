@@ -7,7 +7,7 @@ const id = `f-${name}`;
 const cls = 'mt-1 w-full rounded-md border border-navy/20 px-3 py-2.5 focus:border-navy focus:outline-none';
 ---
 <div>
-  <label for={id} class="font-bold text-navy">{label}{required && ' *'}</label>
+  <label for={id} class="text-[18px] font-bold text-[#4b4f58]">{label}{required && ' *'}</label>
   {options
     ? <select id={id} name={name} required={required} class={cls}>
         <option value="">— Pilih —</option>

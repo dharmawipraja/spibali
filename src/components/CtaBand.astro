@@ -1,9 +1,35 @@
 ---
+import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import { ROUTES } from '../lib/routes';
+import ctaPhoto from '../assets/cta-alumni.png';
+
 const s = (await getEntry('settings', 'site'))!.data;
+
+interface Props {
+  headline?: string;
+  photo?: boolean;
+  showButton?: boolean;
+  hideOnMobile?: boolean;
+}
+const {
+  headline = 'Jadilah Salah Satu Dari Ribuan Alumni SPI Yang Sukses Berkarir di Luar Negeri !',
+  photo = false,
+  showButton = true,
+  hideOnMobile = false,
+} = Astro.props;
 ---
-<section class="bg-navy px-4 py-12 text-center text-white">
-  <p class="mx-auto mb-6 max-w-2xl text-xl font-bold">{s.discountHeadline}</p>
-  <a href={ROUTES.pendaftaran} class="inline-block rounded-full bg-orange px-8 py-3 font-bold transition hover:brightness-110">{s.discountCta}</a>
+<section class:list={['bg-navy text-white', { 'hidden md:block': hideOnMobile }]}>
+  <div class:list={['mx-auto grid max-w-6xl gap-8', { 'md:grid-cols-2 md:items-stretch': photo }]}>
+    <div class="px-4 py-12 text-left">
+      <p class="text-2xl font-black">{headline}</p>
+      <p class="mt-3 max-w-xl text-lg font-bold">{s.discountHeadline}</p>
+      {showButton && (
+        <a href={ROUTES.pendaftaran} class="mt-6 inline-block rounded-[40px] bg-orange px-6 py-3 font-medium text-white transition hover:brightness-110">{s.discountCta}</a>
+      )}
+    </div>
+    {photo && (
+      <Image src={ctaPhoto} alt="Alumni SPI Bali yang sukses berkarir" width={800} class="h-full max-h-96 w-full object-cover md:max-h-none" />
+    )}
+  </div>
 </section>

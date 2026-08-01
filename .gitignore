@@ -9,3 +9,4 @@ playwright-report/
 .env
 compare/
 docs/superpowers/
+.DS_Store

@@ -3,6 +3,47 @@ import { Image } from 'astro:assets';
 interface Props { images: ImageMetadata[]; alt: string }
 const { images, alt } = Astro.props;
 ---
-<div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-  {images.map((img, i) => <Image src={img} alt={`${alt} ${i + 1}`} width={640} class="aspect-[4/3] w-full rounded-lg object-cover" />)}
+<div class="grid grid-cols-2 gap-[10px] md:grid-cols-4" data-lightbox-gallery>
+  {images.map((img, i) => (
+    <a href={img.src} data-index={i} class="group block aspect-[3/2] overflow-hidden">
+      <Image src={img} alt={`${alt} ${i + 1}`} width={640} class="h-full w-full object-cover transition group-hover:opacity-80" />
+    </a>
+  ))}
 </div>
+<dialog data-lightbox class="m-auto max-w-4xl bg-transparent p-0 backdrop:bg-black/80">
+  <img data-lightbox-img class="max-h-[90vh] w-full object-contain" alt="" />
+</dialog>
+<script>
+  const galleries = document.querySelectorAll<HTMLElement>('[data-lightbox-gallery]');
+  galleries.forEach((gallery) => {
+    const dialog = gallery.nextElementSibling as HTMLDialogElement | null;
+    if (!dialog || !dialog.matches('[data-lightbox]')) return;
+    const img = dialog.querySelector<HTMLImageElement>('img[data-lightbox-img]');
+    if (!img) return;
+    const links = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('a[data-index]'));
+    let current = 0;
+
+    const show = (i: number) => {
+      current = (i + links.length) % links.length;
+      const target = links[current];
+      img.src = target.href;
+      img.alt = target.querySelector('img')?.alt ?? '';
+    };
+
+    links.forEach((link, i) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        show(i);
+        dialog.showModal();
+      });
+    });
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(current + 1);
+      if (e.key === 'ArrowLeft') show(current - 1);
+    });
+  });
+</script>

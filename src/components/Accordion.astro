@@ -1,0 +1,22 @@
+---
+// Shared single-open accordion, matching live's Elementor "e-n-accordion" widget.
+// Uses the native <details name="..."> exclusive-group attribute — opening one item
+// auto-closes its siblings with zero JavaScript. See MASTER-FIX-PLAN.md 1.10.
+// Per-group wiring (which items, default-open index, body content) is consumed by
+// study/career/fasilitas pages in later batches — this component itself is Batch 1.
+interface Item { summary: string }
+interface Props { items: Item[]; groupName: string; defaultOpenIndex?: number }
+const { items, groupName, defaultOpenIndex } = Astro.props;
+---
+<div class="divide-y divide-navy/10 border border-navy/10">
+  {items.map((item, i) => (
+    <details name={groupName} open={i === defaultOpenIndex} class="group p-2.5">
+      <summary class="flex cursor-pointer items-center justify-between text-[15px] font-normal text-navy">
+        {item.summary}
+        <span class="group-open:hidden" aria-hidden="true">▾</span>
+        <span class="hidden group-open:inline" aria-hidden="true">−</span>
+      </summary>
+      <div class="pt-3"><slot name={`body-${i}`} /></div>
+    </details>
+  ))}
+</div>
