@@ -51,12 +51,14 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
   >
     <h1 class="sr-only">{page.heroTitle}</h1>
     <p class="sr-only">{page.heroSubtitle}</p>
-    <!-- Layer geometry probed off live's band element (elementor a7b774f) at 1280w:
-         band 1280x400 · students 0,112 w384 · text 398,90 w484 · ship 999,197 w266 —
-         expressed as % of the band so the composition scales 1:1 at every viewport. -->
-    <Image src={heroSplash} alt="Mahasiswa SPI Bali" width={768} class="absolute left-0 top-[28%] w-[30%]" loading="eager" fetchpriority="high" />
-    <Image src={heroTextGraphic} alt="Bisa kerja ke Kapal Pesiar!! Di Umur 18 Tahun" width={968} class="absolute left-[31.1%] top-[22.5%] w-[37.8%]" loading="eager" fetchpriority="high" />
-    <Image src={heroShip} alt="Guaranteed Work On Board" width={532} class="absolute left-[78%] top-[49.25%] w-[20.8%]" loading="eager" />
+    <!-- Layer anchors probed off live's band element at 1280w AND 1512w: the students
+         hug the band's bottom edge (flush at wide widths), the headline keeps a fixed
+         ~90px top offset (22.5% of the 400px band at 1280), and the ship badge sits in
+         the lower-right corner — so layers are anchored bottom/top like live, not
+         top-proportional. -->
+    <Image src={heroSplash} alt="Mahasiswa SPI Bali" width={768} class="absolute bottom-0 left-0 w-[30%]" loading="eager" fetchpriority="high" />
+    <Image src={heroTextGraphic} alt="Bisa kerja ke Kapal Pesiar!! Di Umur 18 Tahun" width={968} class="absolute left-[31.1%] top-[22.5%] w-[37.8%] xl:top-[90px]" loading="eager" fetchpriority="high" />
+    <Image src={heroShip} alt="Guaranteed Work On Board" width={532} class="absolute bottom-[4.5%] right-[1.2%] w-[20.8%]" loading="eager" />
   </section>
 
   <section class="mx-auto max-w-4xl px-4 py-10">
