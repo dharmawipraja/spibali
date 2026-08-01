@@ -1,19 +1,31 @@
 ---
+import { getImage } from 'astro:assets';
 import { getEntry, getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Gallery from '../components/Gallery.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
+import Accordion from '../components/Accordion.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { resolveImage } from '../lib/images';
+import bgTexture from '../assets/bg-texture.webp';
 
 const page = (await getEntry('pages', 'fasilitas'))!.data;
 const facilities = (await getCollection('facilities')).sort((a, b) => a.data.order - b.data.order);
+// Live's "light blue -> cyan gradient" hero band is the same background-scaled.webp
+// texture reused for the home hero/YAYASAN card (confirmed via live CSS: the section's
+// motion-effects-layer background-image is the identical asset) — see 4.1.
+const bg = await getImage({ src: bgTexture, width: 1600 });
 ---
 <BaseLayout title={page.title} description={page.description}>
   <PageHero title={page.heroTitle} />
 
-  <section class="mx-auto max-w-4xl px-4 py-12"><p>{page.intro}</p></section>
+  <section class="bg-cover bg-center py-12" style={`background-image:url(${bg.src})`}>
+    <div class="mx-auto grid max-w-5xl items-center gap-8 px-4 md:grid-cols-2">
+      <VideoEmbed src="/media/campus-tour.mp4" poster={resolveImage('/src/assets/facilities/kitchen-01.jpg')} title="Virtual Campus Tour SPI Bali" />
+      <p class="text-white" set:html={page.intro} />
+    </div>
+  </section>
 
   <section class="px-4 pb-12">
     <div class="mx-auto max-w-4xl space-y-8">
@@ -26,22 +38,17 @@ const facilities = (await getCollection('facilities')).sort((a, b) => a.data.ord
     </div>
   </section>
 
+  <!-- Facility accordions (4.2): single-open, "SPINERS Kitchen" open by default — the
+       only accordion group site-wide that live opens by default. The Kitchen walkthrough
+       video that used to sit above this heading is removed (F5) — live has no video in
+       any facility accordion, only the hero video above. -->
   <section class="px-4 pb-12">
-    <div class="mx-auto max-w-4xl">
-      <VideoEmbed src="/media/campus-tour.mp4" poster={resolveImage('/src/assets/facilities/kitchen-01.jpg')} title="Virtual Campus Tour SPI Bali" />
-    </div>
-  </section>
-
-  <section class="px-4 pb-12">
-    <div class="mx-auto max-w-6xl space-y-12">
-      {facilities.map((f) => (
-        <div>
-          <h3 class="text-xl">{f.data.name}</h3>
-          <p class="mt-2">{f.data.description}</p>
-          <div class="mt-4">
-            <Gallery images={f.data.gallery.map(resolveImage)} alt={f.data.name} />
-          </div>
-        </div>
+    <div class="mx-auto max-w-6xl divide-y divide-navy/10 border border-navy/10">
+      {facilities.map((f, i) => (
+        <Accordion summary={f.data.name} groupName="fasilitas" open={i === 0}>
+          <p class="mb-4">{f.data.description}</p>
+          <Gallery images={f.data.gallery.map(resolveImage)} alt={f.data.name} />
+        </Accordion>
       ))}
     </div>
   </section>
