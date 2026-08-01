@@ -33,7 +33,9 @@ test('successful submit shows success panel (stubbed)', async ({ page }) => {
   await page.getByLabel('Pekerjaan Orang Tua *').fill('Wiraswasta');
   await page.getByLabel('No. Telepon Aktif Orang Tua *').fill('08123456780');
   await page.getByLabel('No. Whatsapp Aktif Orang Tua *').fill('08123456780');
-  await page.getByLabel('Sumber Informasi *').selectOption({ index: 1 });
+  // No longer required/asterisked (matches live: pre-selected, no red asterisk) — the
+  // field already has a sensible default (5.9), select explicitly anyway for clarity.
+  await page.getByLabel('Sumber Informasi').selectOption({ index: 1 });
   await page.getByRole('button', { name: 'DAFTAR SEKARANG' }).click();
   // Target the panel by id — the always-visible banner also contains "berhasil"
   await expect(page.locator('#form-success')).toBeVisible();

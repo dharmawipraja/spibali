@@ -58,6 +58,7 @@ const institutions = defineCollection({
   schema: z.object({
     order: z.number(), name: z.string(), description: z.string(),
     logo: z.string(), vision: z.string().optional(), mission: z.array(z.string()).default([]),
+    visionMissionIntro: z.string().optional(),
   }),
 });
 

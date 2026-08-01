@@ -1,33 +1,72 @@
 ---
 import { getEntry, getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { resolveImage } from '../lib/images';
+import bgTexture from '../assets/bg-texture.webp';
+import caringTagline from '../assets/caring-banner.webp';
 
 const page = (await getEntry('pages', 'sejarah'))!.data;
 const institutions = (await getCollection('institutions')).sort((a, b) => a.data.order - b.data.order);
+const bg = await getImage({ src: bgTexture, width: 1600 });
 ---
 <BaseLayout title={page.title} description={page.description}>
   <PageHero title={page.heroTitle} />
 
-  <section class="mx-auto max-w-4xl px-4 py-12"><p>{page.intro}</p></section>
+  <!-- YAYASAN CAHAYA PERSADA block (5.1/S2): same gradient-card treatment as the
+       homepage's Company Profile card, reused here against the intro paragraph. -->
+  <section class="px-4 pb-12">
+    <div class="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-2">
+      <div class="rounded-2xl bg-cover bg-center p-8 text-center" style={`background-image:url(${bg.src})`}>
+        <h2 class="text-[31px] font-black text-white">YAYASAN CAHAYA PERSADA</h2>
+        <div class="mx-auto mt-4 grid max-w-md grid-cols-3 items-center gap-4">
+          {institutions.map((inst) => (
+            <Image src={resolveImage(inst.data.logo)} alt={inst.data.name} width={200} />
+          ))}
+        </div>
+      </div>
+      <p>{page.intro}</p>
+    </div>
+  </section>
 
   <section class="px-4 pb-12">
     <div class="mx-auto max-w-4xl space-y-16">
       {institutions.map((inst) => (
         <article>
-          <Image src={resolveImage(inst.data.logo)} alt={inst.data.name} width={200} class="mx-auto" />
-          <h2 class="mt-4 text-center text-[50px] font-black">{inst.data.name}</h2>
-          <p class="mt-4 whitespace-pre-line">{inst.data.description}</p>
-          {inst.data.vision && (
-            <blockquote class="mt-6 rounded-lg border-l-4 border-orange bg-navy/5 p-4 italic">{inst.data.vision}</blockquote>
-          )}
-          {inst.data.mission.length > 0 && (
-            <ol class="mt-4 list-decimal space-y-2 pl-5">
-              {inst.data.mission.map((m) => <li>{m}</li>)}
-            </ol>
+          {/* SPI Bali entry gets the 5.1/S7 logo banner + 5.2/S4-S6 Visi/Misi two-column
+              treatment — it's the only institution with vision/mission data. */}
+          {inst.data.vision ? (
+            <>
+              <div class="rounded-2xl bg-cover bg-center p-8 text-center" style={`background-image:url(${bg.src})`}>
+                <Image src={resolveImage(inst.data.logo)} alt={inst.data.name} width={200} class="mx-auto" />
+                <Image src={caringTagline} alt="Caring your future" width={320} class="mx-auto mt-4 w-48" />
+              </div>
+              <h2 class="mt-6 text-center text-[50px] font-black">{inst.data.name}</h2>
+              <div class="mt-4 grid gap-8 md:grid-cols-2">
+                <p class="whitespace-pre-line">{inst.data.description}</p>
+                <div>
+                  {inst.data.visionMissionIntro && <p>{inst.data.visionMissionIntro}</p>}
+                  <h3 class="mt-4 font-heading text-xl font-bold text-navy">Visi</h3>
+                  <p class="mt-2">{inst.data.vision}</p>
+                  {inst.data.mission.length > 0 && (
+                    <>
+                      <h3 class="mt-4 font-heading text-xl font-bold text-navy">Misi</h3>
+                      <ul class="mt-2 list-disc space-y-2 pl-5">
+                        {inst.data.mission.map((m) => <li>{m}</li>)}
+                      </ul>
+                    </>
+                  )}
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <Image src={resolveImage(inst.data.logo)} alt={inst.data.name} width={200} class="mx-auto" />
+              <h2 class="mt-4 text-center text-[50px] font-black">{inst.data.name}</h2>
+              <p class="mt-4 whitespace-pre-line">{inst.data.description}</p>
+            </>
           )}
         </article>
       ))}
