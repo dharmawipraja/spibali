@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import WelcomePopup from '../components/WelcomePopup.astro';
+import ScrollTop from '../components/ScrollTop.astro';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -41,6 +42,7 @@ const s = (await getEntry('settings', 'site'))!.data;
     <main><slot /></main>
     <Footer />
     <WhatsAppButton />
+    <ScrollTop />
     <WelcomePopup />
   </body>
 </html>

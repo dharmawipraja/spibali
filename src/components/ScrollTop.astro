@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/scroll-top.png';
+---
+<!-- Live (WPFront Scroll Top plugin, probed): 50x50 at right 30 / bottom 100,
+     50% opacity (100% on hover), appears after ~100px of scroll, uses the
+     plugin's stock arrow icon. -->
+<button id="scroll-top" aria-label="Kembali ke atas" hidden
+        class="fixed bottom-[100px] right-[30px] z-40 h-[50px] w-[50px] cursor-pointer opacity-50 transition-opacity duration-200 hover:opacity-100">
+  <Image src={icon} alt="" width={64} class="h-[50px] w-[50px]" />
+</button>
+
+<script>
+  const btn = document.getElementById('scroll-top') as HTMLButtonElement;
+  const toggle = () => { btn.hidden = window.scrollY <= 100; };
+  toggle();
+  window.addEventListener('scroll', toggle, { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
