@@ -53,7 +53,7 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
       <Image src={programCard} alt="Caring Your Future — Program Studi SPI Bali" width={872} class="w-full max-w-[436px]" />
       <div class="text-lg leading-[1.86] [&_p+p]:mt-4" set:html={section('Program Studi')} />
     </div>
-    <div class="mx-auto max-w-[1140px] divide-y divide-[#d4d8dd] border-y border-[#d4d8dd]">
+    <div class="mx-auto max-w-[1140px]">
       {programs.map((p) => (
         <Accordion summary={p.data.name} groupName="program-studi">
           <p>{p.data.description}</p>
@@ -70,7 +70,7 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
       <Image src={jurusanCollage} alt="Jurusan SPINERS Study Program" width={1204} class="w-full max-w-[602px]" />
       <div class="text-lg leading-[1.86]" set:html={section('Jurusan')} />
     </div>
-    <div class="mx-auto max-w-[1140px] divide-y divide-[#d4d8dd] border-y border-[#d4d8dd]">
+    <div class="mx-auto max-w-[1140px]">
       {majors.map((m) => (
         <Accordion summary={m.data.name} groupName="jurusan">
           <p>{m.data.description}</p>
