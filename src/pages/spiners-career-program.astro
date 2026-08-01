@@ -4,51 +4,57 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { resolveImage } from '../lib/images';
-import careerCollage from '../assets/career-hero-collage.webp';
 import Divider from '../components/Divider.astro';
+import { resolveImage } from '../lib/images';
 
 const page = (await getEntry('pages', 'career'))!.data;
 const programs = (await getCollection('programs', (p) => p.data.kind === 'career')).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const intro = page.intro ?? page.sections[0]?.body ?? '';
+// Live image widths within the 399px left column (probed at 1280):
+// intro collage (1.1) 379px at column edge; cruise ship-badge (1.2) 322px;
+// land-base landmarks (1.3) 359px.
+const imgWidth = (name: string) => (name.includes('Cruise') ? 322 : 359);
 ---
 <BaseLayout title={page.title} description={page.description}>
   <PageHero title={page.heroTitle} />
 
-  <section class="mx-auto max-w-4xl px-4 pb-6"><p>{intro}</p></section>
-
-  <!-- Hero image band: same missing-hero pattern as the study page (P2), same fix applies. -->
-  <section class="mx-auto max-w-5xl px-4 pb-12">
-    <Image src={careerCollage} alt="SPINERS Career Program" width={1600} class="w-full" loading="eager" />
-  </section>
-
-  <!-- Single cohesive section per program: image + orange tagline H2 + name H2 + paragraph
-       (3.5) — replaces the old duplicated teaser+detail blocks. -->
-  <section class="px-4 pb-12">
-    <div class="mx-auto max-w-5xl space-y-16">
-      {programs.map((p) => (
-        <>
-        <Divider />
-        <article class="grid gap-6 md:grid-cols-2 md:items-center">
-          {p.data.image && (
-            <Image src={resolveImage(p.data.image)} alt={p.data.name} width={640} class="aspect-[4/3] w-full rounded-lg object-cover" />
-          )}
-          <div>
-            {p.data.tagline && <h2 class="font-heading text-[50px] font-black text-orange">{p.data.tagline}</h2>}
-            <h2 class="font-heading text-[50px] font-black text-navy">{p.data.name}</h2>
-            <p class="mt-3">{p.data.descriptionBefore ?? p.data.description}</p>
-            {p.data.accreditationList && (
-              <ul class="mt-3 list-disc pl-5">{p.data.accreditationList.map((a) => <li>{a}</li>)}</ul>
-            )}
-            {p.data.descriptionAfter && <p class="mt-3">{p.data.descriptionAfter}</p>}
-          </div>
-        </article>
-        </>
-      ))}
+  <!-- Intro: two-column (probed): 1.1 collage 379px left, 18px/1.86 copy right, 20px gap. -->
+  <section class="mx-auto max-w-6xl px-4 pb-12">
+    <div class="grid items-start gap-5 md:grid-cols-[379px_1fr]">
+      <Image src={resolveImage('/src/assets/career-01.webp')} alt="SPINERS Career Program" width={758} class="w-full max-w-[379px]" loading="eager" />
+      <p class="text-lg leading-[1.86]" set:html={page.intro} />
     </div>
   </section>
 
+  {programs.map((p) => (
+    <>
+    <Divider />
+    <!-- Live structure (probed): centered navy 50px/900 name, then left orange 35px/600
+         tagline, then image (399px col, centered) beside 18px/1.86 copy. -->
+    <section class="px-4 pb-12">
+      <div class="mx-auto max-w-6xl">
+        <h2 class="text-center font-heading text-[50px] font-black leading-tight text-navy">{p.data.name}</h2>
+        {p.data.tagline && <h3 class="mt-5 text-[35px] font-semibold leading-tight text-orange">{p.data.tagline}</h3>}
+        <div class="mt-10 grid items-start gap-5 md:grid-cols-[399px_1fr]">
+          <div class="flex justify-center">
+            {p.data.image && (
+              <Image src={resolveImage(p.data.image)} alt={p.data.name} width={imgWidth(p.data.name) * 2} class="w-full" style={`max-width:${imgWidth(p.data.name)}px`} />
+            )}
+          </div>
+          <div class="space-y-4 text-lg leading-[1.86] [&_p+p]:mt-4">
+            <div set:html={p.data.descriptionBefore ?? p.data.description} />
+            {p.data.accreditationList && (
+              <ul class="list-disc pl-5">{p.data.accreditationList.map((a) => <li>{a}</li>)}</ul>
+            )}
+            {p.data.descriptionAfter && <div set:html={p.data.descriptionAfter} />}
+          </div>
+        </div>
+      </div>
+    </section>
+    </>
+  ))}
+
+  <Divider class="mt-[25px] mb-[166px]" />
   <CtaBand photo />
 </BaseLayout>
