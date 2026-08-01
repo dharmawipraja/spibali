@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
-import logo from '../assets/logo-alt.webp';
+import logo from '../assets/logo.webp';
 import { ROUTES } from '../lib/routes';
 import { SOCIAL_ICONS as icons } from '../lib/social-icons';
 const settings = (await getEntry('settings', 'site'))!.data;
@@ -26,31 +26,34 @@ const socialLinks = [
 
 const year = 2025;
 ---
-<footer class="bg-navy text-white" role="contentinfo">
-  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3">
+<!-- Live footer (probed at 1280w): WHITE main area in the 1120px column — logo +
+     navy 20px/600 contact lines at x80, plain gray link list at x556 (no column
+     headings), navy-circle icons with blue #0133B7 uppercase labels at x888 —
+     followed by a full-width navy copyright strip (14px/600, 24px side padding). -->
+<footer class="bg-white" role="contentinfo">
+  <!-- Column starts probed at x80/556/888 within the 1120 col → 436/292/312 + gap-10. -->
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 pb-24 pt-[142px] md:grid-cols-[436fr_292fr_312fr]">
     <div>
-      <Image src={logo} alt="Sekolah Perhotelan Internasional" width={240} class="h-16 w-auto" />
-      <address class="mt-4 not-italic leading-relaxed text-white/80">
-        <a href={settings.mapsUrl} target="_blank" rel="noopener" class="block hover:text-orange">{settings.address}</a>
-        <span class="mt-2 block">Telp. {settings.phone}</span>
-        <a href={`mailto:${settings.email}`} class="mt-2 block hover:text-orange">Email {settings.email}</a>
+      <Image src={logo} alt="Sekolah Perhotelan Internasional" width={552} class="w-[276px] max-w-full" />
+      <address class="mt-6 space-y-4 not-italic">
+        <a href={settings.mapsUrl} target="_blank" rel="noopener" class="block max-w-[358px] text-[20px] font-semibold leading-snug text-navy hover:text-orange">{settings.address}</a>
+        <span class="block text-[20px] font-semibold text-navy">Telp. {settings.phone}</span>
+        <a href={`mailto:${settings.email}`} class="block text-[20px] font-semibold text-navy hover:text-orange">Email {settings.email}</a>
       </address>
     </div>
-    <nav aria-label="Tautan halaman">
-      <h2 class="font-heading text-lg text-white">Halaman</h2>
-      <ul class="mt-4 space-y-2">
+    <nav aria-label="Tautan halaman" class="md:pt-2">
+      <ul class="space-y-6">
         {pageLinks.map((link) => (
-          <li><a href={link.href} class="text-white/80 hover:text-orange">{link.label}</a></li>
+          <li><a href={link.href} class="text-[15px] font-medium text-[#33373D] hover:text-navy">{link.label}</a></li>
         ))}
       </ul>
     </nav>
-    <nav aria-label="Tautan sosial">
-      <h2 class="font-heading text-lg text-white">Ikuti Kami</h2>
-      <ul class="mt-4 space-y-2">
+    <nav aria-label="Tautan sosial" class="md:pt-2">
+      <ul class="space-y-5">
         {socialLinks.map((link) => (
           <li>
-            <a href={link.href} target="_blank" rel="noopener" class="flex items-center gap-3 text-white/80 hover:text-orange">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10">
+            <a href={link.href} target="_blank" rel="noopener" class="flex items-center gap-4 text-[15px] font-semibold uppercase text-[#0133B7] hover:text-orange">
+              <span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-navy text-white">
                 <svg viewBox={icons[link.label].viewBox} class="h-4 w-4 fill-current" aria-hidden="true"><path d={icons[link.label].path}></path></svg>
               </span>
               {link.label}
@@ -60,8 +63,8 @@ const year = 2025;
       </ul>
     </nav>
   </div>
-  <div class="border-t border-white/10">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-sm text-white/70 md:flex-row">
+  <div class="bg-navy">
+    <div class="flex flex-col items-center justify-between gap-2 px-6 py-8 text-sm font-semibold text-[#F5F5F5] md:flex-row">
       <p>&copy; {year} Sekolah Perhotelan Internasional. All rights reserved.</p>
       <a href="https://www.instagram.com/sirkala.kreatif" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-orange">
         <svg viewBox="0 0 576 512" class="hidden h-3.5 w-3.5 fill-current md:inline" aria-hidden="true"><path d="M528 0H48C21.5 0 0 21.5 0 48v320c0 26.5 21.5 48 48 48h192l-16 48h-72c-13.3 0-24 10.7-24 24s10.7 24 24 24h272c13.3 0 24-10.7 24-24s-10.7-24-24-24h-72l-16-48h192c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48zm-16 352H64V64h448v288z"></path></svg>
