@@ -1,22 +1,22 @@
 ---
-// Shared single-open accordion, matching live's Elementor "e-n-accordion" widget.
+// Shared single-open accordion item, matching live's Elementor "e-n-accordion" widget.
 // Uses the native <details name="..."> exclusive-group attribute — opening one item
-// auto-closes its siblings with zero JavaScript. See MASTER-FIX-PLAN.md 1.10.
-// Per-group wiring (which items, default-open index, body content) is consumed by
-// study/career/fasilitas pages in later batches — this component itself is Batch 1.
-interface Item { summary: string }
-interface Props { items: Item[]; groupName: string; defaultOpenIndex?: number }
-const { items, groupName, defaultOpenIndex } = Astro.props;
+// auto-closes its siblings sharing the same groupName, with zero JavaScript. See
+// MASTER-FIX-PLAN.md 1.10.
+//
+// Usage — wrap a `.map()` of these in a `divide-y divide-navy/10 border border-navy/10`
+// container (each page owns that wrapper since group membership/order is page-specific);
+// body content is the component's default slot (not a named slot — named slots can't be
+// dynamically generated per loop-index in Astro's compiler, a default slot sidesteps that
+// entirely and is passed through fine from inside a `.map()`).
+interface Props { summary: string; groupName: string; open?: boolean }
+const { summary, groupName, open = false } = Astro.props;
 ---
-<div class="divide-y divide-navy/10 border border-navy/10">
-  {items.map((item, i) => (
-    <details name={groupName} open={i === defaultOpenIndex} class="group p-2.5">
-      <summary class="flex cursor-pointer items-center justify-between text-[15px] font-normal text-navy">
-        {item.summary}
-        <span class="group-open:hidden" aria-hidden="true">▾</span>
-        <span class="hidden group-open:inline" aria-hidden="true">−</span>
-      </summary>
-      <div class="pt-3"><slot name={`body-${i}`} /></div>
-    </details>
-  ))}
-</div>
+<details name={groupName} open={open} class="group p-2.5">
+  <summary class="flex cursor-pointer items-center justify-between text-[15px] font-normal text-navy">
+    {summary}
+    <span class="group-open:hidden" aria-hidden="true">▾</span>
+    <span class="hidden group-open:inline" aria-hidden="true">−</span>
+  </summary>
+  <div class="pt-3"><slot /></div>
+</details>

@@ -4,50 +4,79 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import Accordion from '../components/Accordion.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { resolveImage } from '../lib/images';
+import studyCollage from '../assets/study-hero-collage.webp';
+import heroMascots from '../assets/hero-mascots.png';
+import caringTagline from '../assets/caring-banner.webp';
 
 const page = (await getEntry('pages', 'study'))!.data;
+const settings = (await getEntry('settings', 'site'))!.data;
 const programs = (await getCollection('programs', (p) => p.data.kind === 'study')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const majors = (await getCollection('majors')).sort((a, b) => a.data.order - b.data.order);
+const sections = Object.fromEntries(page.sections.map((x) => [x.heading, x.body]));
+function section(key: string): string {
+  const body = sections[key];
+  if (body === undefined) throw new Error(`pages/study.json is missing required section heading: "${key}"`);
+  return body;
+}
+const consultText = section('Konsultasi Karir Gratis').replace(
+  'DISINI',
+  `<a href="https://wa.me/${settings.whatsapp}" target="_blank" rel="noopener" class="font-bold underline">DISINI</a>`,
+);
 ---
 <BaseLayout title={page.title} description={page.description}>
   <PageHero title={page.heroTitle} />
-  <section class="mx-auto max-w-4xl px-4 py-12"><p>{page.intro}</p></section>
+  <section class="mx-auto max-w-4xl px-4 pb-6"><p>{page.intro}</p></section>
+
+  <!-- Hero image band (3.1): live's 5-student collage with decorative splashes and the
+       "Caring your future" tagline baked into the artwork. -->
+  <section class="mx-auto max-w-5xl px-4 pb-12">
+    <Image src={studyCollage} alt="SPINERS Study Program" width={1600} class="w-full" loading="eager" />
+  </section>
+
   <section class="px-4 pb-12">
     <SectionHeading first="Program" rest="Studi" />
-    <div class="mx-auto max-w-4xl space-y-6">
+    <div class="mx-auto grid max-w-5xl gap-8 pb-10 md:grid-cols-2 md:items-center">
+      <p set:html={section('Program Studi')} />
+      <Image src={heroMascots} alt="Mahasiswa SPI Bali" width={640} class="mx-auto w-full max-w-sm rounded-lg" />
+    </div>
+    <div class="mx-auto max-w-4xl divide-y divide-navy/10 border border-navy/10">
       {programs.map((p) => (
-        <article class="rounded-lg border border-navy/10 p-6 shadow-sm">
-          <div class="flex flex-wrap items-center gap-3">
-            <h3 class="text-xl">{p.data.name}</h3>
-            {p.data.duration && <span class="rounded-full bg-orange px-3 py-1 text-sm font-bold text-white">{p.data.duration}</span>}
-          </div>
-          <p class="mt-3">{p.data.description}</p>
-          {p.data.highlights.length > 0 && (
-            <ul class="mt-3 list-disc pl-5">{p.data.highlights.map((h) => <li>{h}</li>)}</ul>
-          )}
-        </article>
+        <Accordion summary={p.data.name} groupName="program-studi">
+          <p>{p.data.description}</p>
+        </Accordion>
       ))}
     </div>
   </section>
+
   <section class="px-4 pb-12">
     <SectionHeading first="" rest="Jurusan" />
-    <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
+    <div class="mx-auto grid max-w-5xl gap-8 pb-10 md:grid-cols-2 md:items-center">
+      <p>{section('Jurusan')}</p>
+      <Image src={studyCollage} alt="Jurusan SPINERS Study Program" width={1600} class="mx-auto w-full max-w-sm rounded-lg" />
+    </div>
+    <div class="mx-auto max-w-4xl divide-y divide-navy/10 border border-navy/10">
       {majors.map((m) => (
-        <article class="overflow-hidden rounded-lg shadow-md">
-          <Image src={resolveImage(m.data.image)} alt={m.data.name} width={640} class="aspect-[4/3] object-cover" />
-          <div class="p-5">
-            <h3 class="text-lg">{m.data.name}</h3>
-            <p class="mt-1 text-sm font-bold text-orange">Terakreditasi: {m.data.accreditation}</p>
-            <p class="mt-3">{m.data.description}</p>
-            <div class="mt-3 flex flex-wrap gap-2">{m.data.careers.map((c) => <span class="rounded-full bg-navy/10 px-3 py-1 text-sm text-navy">{c}</span>)}</div>
-          </div>
-        </article>
+        <Accordion summary={m.data.name} groupName="jurusan">
+          <p>{m.data.description}</p>
+        </Accordion>
       ))}
     </div>
   </section>
+
+  <!-- Mid-page WhatsApp consult banner (3.3) -->
+  <section class="px-4 py-14">
+    <div class="mx-auto max-w-4xl rounded-2xl bg-[linear-gradient(188deg,var(--color-blue-bright)_0%,#1337D5_100%)] p-8 text-center text-white md:mx-[calc(50%-50vw)] md:w-screen md:max-w-none md:rounded-none">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-lg font-bold" set:html={consultText} />
+        <Image src={caringTagline} alt="Caring your future" width={400} class="mx-auto mt-6 w-48" />
+      </div>
+    </div>
+  </section>
+
   <CtaBand photo />
 </BaseLayout>

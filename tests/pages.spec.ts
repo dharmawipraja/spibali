@@ -26,8 +26,9 @@ test('study program page', async ({ page }) => {
   // "Tingkat Dasar" (referencing the first-year program), which would otherwise make an
   // unscoped getByText match ambiguously (strict mode).
   await expect(page.getByText('Tingkat Dasar').first()).toBeVisible();
-  // Scoped with .first(): the accreditation number appears in both the badge line
-  // ("Terakreditasi: 518/LA-LPK/XII/2021") and in the full major description verbatim.
+  // The Jurusan accordion is collapsed by default (matches live) — the accreditation
+  // number lives inside the "Food and Beverage Product" item's body, so open it first.
+  await page.locator('summary', { hasText: 'Food and Beverage Product' }).click();
   await expect(page.getByText('518/LA-LPK/XII/2021').first()).toBeVisible();
 });
 

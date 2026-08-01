@@ -36,7 +36,11 @@ const programs = defineCollection({
   loader: json('./src/content/programs'),
   schema: z.object({
     order: z.number(), kind: z.enum(['study', 'career']), name: z.string(),
+    tagline: z.string().optional(),
     duration: z.string().optional(), description: z.string(),
+    descriptionBefore: z.string().optional(),
+    accreditationList: z.array(z.string()).optional(),
+    descriptionAfter: z.string().optional(),
     highlights: z.array(z.string()).default([]), image: z.string().optional(),
   }),
 });

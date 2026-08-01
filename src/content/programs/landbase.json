@@ -2,7 +2,15 @@
   "order": 5,
   "kind": "career",
   "name": "Land Base Career Program",
-  "description": "Land Base Career Program adalah salah satu program karir di Kampus SPI yang siap membantu kamu untuk bisa kerja atau magang di hotel berbintang yang ada di dalam maupun luar negeri ! kamu bisa mengikuti Australia Career & Education Program, America J1 Internship Program, Middle-East Work and Internship Program, dan program karir luar negeri lainnya. Penempatan On The Job Training sepenuhnya akan dibantu oleh Kampus SPI di berbagai hotel berbintang yang ada di Bali !",
+  "tagline": "Berkarir di hotel luar negeri bukan cuma mimpi !",
+  "description": "Land Base Career Program adalah salah satu program karir di Kampus SPI yang siap membantu kamu untuk bisa kerja atau magang di hotel berbintang yang ada di dalam maupun luar negeri ! kamu bisa mengikuti Australia Career & Education Program, America J1 Internship Program, Middle-East Work and Internship Program, dan program karir luar negeri lainnya. Penempatan On The Job Training sepenuhnya akan dibantu oleh Kampus SPI di berbagai hotel berbintang yang ada di Bali ! Kampus SPI adalah kampus pariwisata yang sudah terakreditasi dan dipercaya oleh industri pariwisata dan perhotelan dalam menyalurkan mahasiswa yang berkualitas untuk bisa bekerja atau internship di luar negeri dengan nomor akreditasi: 178/LA-LPK/XI/2018 untuk program FnB Service, 518/LA-LPK/XII/2021 untuk program FnB Product, dan 66/LA-LPN/X/2024 untuk program Housekeeping. Kenapa akreditasi di kampus perhotelan itu penting ? untuk bisa melaksanakan program internship di luar negeri membutuhkan sertifikat legalitas nasional yang diakui secara global, sehingga kampus bisa dipercaya dalam mendidik mahasiswa berkualitas untuk bisa disalurkan internship di luar negeri, Akreditasi Kampus SPI dilaksanakan oleh Lembaga Akreditasi – Lembaga Pelatihan Kerja (LA-LPK).",
+  "descriptionBefore": "Land Base Career Program adalah salah satu program karir di Kampus SPI yang siap membantu kamu untuk bisa kerja atau magang di hotel berbintang yang ada di dalam maupun luar negeri ! kamu bisa mengikuti Australia Career & Education Program, America J1 Internship Program, Middle-East Work and Internship Program, dan program karir luar negeri lainnya. Penempatan On The Job Training sepenuhnya akan dibantu oleh Kampus SPI di berbagai hotel berbintang yang ada di Bali ! Kampus SPI adalah kampus pariwisata yang sudah terakreditasi dan dipercaya oleh industri pariwisata dan perhotelan dalam menyalurkan mahasiswa yang berkualitas untuk bisa bekerja atau internship di luar negeri dengan nomor akreditasi:",
+  "accreditationList": [
+    "178/LA-LPK/XI/2018 untuk program FnB Service,",
+    "518/LA-LPK/XII/2021 untuk program FnB Product, dan",
+    "66/LA-LPN/X/2024 untuk program Housekeeping"
+  ],
+  "descriptionAfter": "Kenapa akreditasi di kampus perhotelan itu penting ? untuk bisa melaksanakan program internship di luar negeri membutuhkan sertifikat legalitas nasional yang diakui secara global, sehingga kampus bisa dipercaya dalam mendidik mahasiswa berkualitas untuk bisa disalurkan internship di luar negeri, Akreditasi Kampus SPI dilaksanakan oleh Lembaga Akreditasi – Lembaga Pelatihan Kerja (LA-LPK).",
   "highlights": ["Australia Career & Education", "America J1 Internship", "Middle-East Work"],
   "image": "/src/assets/career-02.webp"
 }
