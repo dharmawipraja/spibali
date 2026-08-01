@@ -10,6 +10,8 @@ test.beforeEach(async ({ page }) => {
 test('layout chrome renders on home', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('banner')).toBeVisible();
+  // Footer content is entrance-animated (hidden until scrolled into view, like live).
+  await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
   await expect(page.getByRole('contentinfo')).toContainText('Sekolah Perhotelan Internasional');
   await expect(page.locator('a[href*="wa.me/6287761424284"]').first()).toBeVisible();
 });
@@ -22,7 +24,10 @@ test('homepage renders all sections', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'SPINERS Study Program' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Virtual Campus Tour' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Our Company Profile' })).toBeVisible();
-  await expect(page.getByText('Diskon Biaya Kuliah')).toBeVisible();
+  // CTA band is entrance-animated (hidden until scrolled into view, like live).
+  const diskon = page.getByText('Diskon Biaya Kuliah');
+  await diskon.scrollIntoViewIfNeeded();
+  await expect(diskon).toBeVisible();
   await expect(page.locator('.snap-x li')).toHaveCount(16);
 });
 
