@@ -45,7 +45,7 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
        video that used to sit above this heading is removed (F5) — live has no video in
        any facility accordion, only the hero video above. -->
   <section class="px-4 pb-12">
-    <div class="mx-auto max-w-6xl divide-y divide-navy/10 border border-navy/10">
+    <div class="mx-auto max-w-6xl ">
       {facilities.map((f, i) => (
         <Accordion summary={f.data.name} groupName="fasilitas" open={i === 0}>
           <p class="mb-4">{f.data.description}</p>
