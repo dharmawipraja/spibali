@@ -61,8 +61,9 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
     <Image src={heroShip} alt="Guaranteed Work On Board" width={532} class="absolute bottom-[4.5%] right-[1.2%] w-[20.8%]" loading="eager" />
   </section>
 
-  <section class="mx-auto max-w-4xl px-4 py-10">
-    <p set:html={page.intro} />
+  <!-- Live: 18px / 1.86 line-height in the standard 1120px content column (probed). -->
+  <section class="mx-auto max-w-6xl px-4 py-10">
+    <p class="text-lg leading-[1.86]" set:html={page.intro} />
   </section>
 
   <section class="px-4 py-14">
