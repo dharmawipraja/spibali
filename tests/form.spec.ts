@@ -1,5 +1,12 @@
 import { test, expect } from '@playwright/test';
 
+// The welcome popup (session-gated, see WelcomePopup.astro) would overlay every
+// first navigation; pre-dismiss it so these tests exercise the page beneath.
+// Dedicated popup behavior tests live in popup.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('spi-popup-dismissed', '1'));
+});
+
 test('form blocks empty submit and shows validation', async ({ page }) => {
   await page.goto('/pendaftaran/');
   await page.getByRole('button', { name: 'DAFTAR SEKARANG' }).click();

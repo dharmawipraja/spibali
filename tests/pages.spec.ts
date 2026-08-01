@@ -1,5 +1,12 @@
 import { test, expect } from '@playwright/test';
 
+// The welcome popup (session-gated, see WelcomePopup.astro) would overlay every
+// first navigation; pre-dismiss it so these tests exercise the page beneath.
+// Dedicated popup behavior tests live in popup.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('spi-popup-dismissed', '1'));
+});
+
 test('layout chrome renders on home', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('banner')).toBeVisible();

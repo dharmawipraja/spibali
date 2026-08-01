@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import logo from '../assets/logo.webp';
+import mascots from '../assets/hero-mascots.png';
+import { ROUTES } from '../lib/routes';
+import { SOCIAL_ICONS } from '../lib/social-icons';
+
+const s = (await getEntry('settings', 'site'))!.data;
+const home = (await getEntry('pages', 'home'))!.data;
+
+const socials = [
+  { label: 'LOCATION', href: s.mapsUrl },
+  { label: 'WHATSAPP', href: `https://wa.me/${s.whatsapp}` },
+  { label: 'INSTAGRAM', href: s.instagram },
+  { label: 'FACEBOOK', href: s.facebook },
+  { label: 'TIK TOK', href: s.tiktok },
+  { label: 'EMAIL', href: `mailto:${s.email}` },
+] satisfies { label: keyof typeof SOCIAL_ICONS; href: string }[];
+---
+<div id="welcome-popup" class="fixed inset-0 z-[70] hidden items-center justify-center p-4">
+  <div data-popup-backdrop class="absolute inset-0 bg-black/60"></div>
+  <div role="dialog" aria-modal="true" aria-label="Selamat datang di SPI Bali"
+       class="relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl md:p-8">
+    <button id="popup-close" aria-label="Tutup" class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-navy/60 transition hover:bg-navy/5 hover:text-navy">
+      <svg viewBox="0 0 320 512" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"></path></svg>
+    </button>
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <Image src={logo} alt="Sekolah Perhotelan Internasional" width={200} class="h-14 w-auto" />
+        <h2 class="mt-4 font-heading text-lg font-bold text-navy">{home.heroTitle}</h2>
+        <h2 class="mt-2 font-heading text-xl font-extrabold text-orange">{home.heroSubtitle}</h2>
+        <div class="mt-5 flex flex-col gap-3">
+          <a href={ROUTES.pendaftaran} data-popup-cta class="rounded-full bg-orange px-6 py-3 text-center font-bold text-white transition hover:brightness-110">PENDAFTARAN MAHASISWA BARU</a>
+          <a href={ROUTES.home} data-popup-cta class="rounded-full bg-navy px-6 py-3 text-center font-bold text-white transition hover:brightness-110">KE SITUS UTAMA</a>
+          <a href={s.brosurUrl} target="_blank" rel="noopener" data-popup-cta class="rounded-full bg-navy px-6 py-3 text-center font-bold text-white transition hover:brightness-110">E-BROSUR</a>
+        </div>
+        <ul class="mt-5 flex items-center gap-3">
+          {socials.map((link) => (
+            <li>
+              <a href={link.href} target="_blank" rel="noopener" aria-label={link.label} class="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-white transition hover:bg-orange">
+                <svg viewBox={SOCIAL_ICONS[link.label].viewBox} class="h-4 w-4 fill-current" aria-hidden="true"><path d={SOCIAL_ICONS[link.label].path}></path></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Image src={mascots} alt="Mahasiswa SPI Bali" width={480} class="mx-auto hidden w-full max-w-xs md:block" />
+    </div>
+  </div>
+</div>
+
+<script>
+  const KEY = 'spi-popup-dismissed';
+  const root = document.getElementById('welcome-popup');
+  if (root && !sessionStorage.getItem(KEY)) {
+    const closeBtn = document.getElementById('popup-close') as HTMLButtonElement;
+    const backdrop = root.querySelector<HTMLElement>('[data-popup-backdrop]')!;
+
+    root.classList.replace('hidden', 'flex');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+
+    const dismiss = () => {
+      sessionStorage.setItem(KEY, '1');
+      root.classList.replace('flex', 'hidden');
+      document.body.style.overflow = '';
+    };
+
+    closeBtn.addEventListener('click', dismiss);
+    backdrop.addEventListener('click', dismiss);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !root.classList.contains('hidden')) dismiss();
+    });
+    // CTA clicks count as engagement: persist the flag, let navigation proceed.
+    root.querySelectorAll<HTMLAnchorElement>('[data-popup-cta]').forEach((a) =>
+      a.addEventListener('click', () => sessionStorage.setItem(KEY, '1')));
+  }
+</script>
