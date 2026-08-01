@@ -12,16 +12,16 @@ const menu = [
     { label: 'Lokasi & Galeri', href: ROUTES.lokasi } ] },
 ];
 ---
-<header class="sticky top-0 z-40 bg-navy text-white shadow-md">
+<header class="sticky top-0 z-40 bg-white text-[#7a7a7a] shadow-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
     <a href={ROUTES.home} aria-label="Beranda SPI Bali">
       <Image src={logo} alt="Sekolah Perhotelan Internasional" width={200} class="h-12 w-auto" loading="eager" />
     </a>
     <nav aria-label="Menu utama" class="hidden items-center gap-1 md:flex">
-      <a href={ROUTES.home} class="px-4 py-3 font-bold hover:text-orange">HOME</a>
+      <a href={ROUTES.home} class="px-4 py-3 font-bold text-[#7a7a7a] hover:text-navy">HOME</a>
       {menu.map((group) => (
         <div class="group relative">
-          <button class="px-4 py-3 font-bold group-hover:text-orange" aria-haspopup="true" aria-expanded="false">{group.label} ▾</button>
+          <button class="px-4 py-3 font-bold text-[#7a7a7a] group-hover:text-navy" aria-haspopup="true" aria-expanded="false">{group.label} ▾</button>
           <div class="invisible absolute left-0 top-full min-w-56 rounded-b bg-white text-navy opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
             {group.items.map((i) => <a href={i.href} class="block px-4 py-3 hover:bg-navy/5">{i.label}</a>)}
           </div>
@@ -30,16 +30,16 @@ const menu = [
       <a href={ROUTES.pendaftaran} class="px-[20px] py-[13px] font-semibold text-[#7a7a7a] transition hover:text-orange">PENDAFTARAN</a>
     </nav>
     <button id="menu-toggle" class="p-3 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
-      <span class="block h-0.5 w-6 bg-white"></span><span class="mt-1.5 block h-0.5 w-6 bg-white"></span><span class="mt-1.5 block h-0.5 w-6 bg-white"></span>
+      <span class="block h-0.5 w-6 bg-navy"></span><span class="mt-1.5 block h-0.5 w-6 bg-navy"></span><span class="mt-1.5 block h-0.5 w-6 bg-navy"></span>
     </button>
   </div>
-  <div id="mobile-menu" hidden class="border-t border-white/10 bg-navy px-4 pb-4 md:hidden">
-    <a href={ROUTES.home} class="block py-3 font-bold">HOME</a>
+  <div id="mobile-menu" hidden class="border-t border-navy/10 bg-white px-4 pb-4 md:hidden">
+    <a href={ROUTES.home} class="block py-3 font-bold text-[#7a7a7a]">HOME</a>
     {menu.map((group) => (
       <div>
-        <button class="mobile-group flex w-full items-center justify-between py-3 font-bold" aria-expanded="false">{group.label}<span>▾</span></button>
+        <button class="mobile-group flex w-full items-center justify-between py-3 font-bold text-[#7a7a7a]" aria-expanded="false">{group.label}<span>▾</span></button>
         <div hidden class="pl-4">
-          {group.items.map((i) => <a href={i.href} class="block py-3">{i.label}</a>)}
+          {group.items.map((i) => <a href={i.href} class="block py-3 text-[#7a7a7a] hover:text-navy">{i.label}</a>)}
         </div>
       </div>
     ))}
