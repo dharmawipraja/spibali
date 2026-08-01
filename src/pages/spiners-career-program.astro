@@ -6,6 +6,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { resolveImage } from '../lib/images';
 import careerCollage from '../assets/career-hero-collage.webp';
+import Divider from '../components/Divider.astro';
 
 const page = (await getEntry('pages', 'career'))!.data;
 const programs = (await getCollection('programs', (p) => p.data.kind === 'career')).sort(
@@ -28,6 +29,8 @@ const intro = page.intro ?? page.sections[0]?.body ?? '';
   <section class="px-4 pb-12">
     <div class="mx-auto max-w-5xl space-y-16">
       {programs.map((p) => (
+        <>
+        <Divider />
         <article class="grid gap-6 md:grid-cols-2 md:items-center">
           {p.data.image && (
             <Image src={resolveImage(p.data.image)} alt={p.data.name} width={640} class="aspect-[4/3] w-full rounded-lg object-cover" />
@@ -42,6 +45,7 @@ const intro = page.intro ?? page.sections[0]?.body ?? '';
             {p.data.descriptionAfter && <p class="mt-3">{p.data.descriptionAfter}</p>}
           </div>
         </article>
+        </>
       ))}
     </div>
   </section>

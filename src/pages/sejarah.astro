@@ -7,6 +7,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { resolveImage } from '../lib/images';
 import bgTexture from '../assets/bg-texture.webp';
 import caringTagline from '../assets/caring-banner.webp';
+import Divider from '../components/Divider.astro';
 
 const page = (await getEntry('pages', 'sejarah'))!.data;
 const institutions = (await getCollection('institutions')).sort((a, b) => a.data.order - b.data.order);
@@ -34,6 +35,8 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
   <section class="px-4 pb-12">
     <div class="mx-auto max-w-4xl space-y-16">
       {institutions.map((inst) => (
+        <>
+        <Divider />
         <article>
           {/* SPI Bali entry gets the 5.1/S7 logo banner + 5.2/S4-S6 Visi/Misi two-column
               treatment — it's the only institution with vision/mission data. */}
@@ -69,9 +72,11 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
             </>
           )}
         </article>
+        </>
       ))}
     </div>
   </section>
 
+  <Divider />
   <CtaBand />
 </BaseLayout>

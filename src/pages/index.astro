@@ -12,6 +12,7 @@ import VideoEmbed from '../components/VideoEmbed.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { resolveImage } from '../lib/images';
 import { ROUTES } from '../lib/routes';
+import Divider from '../components/Divider.astro';
 
 const page = (await getEntry('pages', 'home'))!.data;
 const s = (await getEntry('settings', 'site'))!.data;
@@ -75,6 +76,7 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
     </div>
   </section>
 
+  <Divider />
   <section class="px-4 py-14">
     <SectionHeading first="SPINERS" rest="Career Program" />
     <div class="mx-auto max-w-6xl">
@@ -91,6 +93,7 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
     </div>
   </section>
 
+  <Divider />
   <section class="px-4 py-14">
     <SectionHeading first="SPINERS" rest="Study Program" />
     <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
@@ -103,6 +106,7 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
     </div>
   </section>
 
+  <Divider />
   <section class="px-4 py-14">
     <SectionHeading first="Virtual" rest="Campus Tour" />
     <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
@@ -114,6 +118,7 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
     </div>
   </section>
 
+  <Divider />
   <section class="px-4 py-14">
     <SectionHeading first="Our" rest="Company Profile" />
     <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
@@ -133,5 +138,6 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
     </div>
   </section>
 
+  <Divider />
   <CtaBand photo />
 </BaseLayout>

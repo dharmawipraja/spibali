@@ -9,6 +9,7 @@ import CtaBand from '../components/CtaBand.astro';
 import studyCollage from '../assets/study-hero-collage.webp';
 import heroMascots from '../assets/hero-mascots.png';
 import caringTagline from '../assets/caring-banner.webp';
+import Divider from '../components/Divider.astro';
 
 const page = (await getEntry('pages', 'study'))!.data;
 const settings = (await getEntry('settings', 'site'))!.data;
@@ -37,6 +38,7 @@ const consultText = section('Konsultasi Karir Gratis').replace(
     <Image src={studyCollage} alt="SPINERS Study Program" width={1600} class="w-full" loading="eager" />
   </section>
 
+  <Divider />
   <section class="px-4 pb-12">
     <SectionHeading first="Program" rest="Studi" />
     <div class="mx-auto grid max-w-5xl gap-8 pb-10 md:grid-cols-2 md:items-center">
@@ -52,6 +54,7 @@ const consultText = section('Konsultasi Karir Gratis').replace(
     </div>
   </section>
 
+  <Divider />
   <section class="px-4 pb-12">
     <SectionHeading first="" rest="Jurusan" />
     <div class="mx-auto grid max-w-5xl gap-8 pb-10 md:grid-cols-2 md:items-center">
@@ -77,5 +80,6 @@ const consultText = section('Konsultasi Karir Gratis').replace(
     </div>
   </section>
 
+  <Divider />
   <CtaBand photo />
 </BaseLayout>

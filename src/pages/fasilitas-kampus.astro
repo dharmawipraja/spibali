@@ -9,6 +9,7 @@ import Accordion from '../components/Accordion.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { resolveImage } from '../lib/images';
 import bgTexture from '../assets/bg-texture.webp';
+import Divider from '../components/Divider.astro';
 
 const page = (await getEntry('pages', 'fasilitas'))!.data;
 const facilities = (await getCollection('facilities')).sort((a, b) => a.data.order - b.data.order);
@@ -27,6 +28,7 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
     </div>
   </section>
 
+  <Divider />
   <section class="px-4 pb-12">
     <div class="mx-auto max-w-4xl space-y-8">
       {page.sections.map((s) => (
@@ -53,5 +55,6 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
     </div>
   </section>
 
+  <Divider />
   <CtaBand photo showButton={false} hideOnMobile />
 </BaseLayout>

@@ -5,6 +5,8 @@ import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Gallery from '../components/Gallery.astro';
 import MapEmbed from '../components/MapEmbed.astro';
+import Divider from '../components/Divider.astro';
+import CtaBand from '../components/CtaBand.astro';
 
 const page = (await getEntry('pages', 'lokasi'))!.data;
 const s = (await getEntry('settings', 'site'))!.data;
@@ -48,6 +50,7 @@ const igImages = Object.entries(igImagesGlob)
   </section>
 
   <!-- "GALERI SPI" heading + Instagram follow CTA (4.8) around the static curated gallery -->
+  <Divider />
   <section class="px-4 pb-12">
     <SectionHeading first="" rest="GALERI SPI" />
     <div class="mb-8 text-center">
@@ -60,4 +63,7 @@ const igImages = Object.entries(igImagesGlob)
       <Gallery images={igImages} alt="Galeri Kampus SPI Bali" />
     </div>
   </section>
+
+  <Divider />
+  <CtaBand photo />
 </BaseLayout>
