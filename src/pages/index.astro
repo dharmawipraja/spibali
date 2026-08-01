@@ -1,7 +1,10 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
-import heroMascots from '../assets/hero-mascots.png';
+import bgTexture from '../assets/bg-texture.webp';
+import heroSplash from '../assets/hero-splash.png';
+import heroTextGraphic from '../assets/home-hero.png';
+import heroShip from '../assets/hero-ship.webp';
 import Carousel from '../components/Carousel.astro';
 import CtaBand from '../components/CtaBand.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -32,22 +35,31 @@ function section(key: string): string {
   if (s === undefined) throw new Error(`pages/home.json is missing required section heading: "${key}" — do not rename section headings`);
   return s;
 }
+
+// Live's hero is a CSS background texture (reused for the YAYASAN/SPI gradient cards
+// too, see 2.4/5.1) with 3 transparent image layers composited on top — not a single
+// flattened banner image. See MASTER-FIX-PLAN.md 2.1.
+const bg = await getImage({ src: bgTexture, width: 1600 });
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <!-- Hero: merged funnel content -->
-  <section class="bg-navy px-4 py-14 text-white">
-    <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
-      <div>
-        <h1 class="text-3xl font-bold text-white md:text-4xl">{page.heroTitle}</h1>
-        <p class="mt-4 text-xl font-bold text-orange">{page.heroSubtitle}</p>
-        <p class="mt-4 text-white/90">{page.intro}</p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href={ROUTES.pendaftaran} class="rounded-[40px] bg-orange px-6 py-3 font-medium">PENDAFTARAN MAHASISWA BARU</a>
-          <a href={s.brosurUrl} target="_blank" rel="noopener" class="rounded-[40px] border-2 border-white px-6 py-3 font-medium">E-BROSUR</a>
-        </div>
-      </div>
-      <Image src={heroMascots} alt="Mahasiswa SPI Bali" width={800} class="mx-auto w-full max-w-md" loading="eager" fetchpriority="high" />
+  <!-- Hero: live's 4-layer composition (texture bg + splash/people + headline text + ship/ribbon).
+       No visible HTML heading/paragraph/buttons on live's hero band itself (confirmed via
+       live screenshot with popup dismissed) — kept accessible via sr-only heading/intro. -->
+  <section
+    class="bg-cover bg-center bg-no-repeat py-6 md:bg-fixed md:py-10"
+    style={`background-image:url(${bg.src})`}
+  >
+    <h1 class="sr-only">{page.heroTitle}</h1>
+    <p class="sr-only">{page.heroSubtitle}</p>
+    <div class="mx-auto flex max-w-6xl items-center gap-1 px-1 sm:gap-3 sm:px-4">
+      <Image src={heroSplash} alt="Mahasiswa SPI Bali" width={700} class="w-[34%] shrink-0" loading="eager" fetchpriority="high" />
+      <Image src={heroTextGraphic} alt="Bisa kerja ke Kapal Pesiar!! Di Umur 18 Tahun" width={700} class="w-[42%] shrink-0" loading="eager" fetchpriority="high" />
+      <Image src={heroShip} alt="Guaranteed Work On Board" width={500} class="w-[24%] shrink-0" />
     </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-10">
+    <p set:html={page.intro} />
   </section>
 
   <section class="px-4 py-14">
@@ -62,12 +74,16 @@ function section(key: string): string {
   <section class="px-4 py-14">
     <SectionHeading first="SPINERS" rest="Career Program" />
     <div class="mx-auto max-w-6xl">
-      <Carousel images={igImages} href={s.instagram} label="Testimoni mahasiswa SPI Bali di Instagram" />
-      <div class="mx-auto mt-8 max-w-3xl space-y-4">
-        <p>{section('SPINERS Career Program')} <a href={ROUTES.career} class="font-bold text-blue-bright underline">Baca selengkapnya disini</a></p>
-        <p>{section('SPINERS Career Program 2')} <a href={s.instagram} target="_blank" rel="noopener" class="font-bold text-blue-bright underline">testimoni mahasiswa disini !</a></p>
+      <div class="rounded-2xl bg-[linear-gradient(188deg,var(--color-blue-bright)_0%,#1337D5_100%)] p-6 text-white md:mx-[calc(50%-50vw)] md:w-screen md:rounded-none md:p-10">
+        <div class="md:mx-auto md:max-w-6xl">
+          <Carousel images={igImages} href={s.instagram} label="Testimoni mahasiswa SPI Bali di Instagram" />
+          <div class="mx-auto mt-8 max-w-3xl space-y-4">
+            <p set:html={`${section('SPINERS Career Program')} <a href="${ROUTES.career}" class="font-bold text-white underline">Baca selengkapnya disini</a>`} />
+            <p>{section('SPINERS Career Program 2')} <a href={s.instagram} target="_blank" rel="noopener" class="font-bold text-white underline">testimoni mahasiswa disini !</a></p>
+          </div>
+          <div class="mt-6 text-center"><a href={ROUTES.career} class="inline-block rounded-[40px] bg-orange px-6 py-3 font-medium text-white">Selengkapnya</a></div>
+        </div>
       </div>
-      <div class="mt-6 text-center"><a href={ROUTES.career} class="inline-block rounded-[40px] bg-orange px-6 py-3 font-medium text-white">Selengkapnya</a></div>
     </div>
   </section>
 
@@ -75,12 +91,9 @@ function section(key: string): string {
     <SectionHeading first="SPINERS" rest="Study Program" />
     <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
       {majors.map((m) => (
-        <div class="flex flex-col overflow-hidden rounded-lg shadow-md">
-          <Image src={resolveImage(m.data.image)} alt={m.data.name} width={640} class="aspect-4/3 object-cover" />
-          <div class="flex grow flex-col p-5">
-            <h3 class="text-lg">{m.data.name}</h3>
-            <a href={ROUTES.study} class="mt-auto inline-block self-start rounded-[40px] bg-navy px-5 py-2.5 font-medium text-white">Selengkapnya</a>
-          </div>
+        <div class="flex flex-col items-center">
+          <Image src={resolveImage(m.data.image)} alt={m.data.name} width={640} class="w-full max-w-xs" />
+          <a href={ROUTES.study} class="mt-4 inline-block rounded-[40px] bg-navy px-5 py-2.5 font-medium text-white">Selengkapnya</a>
         </div>
       ))}
     </div>
@@ -100,8 +113,8 @@ function section(key: string): string {
   <section class="px-4 py-14">
     <SectionHeading first="Our" rest="Company Profile" />
     <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
-      <div class="text-center">
-        <h3 class="text-2xl">YAYASAN CAHAYA PERSADA</h3>
+      <div class="rounded-2xl bg-cover bg-center p-8 text-center" style={`background-image:url(${bg.src})`}>
+        <h3 class="text-[31px] font-black text-white">YAYASAN CAHAYA PERSADA</h3>
         <div class="mx-auto mt-4 grid max-w-md grid-cols-3 items-center gap-4">
           {institutions.map((inst) => (
             <Image src={resolveImage(inst.data.logo)} alt={inst.data.name} width={200} />
@@ -109,7 +122,7 @@ function section(key: string): string {
         </div>
       </div>
       <div>
-        <p>{section('Our Company Profile')}</p>
+        <p set:html={section('Our Company Profile')} />
         <p class="mt-3">Berikut company profile dari 3 lembaga yang ada di Yayasan Cahaya Persada:</p>
         <a href={ROUTES.sejarah} class="mt-6 inline-block rounded-[40px] bg-navy px-6 py-3 font-medium text-white">Selengkapnya</a>
       </div>
