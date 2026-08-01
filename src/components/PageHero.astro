@@ -15,7 +15,7 @@ const target = idx >= 0 ? (underline as string) : title;
 const after = idx >= 0 ? title.slice(idx + (underline as string).length) : '';
 ---
 <section class="px-4 pt-12 pb-8 text-center">
-  <h1 class="font-heading text-[50px] font-black text-navy">
+  <h1 class="font-heading text-[50px] font-black leading-[1.4] text-navy">
     {before}<Underline>{target}</Underline>{after}
   </h1>
 </section>
