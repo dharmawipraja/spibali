@@ -1,33 +1,19 @@
 name: CI & Deploy
 on:
   push: { branches: [main] }
-  pull_request:
   workflow_dispatch:
 
 jobs:
-  # test:
-  #   runs-on: ubuntu-latest
-  #   env: { PUBLIC_WEB3FORMS_KEY: '${{ vars.PUBLIC_WEB3FORMS_KEY }}' }
-  #   steps:
-  #     - uses: actions/checkout@v7
-  #     - uses: actions/setup-node@v7
-  #       with: { node-version: 22, cache: npm }
-  #     - run: npm ci
-  #     - run: npx astro check
-  #     - run: npm run build
-  #     - run: npx playwright install --with-deps chromium
-  #     - run: npm test
-  #     - run: npx -y @lhci/cli autorun
-  #     - uses: actions/upload-artifact@v7
-  #       if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-  #       with: { name: dist, path: dist, include-hidden-files: true }
-
   deploy:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    env: { PUBLIC_WEB3FORMS_KEY: '${{ vars.PUBLIC_WEB3FORMS_KEY }}' }
     steps:
-      - uses: actions/download-artifact@v8
-        with: { name: dist, path: dist }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
       - uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
