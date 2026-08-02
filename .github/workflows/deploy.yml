@@ -9,8 +9,8 @@ jobs:
   #   runs-on: ubuntu-latest
   #   env: { PUBLIC_WEB3FORMS_KEY: '${{ vars.PUBLIC_WEB3FORMS_KEY }}' }
   #   steps:
-  #     - uses: actions/checkout@v4
-  #     - uses: actions/setup-node@v4
+  #     - uses: actions/checkout@v7
+  #     - uses: actions/setup-node@v7
   #       with: { node-version: 22, cache: npm }
   #     - run: npm ci
   #     - run: npx astro check
@@ -18,7 +18,7 @@ jobs:
   #     - run: npx playwright install --with-deps chromium
   #     - run: npm test
   #     - run: npx -y @lhci/cli autorun
-  #     - uses: actions/upload-artifact@v4
+  #     - uses: actions/upload-artifact@v7
   #       if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
   #       with: { name: dist, path: dist, include-hidden-files: true }
 
@@ -26,9 +26,9 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: dist, path: dist }
-      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
