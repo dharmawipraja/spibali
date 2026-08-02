@@ -1,21 +1,148 @@
 ---
-// Shared single-open accordion item, matching live's Elementor "e-n-accordion" widget
-// (probed on /spiners-study-program/ at 1280): items contiguous 67px rows in a 1140px
-// box; summary padding 10px with 10px gap; navy 13x15 FA icon LEFT of the 24px/600
-// navy title (chevron-down closed / minus open); title line box 45px (lh ~1.875);
-// each summary carries 1px #D5D8DC top+bottom borders (adjacent rows show a
-// doubled 2px separator between rows); the open content box carries its own full
-// 1px #D5D8DC border — exactly as live computes in both states.
-interface Props { summary: string; groupName: string; open?: boolean }
-const { summary, groupName, open = false } = Astro.props;
+// Elementor "e-n-accordion" — shared component, two live variants probed at 1280px:
+// • study (/spiners-study-program): summary p-[10px], 24px/600, content pl-[21px], 1140px
+// • fasilitas (/fasilitas-kampus): summary px-[25px] py-[15px], 24px/800, content p-[10px], 1120px
+interface Props {
+  summary: string;
+  groupName: string;
+  open?: boolean;
+  variant?: 'study' | 'fasilitas';
+}
+const { summary, groupName, open = false, variant = 'study' } = Astro.props;
+
+const summaryClass =
+  variant === 'fasilitas'
+    ? 'flex cursor-pointer list-none items-center gap-[10px] border border-[#D5D8DC] px-[25px] py-[15px] text-[24px] font-extrabold leading-[1.857] text-navy [&::-webkit-details-marker]:hidden'
+    : 'flex cursor-pointer list-none items-center gap-[10px] border border-[#D5D8DC] p-[10px] text-[24px] font-semibold leading-[1.875] text-navy [&::-webkit-details-marker]:hidden';
+
+const contentClass =
+  variant === 'fasilitas'
+    ? 'border border-[#D5D8DC] p-[10px]'
+    : 'border border-[#D5D8DC] py-[10px] pl-[21px] pr-[10px] text-lg leading-[1.86] text-body [&_p+p]:mt-4';
 ---
-<details name={groupName} open={open} class="group">
-  <summary class="flex cursor-pointer list-none items-center gap-[10px] border border-[#D5D8DC] p-[10px] text-[24px] font-semibold leading-[1.875] text-navy [&::-webkit-details-marker]:hidden">
+<details
+  data-accordion-group={groupName}
+  open={open}
+  class="accordion-item group flex flex-col"
+  data-accordion-item
+>
+  <summary class={summaryClass}>
     <svg viewBox="0 0 448 512" class="h-[15px] w-[13px] shrink-0 fill-navy group-open:hidden" aria-hidden="true"><path d="M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"></path></svg>
     <svg viewBox="0 0 448 512" class="hidden h-[15px] w-[13px] shrink-0 fill-navy group-open:block" aria-hidden="true"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg>
     {summary}
   </summary>
-  <!-- Live content box: 10px padding + 11px inner offset (text at x91), 18px/1.86 gray
-       body matching the page paragraphs, inline bold preserved. -->
-  <div class="border border-[#D5D8DC] py-[10px] pl-[21px] pr-[10px] text-lg leading-[1.86] text-body [&_p+p]:mt-4"><slot /></div>
+  <div
+    class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out group-open:grid-rows-[1fr] [.is-animating_&]:transition-none"
+    data-accordion-panel
+  >
+    <div class="min-h-0 overflow-hidden">
+      <div class={contentClass}><slot /></div>
+    </div>
+  </div>
 </details>
+
+<script>
+  if (!document.documentElement.dataset.accordionBound) {
+    document.documentElement.dataset.accordionBound = '1';
+
+    const DURATION = 300;
+
+    const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+
+    const animateHeight = (
+      el: HTMLDetailsElement,
+      fromH: number,
+      toH: number,
+      onDone: () => void,
+    ) => {
+      el.classList.add('is-animating');
+      el.style.overflow = 'hidden';
+      el.style.height = `${fromH}px`;
+
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = easeInOut(Math.min((now - start) / DURATION, 1));
+        el.style.height = `${fromH + (toH - fromH) * t}px`;
+
+        if (t < 1) {
+          requestAnimationFrame(tick);
+          return;
+        }
+
+        el.classList.remove('is-animating');
+        el.style.height = '';
+        el.style.overflow = '';
+        onDone();
+      };
+      requestAnimationFrame(tick);
+    };
+
+    document.addEventListener(
+      'click',
+      (e) => {
+        const summary = (e.target as Element | null)?.closest('summary');
+        if (!summary) return;
+
+        const details = summary.closest<HTMLDetailsElement>('details[data-accordion-item]');
+        const groupName = details?.dataset.accordionGroup;
+        if (!details || !groupName) return;
+
+        const group = document.querySelectorAll<HTMLDetailsElement>(
+          `details[data-accordion-group="${CSS.escape(groupName)}"][data-accordion-item]`,
+        );
+        const openOther = [...group].find((d) => d.open && d !== details);
+        const summaryH = summary.getBoundingClientRect().height;
+
+        if (details.open) {
+          e.preventDefault();
+          const fromH = details.getBoundingClientRect().height;
+          animateHeight(details, fromH, summaryH, () => {
+            details.open = false;
+          });
+          return;
+        }
+
+        if (openOther) {
+          e.preventDefault();
+
+          const fromH = openOther.getBoundingClientRect().height;
+          const toStart = summaryH;
+
+          details.open = true;
+          void details.offsetHeight;
+          const contentH =
+            details.querySelector('[data-accordion-panel]')?.firstElementChild?.scrollHeight ?? 0;
+          const toEnd = toStart + contentH;
+
+          openOther.classList.add('is-animating');
+          details.classList.add('is-animating');
+          openOther.style.overflow = 'hidden';
+          details.style.overflow = 'hidden';
+          openOther.style.height = `${fromH}px`;
+          details.style.height = `${toStart}px`;
+
+          const start = performance.now();
+          const tick = (now: number) => {
+            const t = easeInOut(Math.min((now - start) / DURATION, 1));
+            openOther.style.height = `${fromH + (summaryH - fromH) * t}px`;
+            details.style.height = `${toStart + (toEnd - toStart) * t}px`;
+
+            if (t < 1) {
+              requestAnimationFrame(tick);
+              return;
+            }
+
+            openOther.open = false;
+            for (const el of [openOther, details]) {
+              el.classList.remove('is-animating');
+              el.style.height = '';
+              el.style.overflow = '';
+            }
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      true,
+    );
+  }
+</script>

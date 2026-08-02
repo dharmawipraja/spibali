@@ -2,9 +2,17 @@
   "title": "Lokasi & Galeri - Sekolah Perhotelan Internasional",
   "description": "Lokasi Kampus SPI yang strategis di pusat kota Denpasar beserta galeri foto kampus dan fasilitas SPINERS Garden Villa.",
   "heroTitle": "LOKASI & GALERI",
-  "intro": "Lokasi Kampus SPI sangat strategis berada di pusat kota Denpasar, dengan <strong>akses jalan raya utama</strong> dan dikelilingi berbagai fasilitas yang memudahkan mahasiswa untuk <strong>kuliah, bersosialisasi, maupun menikmati waktu luang tanpa harus bepergian jauh !</strong>\n\nDi sekitar Kampus SPI tersedia banyak kos-kosan, tempat makan, tempat nongkrong, hingga pusat perbelanjaan ditambah dengan tempat hiburan seperti pantai, mall dan juga taman kota yang nyaman sehingga mahasiswa bisa bersantai setelah kesibukan perkuliahan.\n\nGedung utama Kampus SPI dan head office GSP Bali berada di satu gedung yang sama dan SPINERS Garden Villa sebagai tempat praktikum mahasiswa berada di lokasi yang sangat dekat dengan gedung utama Kampus SPI.",
+  "intro": "<p><b>Lokasi Kampus SPI sangat strategis berada di pusat kota Denpasar</b>, dengan <b>akses jalan raya utama</b> dan dikelilingi berbagai fasilitas yang memudahkan mahasiswa untuk <b>kuliah, bersosialisasi, maupun menikmati waktu luang tanpa harus bepergian jauh !</b></p><p>Di sekitar Kampus SPI tersedia banyak kos-kosan, tempat makan, tempat nongkrong, hingga pusat perbelanjaan ditambah dengan tempat hiburan seperti pantai, mall dan juga taman kota yang nyaman sehingga mahasiswa bisa bersantai setelah kesibukan perkuliahan.</p><p>Gedung utama Kampus SPI dan head office GSP Bali berada di satu gedung yang sama dan SPINERS Garden Villa sebagai tempat praktikum mahasiswa berada di lokasi yang sangat dekat dengan gedung utama Kampus SPI.</p>",
   "sections": [
-    { "heading": "Sekolah Perhotelan Internasional & GSP Bali", "body": "Jalan Merdeka No.19 Renon, Sumerta Kelod, Kec. Denpasar Tim., Kota Denpasar, Bali 80239" },
-    { "heading": "SPINERS Garden Villa\nLAB Praktikum & TUK", "body": "Jl. Merdeka I No.8, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80239" }
+    {
+      "heading": "Sekolah Perhotelan Internasional\n& GSP Bali",
+      "body": "Jalan Merdeka No.19 Renon, Sumerta Kelod, Kec. Denpasar Tim., Kota Denpasar, Bali 80239",
+      "mapQuery": "SPI BALI"
+    },
+    {
+      "heading": "SPINERS Garden Villa\nLAB Praktikum & TUK",
+      "body": "Jl. Merdeka I No.8, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80239",
+      "mapQuery": "SPI BALI LAB PRAKTIKUM"
+    }
   ]
 }

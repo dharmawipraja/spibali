@@ -20,7 +20,7 @@ const pages = defineCollection({
     title: z.string(), description: z.string(),
     heroTitle: z.string(), heroSubtitle: z.string().optional(),
     intro: z.string().optional(),
-    sections: z.array(z.object({ heading: z.string(), body: z.string() })).default([]),
+    sections: z.array(z.object({ heading: z.string(), body: z.string(), mapQuery: z.string().optional() })).default([]),
   }),
 });
 
@@ -57,8 +57,9 @@ const institutions = defineCollection({
   loader: json('./src/content/institutions'),
   schema: z.object({
     order: z.number(), name: z.string(), description: z.string(),
-    logo: z.string(), vision: z.string().optional(), mission: z.array(z.string()).default([]),
-    visionMissionIntro: z.string().optional(),
+    logo: z.string(), bannerLogo: z.string().optional(),
+    vision: z.string().optional(), mission: z.array(z.string()).default([]),
+    visionMissionIntro: z.string().optional(), visionMissionHtml: z.string().optional(),
   }),
 });
 

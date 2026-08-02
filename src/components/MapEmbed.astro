@@ -1,20 +1,36 @@
 ---
-interface Props { query: string; label: string }
-const { query, label } = Astro.props;
+interface Props { query: string; label: string; immediate?: boolean }
+const { query, label, immediate = false } = Astro.props;
+const src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=m&z=10&output=embed&iwloc=near`;
 ---
-<div data-map class="relative aspect-video overflow-hidden rounded-lg bg-navy/5">
-  <button class="absolute inset-0 flex items-center justify-center font-bold text-navy underline" data-q={encodeURIComponent(query)}>
-    Klik untuk memuat peta — {label}
-  </button>
+<div data-map class="relative h-[300px] w-full overflow-hidden bg-navy/5">
+  {immediate ? (
+    <iframe
+      src={src}
+      class="absolute inset-0 h-full w-full border-0"
+      title={label}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    />
+  ) : (
+    <button
+      class="absolute inset-0 flex items-center justify-center font-bold text-navy underline"
+      data-q={encodeURIComponent(query)}
+    >
+      Klik untuk memuat peta — {label}
+    </button>
+  )}
 </div>
-<script>
-  document.querySelectorAll<HTMLButtonElement>('[data-map] button').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const f = document.createElement('iframe');
-      f.src = `https://www.google.com/maps?q=${btn.dataset.q}&output=embed`;
-      f.className = 'absolute inset-0 h-full w-full border-0';
-      f.title = btn.textContent ?? 'Peta';
-      f.loading = 'lazy';
-      btn.replaceWith(f);
-    }));
-</script>
+{!immediate && (
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-map] button').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = `https://maps.google.com/maps?q=${btn.dataset.q}&t=m&z=10&output=embed&iwloc=near`;
+        f.className = 'absolute inset-0 h-full w-full border-0';
+        f.title = btn.textContent ?? 'Peta';
+        f.loading = 'lazy';
+        btn.replaceWith(f);
+      }));
+  </script>
+)}

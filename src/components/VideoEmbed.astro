@@ -1,9 +1,22 @@
 ---
 import { getImage } from 'astro:assets';
-interface Props { src: string; poster: ImageMetadata; title: string }
-const { src, poster, title } = Astro.props;
-const optimizedPoster = await getImage({ src: poster, width: 900, format: 'webp' });
+interface Props {
+  src: string;
+  poster?: ImageMetadata;
+  title: string;
+  preload?: 'none' | 'metadata' | 'auto';
+  class?: string;
+}
+const { src, poster, title, preload = 'none', class: className = 'w-full' } = Astro.props;
+const optimizedPoster = poster ? await getImage({ src: poster, width: 900, format: 'webp' }) : null;
 ---
-<video controls preload="none" poster={optimizedPoster.src} title={title} class="w-full">
+<video
+  controls
+  controlslist="nodownload"
+  preload={preload}
+  poster={optimizedPoster?.src}
+  title={title}
+  class={className}
+>
   <source src={src} type="video/mp4" />
 </video>

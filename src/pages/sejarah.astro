@@ -1,81 +1,79 @@
 ---
-import { getEntry, getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { resolveImage } from '../lib/images';
+import { getCollection, getEntry } from 'astro:content';
 import bgTexture from '../assets/bg-texture.webp';
 import caringTagline from '../assets/caring-banner.webp';
+import spiBannerLogo from '../assets/logo-alt.webp';
+import spiInstitution from '../content/institutions/spi.json';
+import CtaBand from '../components/CtaBand.astro';
 import Divider from '../components/Divider.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { resolveImage } from '../lib/images';
 
 const page = (await getEntry('pages', 'sejarah'))!.data;
 const institutions = (await getCollection('institutions')).sort((a, b) => a.data.order - b.data.order);
+const [spi, gsp, lsp] = institutions;
 const bg = await getImage({ src: bgTexture, width: 1600 });
+
+// Live body copy: 18px / 1.86 line-height, #7a7a7a, bold links, paragraph spacing.
+const prose =
+  'text-lg leading-[1.86] text-body [&_p+p]:mt-4 [&_a]:font-bold [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5';
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} />
+  <PageHero title={page.heroTitle} underline="PROFILE" />
 
-  <!-- YAYASAN CAHAYA PERSADA block (5.1/S2): same gradient-card treatment as the
-       homepage's Company Profile card, reused here against the intro paragraph. -->
+  <!-- Live (probed): 444px gradient card + intro copy; SPI logo full-width, GSP/LSP row below. -->
   <section class="px-4 pb-12">
-    <div class="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-2">
-      <div class="rounded-2xl bg-cover bg-center p-8 text-center" style={`background-image:url(${bg.src})`}>
+    <div class="mx-auto grid max-w-6xl items-center gap-[30px] md:grid-cols-[444px_1fr]">
+      <div class="rounded-[15px] bg-cover bg-center p-[10px] text-center" style={`background-image:url(${bg.src})`}>
         <h2 class="text-[31px] font-black text-white">YAYASAN CAHAYA PERSADA</h2>
-        <div class="mx-auto mt-4 grid max-w-md grid-cols-3 items-center gap-4">
-          {institutions.map((inst) => (
-            <Image src={resolveImage(inst.data.logo)} alt={inst.data.name} width={200} />
-          ))}
+        <div class="mx-auto mt-4 max-w-md space-y-4">
+          <Image src={resolveImage(spi.data.logo)} alt={spi.data.name} width={404} class="mx-auto w-full max-w-[202px]" />
+          <div class="flex items-center justify-center gap-4">
+            <Image src={resolveImage(gsp.data.logo)} alt={gsp.data.name} width={364} class="max-w-[182px]" />
+            <Image src={resolveImage(lsp.data.logo)} alt={lsp.data.name} width={260} class="max-w-[130px]" />
+          </div>
         </div>
       </div>
-      <p>{page.intro}</p>
+      <div class={prose} set:html={page.intro} />
     </div>
   </section>
 
-  <section class="px-4 pb-12">
-    <div class="mx-auto max-w-4xl space-y-16">
-      {institutions.map((inst) => (
-        <>
-        <Divider />
-        <article>
-          {/* SPI Bali entry gets the 5.1/S7 logo banner + 5.2/S4-S6 Visi/Misi two-column
-              treatment — it's the only institution with vision/mission data. */}
-          {inst.data.vision ? (
-            <>
-              <div class="rounded-2xl bg-cover bg-center p-8 text-center" style={`background-image:url(${bg.src})`}>
-                <Image src={resolveImage(inst.data.logo)} alt={inst.data.name} width={200} class="mx-auto" />
-                <Image src={caringTagline} alt="Caring your future" width={320} class="mx-auto mt-4 w-48" />
-              </div>
-              <h2 class="mt-6 text-center text-[50px] font-black">{inst.data.name}</h2>
-              <div class="mt-4 grid gap-8 md:grid-cols-2">
-                <p class="whitespace-pre-line">{inst.data.description}</p>
-                <div>
-                  {inst.data.visionMissionIntro && <p>{inst.data.visionMissionIntro}</p>}
-                  <h3 class="mt-4 font-heading text-xl font-bold text-navy">Visi</h3>
-                  <p class="mt-2">{inst.data.vision}</p>
-                  {inst.data.mission.length > 0 && (
-                    <>
-                      <h3 class="mt-4 font-heading text-xl font-bold text-navy">Misi</h3>
-                      <ul class="mt-2 list-disc space-y-2 pl-5">
-                        {inst.data.mission.map((m) => <li>{m}</li>)}
-                      </ul>
-                    </>
-                  )}
-                </div>
-              </div>
-            </>
-          ) : (
-            <>
-              <Image src={resolveImage(inst.data.logo)} alt={inst.data.name} width={200} class="mx-auto" />
-              <h2 class="mt-4 text-center text-[50px] font-black">{inst.data.name}</h2>
-              <p class="mt-4 whitespace-pre-line">{inst.data.description}</p>
-            </>
+  {institutions.map((inst) => (
+    <>
+      <Divider />
+      <section class="px-4 pb-12">
+        <div class="mx-auto max-w-6xl">
+          <h2 class="text-center font-heading text-[50px] font-black leading-tight text-navy">{inst.data.name}</h2>
+
+          {inst.id === 'spi' && (
+            <div
+              class="mt-6 flex items-center justify-center gap-8 rounded-[15px] bg-cover bg-center py-[25px]"
+              style={`background-image:url(${bg.src})`}
+            >
+              <Image src={spiBannerLogo} alt={inst.data.name} width={416} class="max-w-[208px]" />
+              <Image src={caringTagline} alt="Caring your future" width={872} class="max-w-[436px]" />
+            </div>
           )}
-        </article>
-        </>
-      ))}
-    </div>
-  </section>
+
+          {inst.id === 'spi' ? (
+            <div class="mt-6 grid gap-8 md:grid-cols-2">
+              <div class={prose} set:html={inst.data.description} />
+              <div class={prose} set:html={spiInstitution.visionMissionHtml} />
+            </div>
+          ) : inst.id === 'lsp' ? (
+            <div class="mt-6 grid gap-8 md:grid-cols-[440px_1fr]">
+              <div aria-hidden="true" />
+              <div class={prose} set:html={inst.data.description} />
+            </div>
+          ) : (
+            <div class={`mt-6 ${prose}`} set:html={inst.data.description} />
+          )}
+        </div>
+      </section>
+    </>
+  ))}
 
   <Divider class="mt-[25px] mb-[166px]" />
   <CtaBand />

@@ -13,48 +13,70 @@ import Divider from '../components/Divider.astro';
 
 const page = (await getEntry('pages', 'fasilitas'))!.data;
 const facilities = (await getCollection('facilities')).sort((a, b) => a.data.order - b.data.order);
-// Live's "light blue -> cyan gradient" hero band is the same background-scaled.webp
-// texture reused for the home hero/YAYASAN card (confirmed via live CSS: the section's
-// motion-effects-layer background-image is the identical asset) — see 4.1.
 const bg = await getImage({ src: bgTexture, width: 1600 });
+
+// Inline intro HTML (dev getEntry can strip styled spans from JSON — same workaround as sejarah SPI banner).
+const videoIntro =
+  '<p><span style="font-weight: bold; color: #ffffff; font-size: 20px;">Fasilitas di Kampus SPI berstandar internasional sesuai kebutuhan industri perhotelan dan kapal pesiar</span><span style="color: #ffffff; font-size: 20px;">, pembelajaran akan dipandu oleh instruktur atau dosen berpengalaman yang masih aktif di industri perhotelan dan kapal pesiar. Kampus SPI memiliki SPINERS Garden Villa sebagai lab praktikum dilengkapi dengan <i>kitchen</i>, <i>restaurant, bar</i>, dan <i>room berstandar</i> internasional.</span></p>';
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} />
+  <PageHero
+    title={page.heroTitle}
+    underline="CAMPUS TOUR"
+    class="!px-[10px] !pt-[10px] !pb-[55px]"
+  />
 
-  <section class="bg-cover bg-center py-12" style={`background-image:url(${bg.src})`}>
-    <div class="mx-auto grid max-w-5xl items-center gap-8 px-4 md:grid-cols-2">
-      <VideoEmbed src="/media/campus-tour.mp4" poster={resolveImage('/src/assets/facilities/kitchen-01.jpg')} title="Virtual Campus Tour SPI Bali" />
-      <p class="text-white" set:html={page.intro} />
+  <!-- Live: 640px band, flex row 622+518, columns stretch to 620px with justify-center. -->
+  <section
+    class="min-h-[640px] bg-auto bg-left-top bg-repeat px-[10px]"
+    style={`background-image:url(${bg.src})`}
+  >
+    <div class="mx-auto flex min-h-[640px] max-w-[1140px] flex-col py-[10px] md:flex-row md:items-stretch">
+      <div class="flex flex-col justify-center p-[10px] md:w-[622px] md:shrink-0">
+        <VideoEmbed
+          src="/media/campus-tour.mp4"
+          title="Virtual Campus Tour SPI Bali"
+          preload="metadata"
+          class="aspect-video h-[338px] w-full max-w-[602px] object-cover"
+        />
+      </div>
+      <div class="flex flex-col justify-center p-[10px] md:w-[518px] md:shrink-0">
+        <div
+          class="mx-auto max-w-[486px] [&_i]:italic [&_p]:mb-[28.8px] [&_span]:text-[20px] [&_span]:leading-[37.14px] [&_span]:text-white"
+          set:html={videoIntro}
+        />
+      </div>
     </div>
   </section>
 
-  <Divider />
-  <section class="px-4 pb-12">
-    <div class="mx-auto max-w-4xl space-y-8">
+  <Divider class="my-[70px]" />
+  <section class="px-[10px] pb-12">
+    <div class="mx-auto max-w-[1140px] py-[10px]">
       {page.sections.map((s) => (
-        <div>
-          <h2 class="text-[40px] font-bold">{s.heading}</h2>
-          <p class="mt-3 whitespace-pre-line">{s.body}</p>
-        </div>
+        <>
+          <h1 class="mb-5 text-[40px] font-black leading-[48px] text-navy">{s.heading}</h1>
+          <div
+            class="ml-5 max-w-[1120px] text-lg leading-[1.86] text-body [&_a]:font-bold [&_ul]:mb-[27px] [&_ul]:ml-0 [&_ul]:list-disc [&_ul]:list-outside [&_ul]:pl-0 [&_ul]:space-y-0"
+            set:html={s.body}
+          />
+        </>
       ))}
     </div>
   </section>
 
-  <!-- Facility accordions (4.2): single-open, "SPINERS Kitchen" open by default — the
-       only accordion group site-wide that live opens by default. The Kitchen walkthrough
-       video that used to sit above this heading is removed (F5) — live has no video in
-       any facility accordion, only the hero video above. -->
-  <section class="px-4 pb-12">
-    <div class="mx-auto max-w-6xl ">
-      {facilities.map((f, i) => (
-        <Accordion summary={f.data.name} groupName="fasilitas" open={i === 0}>
-          <p class="mb-4">{f.data.description}</p>
-          <Gallery images={f.data.gallery.map(resolveImage)} alt={f.data.name} />
-        </Accordion>
-      ))}
+  <!-- Same Accordion component as study-program, fasilitas variant matches live Elementor settings. -->
+  <section class="px-[10px] pb-12">
+    <div class="mx-auto max-w-[1140px] py-[10px]">
+      <div class="mx-auto max-w-[1120px]">
+        {facilities.map((f, i) => (
+          <Accordion summary={f.data.name} groupName="fasilitas" variant="fasilitas" open={i === 0}>
+            <Gallery images={f.data.gallery.map(resolveImage)} alt={f.data.name} />
+          </Accordion>
+        ))}
+      </div>
     </div>
   </section>
 
   <Divider class="mt-[25px] mb-[166px]" />
-  <CtaBand photo showButton={false} hideOnMobile />
+  <CtaBand photo />
 </BaseLayout>

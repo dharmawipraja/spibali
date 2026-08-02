@@ -5,45 +5,150 @@ const { images, alt } = Astro.props;
 ---
 <div class="grid grid-cols-2 gap-[10px] md:grid-cols-4" data-lightbox-gallery>
   {images.map((img, i) => (
-    <a href={img.src} data-index={i} class="group block aspect-[3/2] overflow-hidden">
-      <Image src={img} alt={`${alt} ${i + 1}`} width={640} class="h-full w-full object-cover transition group-hover:opacity-80" />
-    </a>
+    <button
+      type="button"
+      data-index={i}
+      data-src={img.src}
+      data-alt={`${alt} ${i + 1}`}
+      class="gallery-thumb relative block aspect-[3/2] cursor-pointer overflow-hidden border-0 bg-transparent p-0"
+    >
+      <Image src={img} alt={`${alt} ${i + 1}`} width={640} class="h-full w-full object-cover" />
+      <!-- Live Elementor gallery hover: 50% black overlay, 800ms transition. -->
+      <span
+        class="gallery-thumb-overlay pointer-events-none absolute inset-0 bg-black/0 transition-[background-color] duration-[800ms]"
+        aria-hidden="true"
+      />
+    </button>
   ))}
 </div>
-<dialog data-lightbox class="m-auto max-w-4xl bg-transparent p-0 backdrop:bg-black/80">
-  <img data-lightbox-img class="max-h-[90vh] w-full object-contain" alt="" />
-</dialog>
+
 <script>
-  const galleries = document.querySelectorAll<HTMLElement>('[data-lightbox-gallery]');
-  galleries.forEach((gallery) => {
-    const dialog = gallery.nextElementSibling as HTMLDialogElement | null;
-    if (!dialog || !dialog.matches('[data-lightbox]')) return;
-    const img = dialog.querySelector<HTMLImageElement>('img[data-lightbox-img]');
-    if (!img) return;
-    const links = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('a[data-index]'));
-    let current = 0;
+  type GalleryItem = { src: string; alt: string };
 
-    const show = (i: number) => {
-      current = (i + links.length) % links.length;
-      const target = links[current];
-      img.src = target.href;
-      img.alt = target.querySelector('img')?.alt ?? '';
-    };
+  let lightbox: HTMLElement | null = null;
+  let lightboxImg: HTMLImageElement | null = null;
+  let items: GalleryItem[] = [];
+  let current = 0;
 
-    links.forEach((link, i) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        show(i);
-        dialog.showModal();
-      });
+  const ensureLightbox = () => {
+    if (lightbox) return;
+
+    lightbox = document.createElement('div');
+    lightbox.dataset.lightbox = '';
+    lightbox.className =
+      'fixed inset-0 z-[9999] hidden items-center justify-center bg-black/80';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'Gallery lightbox');
+    lightbox.tabIndex = -1;
+    lightbox.innerHTML = `
+      <button type="button" data-lightbox-close class="absolute top-[13px] right-[15px] z-20 flex h-[30px] w-[30px] cursor-pointer items-center justify-center border-0 bg-transparent text-[rgba(237,237,237,0.9)]" aria-label="Close">
+        <svg viewBox="0 0 384 512" class="h-5 w-5 fill-current" aria-hidden="true"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3l105.4 105.3c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256l105.3-105.4z"/></svg>
+      </button>
+      <button type="button" data-lightbox-prev class="absolute top-0 left-0 z-10 flex h-full w-48 cursor-pointer items-center justify-start border-0 bg-transparent pl-4 text-[rgba(237,237,237,0.9)]" aria-label="Previous image">
+        <svg viewBox="0 0 256 512" class="h-6 w-6 fill-current" aria-hidden="true"><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.4-9.5-9.4-24.6-.1-34z"/></svg>
+      </button>
+      <button type="button" data-lightbox-next class="absolute top-0 right-0 z-10 flex h-full w-48 cursor-pointer items-center justify-end border-0 bg-transparent pr-4 text-[rgba(237,237,237,0.9)]" aria-label="Next image">
+        <svg viewBox="0 0 256 512" class="h-6 w-6 fill-current" aria-hidden="true"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"/></svg>
+      </button>
+      <img data-lightbox-img class="lightbox-zoom-in pointer-events-none max-h-[90vh] max-w-[min(90vw,1280px)] object-contain" alt="" />
+    `;
+    document.body.appendChild(lightbox);
+
+    lightboxImg = lightbox.querySelector('img[data-lightbox-img]');
+
+    lightbox.querySelector('[data-lightbox-close]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeLightbox();
     });
-
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) dialog.close();
+    lightbox.querySelector('[data-lightbox-prev]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      show(current - 1);
     });
-    dialog.addEventListener('keydown', (e) => {
+    lightbox.querySelector('[data-lightbox-next]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      show(current + 1);
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    lightbox.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowRight') show(current + 1);
       if (e.key === 'ArrowLeft') show(current - 1);
     });
+  };
+
+  const show = (index: number) => {
+    if (!lightboxImg || items.length === 0) return;
+    current = (index + items.length) % items.length;
+    lightboxImg.src = items[current].src;
+    lightboxImg.alt = items[current].alt;
+    lightboxImg.classList.remove('lightbox-zoom-in');
+    void lightboxImg.offsetWidth;
+    lightboxImg.classList.add('lightbox-zoom-in');
+  };
+
+  const openLightbox = (index: number) => {
+    ensureLightbox();
+    if (!lightbox) return;
+    show(index);
+    lightbox.classList.remove('hidden');
+    lightbox.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    lightbox.focus();
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-lightbox-gallery]').forEach((gallery) => {
+    if (gallery.dataset.lightboxBound) return;
+    gallery.dataset.lightboxBound = 'true';
+
+    const triggers = Array.from(gallery.querySelectorAll<HTMLButtonElement>('button[data-index]'));
+    triggers.forEach((trigger, i) => {
+      trigger.addEventListener('click', () => {
+        items = triggers.map((t) => ({
+          src: t.dataset.src ?? '',
+          alt: t.dataset.alt ?? '',
+        }));
+        openLightbox(i);
+      });
+    });
   });
 </script>
+
+<style>
+  .gallery-thumb:hover .gallery-thumb-overlay,
+  .gallery-thumb:focus-visible .gallery-thumb-overlay {
+    background-color: rgb(0 0 0 / 0.5);
+  }
+</style>
+
+<style is:global>
+  @keyframes lightbox-zoom-in {
+    from {
+      opacity: 0;
+      transform: scale3d(0.3, 0.3, 0.3);
+    }
+    to {
+      opacity: 1;
+      transform: scale3d(1, 1, 1);
+    }
+  }
+
+  .lightbox-zoom-in {
+    animation: lightbox-zoom-in 0.3s ease both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox-zoom-in {
+      animation: none;
+    }
+  }
+</style>
