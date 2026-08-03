@@ -1,26 +1,161 @@
 ---
+type FormOption = string | { label: string; value: string };
+
 interface Props {
-  name: string; label: string; type?: astroHTML.JSX.HTMLInputTypeAttribute; required?: boolean;
-  options?: string[]; placeholder?: string; hint?: string;
-  hideLabel?: boolean; noBlankOption?: boolean;
+  name: string;
+  label: string;
+  type?: astroHTML.JSX.HTMLInputTypeAttribute;
+  required?: boolean;
+  options?: FormOption[];
+  placeholder?: string;
+  hint?: string;
+  hideLabel?: boolean;
+  noBlankOption?: boolean;
+  /** Required select with no default — user must choose (matches live Ninja Forms). */
+  mustSelect?: boolean;
+  class?: string;
 }
+
 const {
-  name, label, type = 'text', required = false, options, placeholder, hint,
-  hideLabel = false, noBlankOption = false,
+  name,
+  label,
+  type = 'text',
+  required = false,
+  options,
+  placeholder,
+  hint,
+  hideLabel = false,
+  noBlankOption = false,
+  mustSelect = false,
+  class: className = '',
 } = Astro.props;
+
 const id = `f-${name}`;
-// S21: live's text inputs — flat gray fill, square corners, 50px tall.
-const inputCls = 'mt-1 w-full rounded-none border border-[#c4c4c4] bg-[#f7f7f7] px-3 py-3 h-[50px] focus:border-navy focus:outline-none';
-// S22: live's selects — borderless, transparent, heavily rounded — visually distinct from inputs.
-const selectCls = 'mt-1 w-full rounded-[15px] border-0 bg-transparent px-3 py-3 h-[50px] focus:outline-none';
+const errorId = `nf-error-${name}`;
+const normalizedOptions = options?.map((o) =>
+  typeof o === 'string' ? { label: o, value: o } : o,
+);
+
+const isSelect = Boolean(normalizedOptions);
+const isDate = type === 'date';
+const wrapCls = isSelect
+  ? 'listselect-wrap list-wrap list-select-wrap'
+  : type === 'email'
+    ? 'email-wrap'
+    : type === 'tel'
+      ? 'phone-wrap textbox-wrap'
+      : isDate
+        ? 'date-wrap'
+        : 'textbox-wrap';
+
+const inputCls =
+  'ninja-forms-field nf-element h-[50px] w-full rounded-none border border-[#c4c4c4] bg-[#f7f7f7] p-3 text-[16px] text-[#6b6b6b] focus:border-[#919191] focus:bg-white focus:outline-none';
+const selectCls =
+  'ninja-forms-field nf-element relative z-[2] h-[50px] w-full cursor-pointer appearance-none border-0 bg-transparent p-3 text-[16px] text-[#6b6b6b] focus:outline-none';
 ---
-<div>
-  <label for={id} class:list={['text-[18px] font-bold text-[#4b4f58]', { 'sr-only': hideLabel }]}>{label}{required && ' *'}</label>
-  {hint && <p class="mt-1 text-sm text-[#4b4f58]">{hint}</p>}
-  {options
-    ? <select id={id} name={name} required={required} class={selectCls}>
-        {!noBlankOption && <option value="">-</option>}
-        {options.map((o) => <option value={o}>{o}</option>)}
-      </select>
-    : <input id={id} name={name} type={type} required={required} placeholder={placeholder} class={inputCls} />}
+<div class:list={['nf-field', className]}>
+  <div class:list={['field-wrap', wrapCls]} data-field-name={name}>
+    <div class="nf-field-label">
+      <label for={id} class:list={[{ 'sr-only': hideLabel }]}>
+        {label}
+        {required && (
+          <>
+            {' '}
+            <span class="ninja-forms-req-symbol">*</span>
+          </>
+        )}
+      </label>
+    </div>
+    {hint && <p class="nf-field-description mt-1 text-[14px] leading-[1.5] text-[#4b4f58]">{hint}</p>}
+    <div class="nf-field-element">
+      {
+        isSelect ? (
+          <div class="nf-select-field relative h-[50px]">
+            <select id={id} name={name} required={required} class={selectCls}>
+              {mustSelect && <option value="" disabled selected hidden />}
+              {!noBlankOption && !mustSelect && <option value="">-</option>}
+              {normalizedOptions!.map((o) => (
+                <option value={o.value}>{o.label}</option>
+              ))}
+            </select>
+            <div class="nf-select-face pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
+          </div>
+        ) : isDate ? (
+          <div class="pikaday__container">
+            <input
+              id={id}
+              name={name}
+              type="text"
+              required={required}
+              placeholder="DD/MM/YYYY"
+              data-flatpickr
+              class="ninja-forms-field nf-element datepicker pikaday__display pikaday__display--pikaday nf-date-input"
+            />
+          </div>
+        ) : (
+          <input
+            id={id}
+            name={name}
+            type={type}
+            required={required}
+            placeholder={placeholder}
+            class={inputCls}
+          />
+        )
+      }
+    </div>
+  </div>
+  <div class="nf-after-field">
+    <div
+      id={errorId}
+      class="nf-error-wrap nf-error"
+      role="alert"
+      aria-live="assertive"
+      hidden
+    />
+  </div>
 </div>
+
+<style>
+  .nf-field-label label {
+    font-size: 18px;
+    font-weight: 700;
+    color: #4b4f58;
+    line-height: 20px;
+  }
+
+  .nf-field-element {
+    position: relative;
+    margin-top: 0.25rem;
+  }
+
+  .nf-select-face {
+    background-color: #f7f7f7;
+    border: 1px solid #c4c4c4;
+    border-radius: 0;
+    box-shadow: none;
+    transition: all 0.5s;
+  }
+
+  .nf-select-face::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    top: -2px;
+    bottom: 0;
+    width: 20px;
+    height: 50px;
+    display: block;
+    color: #6b6b6b;
+    transition: color 0.5s;
+    background: no-repeat center / 20px 20px
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath fill='%236b6b6b' d='M224 416c-8.2 0-16.4-3.1-22.6-9.4l-160-160c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L224 338.8l141.4-141.4c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-160 160c-6.2 6.2-14.4 9.3-22.6 9.3z'/%3E%3C/svg%3E");
+  }
+
+  .nf-select-field select:focus + .nf-select-face,
+  .nf-select-field select:active + .nf-select-face {
+    background-color: #fff;
+    border-color: #919191;
+    transition: all 0.5s;
+  }
+</style>

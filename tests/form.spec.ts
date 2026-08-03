@@ -7,11 +7,26 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('spi-popup-dismissed', '1'));
 });
 
-test('form blocks empty submit and shows validation', async ({ page }) => {
+test('form blocks empty submit and shows Ninja Forms validation', async ({ page }) => {
   await page.goto('/pendaftaran/');
   await page.getByRole('button', { name: 'DAFTAR SEKARANG' }).click();
-  await expect(page.locator(':invalid').first()).toBeVisible(); // native validation kicks in
+  await expect(page.locator('.nf-form-errors')).toContainText(
+    'Please correct errors before submitting this form.',
+  );
+  await expect(page.locator('.nf-error-msg.nf-error-required-error').first()).toContainText(
+    'This is a required field.',
+  );
+  await expect(page.locator('.field-wrap.nf-error').first()).toBeVisible();
   await expect(page).toHaveURL(/pendaftaran/);
+});
+
+test('invalid email shows Ninja Forms email error', async ({ page }) => {
+  await page.goto('/pendaftaran/');
+  await page.getByLabel('Email *').fill('bademail');
+  await page.getByRole('button', { name: 'DAFTAR SEKARANG' }).click();
+  await expect(page.locator('#nf-error-email .nf-error-invalid-email')).toContainText(
+    'Please enter a valid email address!',
+  );
 });
 
 test('successful submit shows success panel (stubbed)', async ({ page }) => {
@@ -23,7 +38,7 @@ test('successful submit shows success panel (stubbed)', async ({ page }) => {
   await page.getByLabel('Nama Lengkap *').fill('Test User');
   await page.getByLabel('Jenis Kelamin *').selectOption('Laki-laki');
   await page.getByLabel('Tempat Lahir *').fill('Denpasar');
-  await page.getByLabel('Tanggal Lahir *').fill('2008-01-01');
+  await page.getByLabel('Tanggal Lahir *').fill('01/01/2008');
   await page.getByLabel('Alamat *').fill('Jl. Test No.1');
   await page.getByLabel('No. Telepon Aktif *', { exact: true }).fill('08123456789');
   await page.getByLabel('No. Whatsapp Aktif *', { exact: true }).fill('08123456789');
@@ -40,9 +55,7 @@ test('successful submit shows success panel (stubbed)', async ({ page }) => {
   await page.getByLabel('Pekerjaan Orang Tua *').fill('Wiraswasta');
   await page.getByLabel('No. Telepon Aktif Orang Tua *').fill('08123456780');
   await page.getByLabel('No. Whatsapp Aktif Orang Tua *').fill('08123456780');
-  // No longer required/asterisked (matches live: pre-selected, no red asterisk) — the
-  // field already has a sensible default (5.9), select explicitly anyway for clarity.
-  await page.getByLabel('Sumber Informasi').selectOption({ index: 1 });
+  await page.getByLabel('Sumber Informasi *').selectOption('Sosialisasi sekolah');
   await page.getByRole('button', { name: 'DAFTAR SEKARANG' }).click();
   // Target the panel by id — the always-visible banner also contains "berhasil"
   await expect(page.locator('#form-success')).toBeVisible();
@@ -53,6 +66,9 @@ test('failed submit shows WhatsApp fallback', async ({ page }) => {
   await page.goto('/pendaftaran/');
   await page.evaluate(() => {
     document.querySelectorAll('[required]').forEach((el) => el.removeAttribute('required'));
+    document.querySelectorAll('.field-wrap').forEach((el) => {
+      el.classList.remove('nf-fail', 'nf-error');
+    });
   });
   await page.getByLabel('Email *').fill('test@example.com');
   await page.getByRole('button', { name: 'DAFTAR SEKARANG' }).click();

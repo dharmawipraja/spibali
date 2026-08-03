@@ -1,0 +1,81 @@
+/* Ninja Forms error UI — matches live /pendaftaran/ (probed 2026-08-03). */
+
+.nf-after-field .nf-error-msg {
+  margin-right: 10px;
+}
+
+.nf-error-msg,
+.ninja-forms-req-symbol {
+  color: #e80000;
+}
+
+.nf-error-msg {
+  display: block;
+  font-size: 15px;
+  margin: 0 10px 0 0;
+}
+
+.nf-error {
+  position: relative;
+}
+
+.nf-error.field-wrap .ninja-forms-field {
+  transition: border-color 0.5s;
+  border-color: #e80000 !important;
+}
+
+.nf-error.field-wrap .nf-field-element::after {
+  background: #e80000 no-repeat center / 20px 20px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath fill='%23ffffff' d='M569.5 440c18.5 32-4.7 72-41.5 72H48c-36.9 0-60-40.1-41.5-72L246.4 24c18.5-32 64.7-32 83.2 0L569.5 440zM288 354c-25.4 0-46 20.6-46 46s20.6 46 46 46 46-20.6 46-46-20.6-46-46-46zm-43.7-165.3l7.4 136c.3 6.4 5.6 11.3 12 11.3h48.5c6.4 0 11.6-5 12-11.3l7.4-136c.4-6.9-5.1-12.7-12-12.7h-63.4c-6.9 0-12.4 5.8-12 12.7z'/%3E%3C/svg%3E");
+  bottom: 1px;
+  content: '';
+  display: block;
+  height: 48px;
+  line-height: 50px;
+  position: absolute;
+  right: 1px;
+  text-align: center;
+  top: 1px;
+  transition: 0.5s;
+  width: 50px;
+  z-index: 3;
+}
+
+.nf-error.field-wrap.list-select-wrap .nf-select-face::after {
+  display: none;
+}
+
+.nf-form-errors .nf-error-msg {
+  color: #e80000;
+  font-size: 15px;
+}
+
+.nf-form-errors[hidden] {
+  display: none;
+}
+
+.nf-error-wrap[hidden] {
+  display: none;
+}
+
+/* Date field — Flatpickr alt input matches live Ninja Forms text input styling */
+.date-wrap .pikaday__container input[type='text'].ninja-forms-field,
+.date-wrap .pikaday__container input.form-control.input {
+  height: 50px;
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid #c4c4c4;
+  background: #f7f7f7;
+  padding: 12px;
+  font-size: 16px;
+  color: #6b6b6b;
+  transition: all 0.5s;
+  box-shadow: none;
+}
+
+.date-wrap .pikaday__container input[type='text'].ninja-forms-field:focus,
+.date-wrap .pikaday__container input.form-control.input:focus {
+  background: #fff;
+  border-color: #919191;
+  outline: none;
+}
