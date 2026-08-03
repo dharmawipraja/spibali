@@ -184,6 +184,7 @@ const row2 = 'grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5';
       </div>
       <div id="form-error" hidden class="mt-8 rounded-lg bg-red-50 p-6 text-center">
         <p class="font-bold text-red-700">Maaf, pengiriman gagal. Silakan coba lagi atau daftar melalui WhatsApp:</p>
+        <p id="form-error-detail" class="mt-2 text-sm text-red-600"></p>
         <a
           id="wa-fallback"
           href={`https://wa.me/${s.whatsapp}?text=${encodeURIComponent('Halo, saya ingin mendaftar sebagai mahasiswa baru SPI Bali.')}`}
@@ -203,34 +204,42 @@ const row2 = 'grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5';
   const form = document.getElementById('daftar') as HTMLFormElement;
   const ok = document.getElementById('form-success')!;
   const err = document.getElementById('form-error')!;
+  const errDetail = document.getElementById('form-error-detail')!;
   const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
   const defaultLabel = submitBtn.textContent ?? 'DAFTAR SEKARANG';
 
   initDateFields(form);
   initNfFormValidation(form, async () => {
     err.hidden = true;
+    errDetail.textContent = '';
     submitBtn.disabled = true;
     submitBtn.textContent = 'MENDAFTAR';
     const data = Object.fromEntries(new FormData(form).entries());
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      const res = await fetch('/api/pendaftaran.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: import.meta.env.PUBLIC_WEB3FORMS_KEY,
-          subject: `Pendaftaran Mahasiswa Baru: ${data.nama_lengkap}`,
-          from_name: 'Website SPI Bali',
-          ...data,
-        }),
+        body: JSON.stringify(data),
       });
-      const json = await res.json();
-      if (!json.success) throw new Error(json.message);
+      const text = await res.text();
+      let json: { success?: boolean; message?: string };
+      try {
+        json = JSON.parse(text) as { success?: boolean; message?: string };
+      } catch {
+        throw new Error(
+          res.status === 404
+            ? 'Endpoint /api/pendaftaran.php tidak ditemukan. Pastikan dist/ sudah di-upload ke Hostinger dan PHP aktif.'
+            : `Server tidak merespons dengan benar (HTTP ${res.status}).`,
+        );
+      }
+      if (!json.success) throw new Error(json.message ?? 'Pengiriman gagal');
       form.hidden = true;
       ok.hidden = false;
       ok.scrollIntoView({ behavior: 'smooth' });
-    } catch {
+    } catch (e) {
       submitBtn.disabled = false;
       submitBtn.textContent = defaultLabel;
+      errDetail.textContent = e instanceof Error ? e.message : 'Terjadi kesalahan.';
       err.hidden = false;
       err.scrollIntoView({ behavior: 'smooth' });
     }

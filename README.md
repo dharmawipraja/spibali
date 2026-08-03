@@ -19,7 +19,6 @@ site — see `docs/content-source/` for the raw extraction and its caveats.
 
 ```bash
 npm install
-cp .env.example .env   # set PUBLIC_WEB3FORMS_KEY (get one at web3forms.com)
 ```
 
 | Command | Action |
@@ -30,9 +29,14 @@ cp .env.example .env   # set PUBLIC_WEB3FORMS_KEY (get one at web3forms.com)
 | `npm test` | Run the Playwright suite (desktop + mobile, all pages, nav, and the registration form) |
 | `npx astro check` | Type-check `.astro` files and content collection schemas |
 
-The registration form (`/pendaftaran/`) posts to [Web3Forms](https://web3forms.com) using
-`PUBLIC_WEB3FORMS_KEY`; without a valid key the form falls back to a WhatsApp deep link on
-failure, so `npm run dev`/`build` work without one, but real submissions need it set.
+The registration form (`/pendaftaran/`) posts to `/api/pendaftaran.php` on the same host.
+That PHP endpoint sends a fully rendered HTML email via [Resend](https://resend.com). Deploy
+still uploads `dist/` to `public_html/` as usual; after the first deploy, copy
+`public/api/config.example.php` to `config.php` on the server with your Resend API key. See
+**[docs/deployment.md](docs/deployment.md)** for setup steps.
+
+On failure, the form shows a WhatsApp fallback link. Local `astro dev` does not run PHP — test
+submissions on the Hostinger site or with `php -S localhost:8080 -t dist` after `npm run build`.
 
 ## Editing content
 

@@ -31,11 +31,28 @@ In the GitHub repo → **Settings → Secrets and variables → Actions**:
 
 **Variables** (Repository variables):
 
-| Name | Value |
-|---|---|
-| `PUBLIC_WEB3FORMS_KEY` | Web3Forms access key (public, safe to expose in the built site — stored as a variable rather than a secret) |
+_None required for the static build. Resend credentials are configured in `public/api/config.php` on Hostinger (not in Git)._
 
-### Step 3: WordPress cutover note
+### Step 3: Resend email (registration form)
+
+The form at `/pendaftaran/` sends HTML notification emails through [Resend](https://resend.com).
+
+1. Create a Resend account and API key.
+2. Verify your sending domain (e.g. `spibali.id`) or use `onboarding@resend.dev` for testing.
+3. After deploying `dist/` to `public_html/`, upload `public/api/config.php` on the server
+   (copy from `public/api/config.example.php` — **do not commit** `config.php`):
+
+   ```php
+   return [
+       'resend_api_key' => 're_…',
+       'resend_from' => 'Formulir Pendaftaran SPI <notify@spibali.id>',
+       'resend_to' => ['admin@spibali.id'],
+   ];
+   ```
+
+4. Submit a test registration on the live site and confirm the HTML table email arrives.
+
+### Step 4: WordPress cutover note
 
 `public_html/` currently holds the old, compromised WordPress install. Before the first deploy:
 

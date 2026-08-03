@@ -7,5 +7,12 @@ export default defineConfig({
   trailingSlash: 'ignore',
   devToolbar: { enabled: false },
   integrations: [sitemap()],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    server: {
+      proxy: {
+        '/api': { target: 'http://127.0.0.1:9000', changeOrigin: true },
+      },
+    },
+  },
 });

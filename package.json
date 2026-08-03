@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:api": "php -S 127.0.0.1:9000 -t public",
     "stop": "astro dev stop",
     "build": "astro build",
     "preview": "astro preview",

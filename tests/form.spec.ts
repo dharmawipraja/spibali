@@ -30,7 +30,7 @@ test('invalid email shows Ninja Forms email error', async ({ page }) => {
 });
 
 test('successful submit shows success panel (stubbed)', async ({ page }) => {
-  await page.route('https://api.web3forms.com/submit', (r) =>
+  await page.route('**/api/pendaftaran.php', (r) =>
     r.fulfill({ json: { success: true, message: 'ok' } }));
   await page.goto('/pendaftaran/');
   // Fill every required field
@@ -62,7 +62,7 @@ test('successful submit shows success panel (stubbed)', async ({ page }) => {
 });
 
 test('failed submit shows WhatsApp fallback', async ({ page }) => {
-  await page.route('https://api.web3forms.com/submit', (r) => r.abort());
+  await page.route('**/api/pendaftaran.php', (r) => r.abort());
   await page.goto('/pendaftaran/');
   await page.evaluate(() => {
     document.querySelectorAll('[required]').forEach((el) => el.removeAttribute('required'));
