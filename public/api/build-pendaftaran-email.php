@@ -5,12 +5,26 @@
 
 declare(strict_types=1);
 
-const PENDAFTARAN_HEADER = <<<'HTML'
+const PENDAFTARAN_TITLE = <<<'HTML'
 <font size="-1"><p class="MsoNormal" align="center" style="text-align:center;page-break-after:avoid;text-autospace:ideograph-numeric ideograph-other;word-break:normal"><b><span style="font-size:14.0pt;font-family:&quot;Tahoma&quot;,sans-serif">FORMULIR&nbsp;</span></b><b><span style="font-size:14.0pt;font-family:&quot;Tahoma&quot;,sans-serif">PENDAFTARAN<br></span></b><b><span style="font-size:14pt"><font face="Tahoma, sans-serif">SEKOLAH PERHOTELAN INTERNASIONAL (SPI)<br></font></span></b><b><span style="font-size:14.0pt;font-family:&quot;Harlow Solid Italic&quot;">International&nbsp;</span></b><b><span style="font-size:14.0pt;font-family:&quot;Harlow Solid Italic&quot;">Hotel&nbsp;</span></b><b><span style="font-size:14.0pt;font-family:&quot;Harlow Solid Italic&quot;">School</span></b></p>
 <p class="MsoNormal" align="center" style="text-align:center;page-break-after:avoid;text-autospace:ideograph-numeric ideograph-other;word-break:normal">
 </p><p>
 </p>
 <p></p>
+HTML;
+
+// Intro shown only on the applicant's copy (matches the Ninja Forms email on spibali.id).
+const PENDAFTARAN_APPLICANT_INTRO = <<<'HTML'
+<p class="MsoNormal" align="center" style="text-align:center">dapatkan beasiswa senilai 1.000.000 dengan mendaftar ulang dan bergabung menjadi mahasiswa Kampus SPI</p>
+<p></p>
+<p><b>Persyaratan Pendaftaran Ulang</b></p>
+<p>&bull; Membayarkan biaya kuliah tahap 1 sebesar Rp 1.000.000 (biaya tahap 1 termasuk dalam total biaya perkuliahan)</p>
+<p>&bull; Mengumpulkan fotocopy KK, KTP dan Akta Kelahiran sebanyak 1 lembar</p>
+<p>&bull; Jika sudah mendapatkan ijazah SMA/SMK bisa dikumpulkan fotocopy ijazah SMA/SMK sebanyak 1 lembar</p>
+<p></p>
+HTML;
+
+const PENDAFTARAN_TABLE_OPEN = <<<'HTML'
 <table>
 <colgroup>
 <col style="width:20px">
@@ -219,7 +233,20 @@ function pendaf_build_table_body(array $values): string
 /** @param array<string, mixed> $data */
 function build_pendaftaran_email_html(array $data): string
 {
-    return PENDAFTARAN_HEADER . pendaf_build_table_body(pendaf_normalize($data)) . PENDAFTARAN_FOOTER;
+    return PENDAFTARAN_TITLE
+        . PENDAFTARAN_TABLE_OPEN
+        . pendaf_build_table_body(pendaf_normalize($data))
+        . PENDAFTARAN_FOOTER;
+}
+
+/** @param array<string, mixed> $data */
+function build_pendaftaran_email_applicant_html(array $data): string
+{
+    return PENDAFTARAN_TITLE
+        . PENDAFTARAN_APPLICANT_INTRO
+        . PENDAFTARAN_TABLE_OPEN
+        . pendaf_build_table_body(pendaf_normalize($data))
+        . PENDAFTARAN_FOOTER;
 }
 
 /** @param array<string, mixed> $data */
