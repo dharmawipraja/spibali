@@ -65,7 +65,11 @@ require_once __DIR__ . '/build-pendaftaran-email.php';
 
 // Honeypot — silently accept so bots do not retry.
 if (!empty($data['botcheck'])) {
-    json_response(200, ['success' => true, 'message' => 'Email sent successfully!']);
+    json_response(200, [
+        'success' => true,
+        'message' => 'Email sent successfully!',
+        'success_message' => build_pendaftaran_success_message_html($data),
+    ]);
 }
 
 $required = [
@@ -186,4 +190,8 @@ send_resend_email($config['resend_api_key'], [
     'reply_to' => $config['resend_to'][0],
 ]);
 
-json_response(200, ['success' => true, 'message' => 'Email sent successfully!']);
+json_response(200, [
+    'success' => true,
+    'message' => 'Email sent successfully!',
+    'success_message' => build_pendaftaran_success_message_html($data),
+]);

@@ -31,7 +31,14 @@ test('invalid email shows Ninja Forms email error', async ({ page }) => {
 
 test('successful submit shows success panel (stubbed)', async ({ page }) => {
   await page.route('**/api/pendaftaran.php', (r) =>
-    r.fulfill({ json: { success: true, message: 'ok' } }));
+    r.fulfill({
+      json: {
+        success: true,
+        message: 'ok',
+        success_message:
+          '<h1 style="text-align: center;color: #0d44b2">SELAMAT Test User</h1><p style="text-align: center">Formulir pendaftaran mu telah dikirimkan ke test@example.com.</p>',
+      },
+    }));
   await page.goto('/pendaftaran/');
   // Fill every required field
   await page.getByLabel('Email *').fill('test@example.com');
@@ -57,8 +64,9 @@ test('successful submit shows success panel (stubbed)', async ({ page }) => {
   await page.getByLabel('No. Whatsapp Aktif Orang Tua *').fill('08123456780');
   await page.getByLabel('Sumber Informasi *').selectOption('Sosialisasi sekolah');
   await page.getByRole('button', { name: 'DAFTAR SEKARANG' }).click();
-  // Target the panel by id — the always-visible banner also contains "berhasil"
   await expect(page.locator('#form-success')).toBeVisible();
+  await expect(page.locator('#form-success')).toContainText('SELAMAT Test User');
+  await expect(page.locator('.nf-form-layout')).toBeHidden();
 });
 
 test('failed submit shows WhatsApp fallback', async ({ page }) => {

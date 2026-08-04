@@ -79,3 +79,12 @@
   border-color: #919191;
   outline: none;
 }
+
+/* Success panel — matches live Ninja Forms .nf-response-msg (probed 2026-08-04). */
+.nf-response-msg {
+  display: none;
+}
+
+.nf-response-msg:not([hidden]) {
+  display: block;
+}
