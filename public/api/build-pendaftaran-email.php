@@ -227,5 +227,5 @@ function build_pendaftaran_email_subject(array $data): string
 {
     $nama = pendaf_str($data['nama_lengkap'] ?? '');
 
-    return $nama !== '' ? 'Formulir Pendaftaran - ' . $nama : 'Formulir Pendaftaran';
+    return $nama !== '' ? 'Pendaftaran Mahasiswa Baru ( ' . $nama . ' )' : 'Pendaftaran Mahasiswa Baru';
 }
