@@ -2,8 +2,8 @@
 /**
  * Copy to config.php on the server (same directory). Never commit config.php.
  *
- * Gmail SMTP: enable 2FA on the Google account, then create an App Password at
- * https://myaccount.google.com/apppasswords and paste it as smtp_pass.
+ * Gmail SMTP: enable 2FA on the Google account, then create an App Password.
+ * Full guide: docs/gmail-app-password.md
  *
  * mail_from should match smtp_user (Gmail requires the authenticated account).
  */

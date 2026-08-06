@@ -33,7 +33,7 @@ The registration form (`/pendaftaran/`) posts to `/api/pendaftaran.php` on the s
 That PHP endpoint sends a fully rendered HTML email via Gmail SMTP. Deploy still uploads
 `dist/` to `public_html/` as usual; after the first deploy, copy
 `public/api/config.example.php` to `config.php` on the server with your Gmail App Password. See
-**[docs/deployment.md](docs/deployment.md)** for setup steps.
+**[docs/deployment.md](docs/deployment.md)** for deploy steps and **[docs/gmail-app-password.md](docs/gmail-app-password.md)** for App Password setup.
 
 On failure, the form shows a WhatsApp fallback link. Local `astro dev` does not run PHP — test
 submissions on the Hostinger site or with `php -S localhost:8080 -t dist` after `npm run build`.

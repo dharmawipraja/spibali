@@ -37,9 +37,8 @@ _None required for the static build. Gmail SMTP credentials are configured in `p
 
 The form at `/pendaftaran/` sends HTML notification emails through Gmail SMTP (`info.spibali@gmail.com`).
 
-1. Enable **2-Step Verification** on the Google account.
-2. Create an **App Password** at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords).
-3. After deploying `dist/` to `public_html/`, upload `public/api/config.php` on the server
+1. Create a **Gmail App Password** — see **[docs/gmail-app-password.md](./gmail-app-password.md)** for full step-by-step instructions (enable 2FA, generate password, troubleshooting).
+2. After deploying `dist/` to `public_html/`, upload `public/api/config.php` on the server
    (copy from `public/api/config.example.php` — **do not commit** `config.php`):
 
    ```php
@@ -53,7 +52,7 @@ The form at `/pendaftaran/` sends HTML notification emails through Gmail SMTP (`
    ];
    ```
 
-4. Submit a test registration on the live site and confirm the HTML table email arrives.
+3. Submit a test registration on the live site and confirm the HTML table email arrives.
 
 ### Step 4: WordPress cutover note
 
