@@ -30,9 +30,9 @@ npm install
 | `npx astro check` | Type-check `.astro` files and content collection schemas |
 
 The registration form (`/pendaftaran/`) posts to `/api/pendaftaran.php` on the same host.
-That PHP endpoint sends a fully rendered HTML email via [Resend](https://resend.com). Deploy
-still uploads `dist/` to `public_html/` as usual; after the first deploy, copy
-`public/api/config.example.php` to `config.php` on the server with your Resend API key. See
+That PHP endpoint sends a fully rendered HTML email via Gmail SMTP. Deploy still uploads
+`dist/` to `public_html/` as usual; after the first deploy, copy
+`public/api/config.example.php` to `config.php` on the server with your Gmail App Password. See
 **[docs/deployment.md](docs/deployment.md)** for setup steps.
 
 On failure, the form shows a WhatsApp fallback link. Local `astro dev` does not run PHP — test

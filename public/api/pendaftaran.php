@@ -1,6 +1,6 @@
 <?php
 /**
- * POST /api/pendaftaran.php — registration form handler (Resend HTML email).
+ * POST /api/pendaftaran.php — registration form handler (Gmail SMTP HTML email).
  */
 
 declare(strict_types=1);
@@ -39,16 +39,29 @@ if ($configPath === null) {
     ]);
 }
 
-/** @var array{resend_api_key: string, resend_from: string, resend_to: list<string>} $config */
+/** @var array{
+ *   smtp_host: string,
+ *   smtp_port: int,
+ *   smtp_user: string,
+ *   smtp_pass: string,
+ *   mail_from: string,
+ *   mail_to: list<string>,
+ * } $config
+ */
 $config = require $configPath;
 
 if (
-    ($config['resend_api_key'] ?? '') === ''
-    || ($config['resend_from'] ?? '') === ''
-    || empty($config['resend_to'])
+    ($config['smtp_host'] ?? '') === ''
+    || ($config['smtp_user'] ?? '') === ''
+    || ($config['smtp_pass'] ?? '') === ''
+    || ($config['mail_from'] ?? '') === ''
+    || empty($config['mail_to'])
 ) {
-    json_response(503, ['success' => false, 'message' => 'Resend is not configured correctly in config.php']);
+    json_response(503, ['success' => false, 'message' => 'SMTP is not configured correctly in config.php']);
 }
+
+require_once __DIR__ . '/send-smtp-mail.php';
+require_once __DIR__ . '/build-pendaftaran-email.php';
 
 $raw = file_get_contents('php://input');
 if ($raw === false || $raw === '') {
@@ -60,8 +73,6 @@ $data = json_decode($raw, true);
 if (!is_array($data)) {
     json_response(400, ['success' => false, 'message' => 'Invalid JSON']);
 }
-
-require_once __DIR__ . '/build-pendaftaran-email.php';
 
 // Honeypot — silently accept so bots do not retry.
 if (!empty($data['botcheck'])) {
@@ -111,84 +122,26 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 $html = build_pendaftaran_email_html($data);
 $subject = build_pendaftaran_email_subject($data);
-
-/**
- * @param array<string, mixed> $payload
- * @return array{ok: bool, status: int, message: string}
- */
-function send_resend_email(string $apiKey, array $payload): array
-{
-    $ch = curl_init('https://api.resend.com/emails');
-    if ($ch === false) {
-        return ['ok' => false, 'status' => 500, 'message' => 'Could not connect to email service'];
-    }
-
-    curl_setopt_array($ch, [
-        CURLOPT_POST => true,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 30,
-        CURLOPT_HTTPHEADER => [
-            'Authorization: Bearer ' . $apiKey,
-            'Content-Type: application/json',
-        ],
-        CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE),
-    ]);
-
-    $responseBody = curl_exec($ch);
-    $curlError = curl_error($ch);
-    $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-
-    if ($responseBody === false) {
-        return ['ok' => false, 'status' => 500, 'message' => 'Email delivery failed: ' . $curlError];
-    }
-
-    /** @var array<string, mixed>|null $resendJson */
-    $resendJson = json_decode($responseBody, true);
-
-    if ($httpCode < 200 || $httpCode >= 300) {
-        $detail = null;
-        if (is_array($resendJson)) {
-            $detail = $resendJson['message'] ?? $resendJson['error'] ?? null;
-            if ($detail === null && isset($resendJson['name']) && is_string($resendJson['name'])) {
-                $detail = $resendJson['name'];
-            }
-        }
-
-        return [
-            'ok' => false,
-            'status' => 502,
-            'message' => is_string($detail) && $detail !== ''
-                ? $detail
-                : 'Email delivery failed (HTTP ' . $httpCode . ')',
-        ];
-    }
-
-    return ['ok' => true, 'status' => 200, 'message' => 'sent'];
-}
+$adminInbox = (string) $config['mail_to'][0];
 
 // Email 1/2 — notification to the SPI Bali inbox(es).
-$adminResult = send_resend_email($config['resend_api_key'], [
-    'from' => $config['resend_from'],
-    'to' => array_values($config['resend_to']),
-    'subject' => $subject,
-    'html' => $html,
-    'reply_to' => $email,
-]);
-
-if (!$adminResult['ok']) {
-    json_response($adminResult['status'], ['success' => false, 'message' => $adminResult['message']]);
+foreach (array_values($config['mail_to']) as $adminTo) {
+    $adminResult = send_smtp_mail($config, $adminTo, $subject, $html, $email);
+    if (!$adminResult['ok']) {
+        json_response($adminResult['status'], ['success' => false, 'message' => $adminResult['message']]);
+    }
 }
 
 // Email 2/2 — formulir to the applicant, with the pendaftaran-ulang intro.
 // Non-fatal: SPI already has the data, so a bad applicant inbox must not
 // turn the registration into an error.
-send_resend_email($config['resend_api_key'], [
-    'from' => $config['resend_from'],
-    'to' => [$email],
-    'subject' => $subject,
-    'html' => build_pendaftaran_email_applicant_html($data),
-    'reply_to' => $config['resend_to'][0],
-]);
+send_smtp_mail(
+    $config,
+    $email,
+    $subject,
+    build_pendaftaran_email_applicant_html($data),
+    $adminInbox,
+);
 
 json_response(200, [
     'success' => true,

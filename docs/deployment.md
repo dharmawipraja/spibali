@@ -31,22 +31,25 @@ In the GitHub repo → **Settings → Secrets and variables → Actions**:
 
 **Variables** (Repository variables):
 
-_None required for the static build. Resend credentials are configured in `public/api/config.php` on Hostinger (not in Git)._
+_None required for the static build. Gmail SMTP credentials are configured in `public/api/config.php` on Hostinger (not in Git)._
 
-### Step 3: Resend email (registration form)
+### Step 3: Gmail SMTP (registration form)
 
-The form at `/pendaftaran/` sends HTML notification emails through [Resend](https://resend.com).
+The form at `/pendaftaran/` sends HTML notification emails through Gmail SMTP (`info.spibali@gmail.com`).
 
-1. Create a Resend account and API key.
-2. Verify your sending domain (e.g. `spibali.id`) or use `onboarding@resend.dev` for testing.
+1. Enable **2-Step Verification** on the Google account.
+2. Create an **App Password** at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords).
 3. After deploying `dist/` to `public_html/`, upload `public/api/config.php` on the server
    (copy from `public/api/config.example.php` — **do not commit** `config.php`):
 
    ```php
    return [
-       'resend_api_key' => 're_…',
-       'resend_from' => 'Formulir Pendaftaran SPI <notify@spibali.id>',
-       'resend_to' => ['admin@spibali.id'],
+       'smtp_host' => 'smtp.gmail.com',
+       'smtp_port' => 587,
+       'smtp_user' => 'info.spibali@gmail.com',
+       'smtp_pass' => 'xxxx xxxx xxxx xxxx',
+       'mail_from' => 'Sekolah Perhotelan Internasional <info.spibali@gmail.com>',
+       'mail_to' => ['info.spibali@gmail.com'],
    ];
    ```
 

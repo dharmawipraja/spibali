@@ -2,15 +2,16 @@
 /**
  * Copy to config.php on the server (same directory). Never commit config.php.
  *
- * Resend: https://resend.com — create an API key and verify your sending domain.
+ * Gmail SMTP: enable 2FA on the Google account, then create an App Password at
+ * https://myaccount.google.com/apppasswords and paste it as smtp_pass.
  *
- * Testing: resend_from MUST be onboarding@resend.dev (not @gmail.com — Resend rejects
- * unverified domains). resend_to must be the email address on your Resend account.
- *
- * Production: verify spibali.id in Resend, then use e.g. "SPI Bali <notify@spibali.id>".
+ * mail_from should match smtp_user (Gmail requires the authenticated account).
  */
 return [
-    'resend_api_key' => 're_xxxxxxxxxxxxxxxxxxxxxxxxxx',
-    'resend_from' => 'Sekolah Perhotelan Internasional <onboarding@resend.dev>',
-    'resend_to' => ['your-inbox@example.com'],
+    'smtp_host' => 'smtp.gmail.com',
+    'smtp_port' => 587,
+    'smtp_user' => 'info.spibali@gmail.com',
+    'smtp_pass' => 'your-16-char-app-password',
+    'mail_from' => 'Sekolah Perhotelan Internasional <info.spibali@gmail.com>',
+    'mail_to' => ['info.spibali@gmail.com'],
 ];
