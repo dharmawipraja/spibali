@@ -14,13 +14,16 @@ const PENDAFTARAN_TITLE = <<<'HTML'
 HTML;
 
 // Intro shown only on the applicant's copy (matches the Ninja Forms email on spibali.id).
+// Word-paste markup like the title block: Gmail defaults everything else to
+// arial 13px, so the Times New Roman 12pt spans are what make this block render
+// larger and serif exactly like the original email.
 const PENDAFTARAN_APPLICANT_INTRO = <<<'HTML'
-<p class="MsoNormal" align="center" style="text-align:center">dapatkan beasiswa senilai 1.000.000 dengan mendaftar ulang dan bergabung menjadi mahasiswa Kampus SPI</p>
+<p class="MsoNormal" align="center" style="text-align:center"><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif">dapatkan beasiswa senilai 1.000.000 dengan mendaftar ulang dan bergabung menjadi mahasiswa Kampus SPI</span></p>
 <p></p>
-<p><b>Persyaratan Pendaftaran Ulang</b></p>
-<p>&bull; Membayarkan biaya kuliah tahap 1 sebesar Rp 1.000.000 (biaya tahap 1 termasuk dalam total biaya perkuliahan)</p>
-<p>&bull; Mengumpulkan fotocopy KK, KTP dan Akta Kelahiran sebanyak 1 lembar</p>
-<p>&bull; Jika sudah mendapatkan ijazah SMA/SMK bisa dikumpulkan fotocopy ijazah SMA/SMK sebanyak 1 lembar</p>
+<p><b><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif">Persyaratan Pendaftaran Ulang</span></b></p>
+<p><span style="font-size:11.0pt;font-family:&quot;Tahoma&quot;,sans-serif">&bull; Membayarkan biaya kuliah tahap 1 sebesar Rp 1.000.000 (biaya tahap 1<br>termasuk dalam total biaya perkuliahan)</span></p>
+<p><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif">&bull; Mengumpulkan fotocopy KK, KTP dan Akta Kelahiran sebanyak 1 lembar</span></p>
+<p><span style="font-size:12.0pt;font-family:&quot;Times New Roman&quot;,serif">&bull; Jika sudah mendapatkan ijazah SMA/SMK bisa dikumpulkan fotocopy ijazah<br>SMA/SMK sebanyak 1 lembar</span></p>
 <p></p>
 HTML;
 
@@ -135,10 +138,10 @@ function pendaf_format_fisik(string $tinggi, string $berat): string
 {
     $parts = [];
     if ($tinggi !== '') {
-        $parts[] = 'Tinggi Badan :' . pendaf_esc($tinggi) . 'cm';
+        $parts[] = 'Tinggi Badan :' . pendaf_esc($tinggi);
     }
     if ($berat !== '') {
-        $parts[] = 'Berat Badan : ' . pendaf_esc($berat) . 'Kg';
+        $parts[] = 'Berat Badan : ' . pendaf_esc($berat);
     }
 
     return implode("\xc2\xa0 \xc2\xa0 ", $parts);
@@ -269,20 +272,20 @@ function build_pendaftaran_success_message_html(array $data, string $whatsapp = 
     $wa = pendaf_esc(preg_replace('/\D+/', '', $whatsapp) ?: '6287761424284');
 
     return <<<HTML
-<style> pendaftaran_awal none;}</style>
-<h1 style="text-align: center;color: #0d44b2;font-family: 'Roboto';font-weight: 900">SELAMAT {$nama}</h1>
+<h1 style="text-align: center;color: #0d44b2;font-family: 'Roboto', sans-serif;font-weight: 900">SELAMAT {$nama}</h1>
 <h2 style="text-align: center"><font color="#0d44b2" face="Roboto">Kamu telah sukses melakukan pendaftaran online dan booking kuota diskon biaya kuliah di Kampus SPI</font></h2>
-<h2></h2>
-<h4 style="text-align: center;color: #0d44b2;font-family: 'Roboto';font-weight: 500">Terima kasih sudah mengisi formulir pendaftaran online, segera melakukan pendaftaran ulang untuk penukaran diskon biaya kuliah yang kamu dapatkan, semakin cepat daftar ulang semakin banyak diskon biaya kuliah yang kamu dapatkan !</h4>
-<h4 style="text-align: center;color: #0d44b2;font-family: 'Roboto';font-weight: 500"> Pendaftaran ulang bisa dilakukan via offline maupun online, untuk detail informasi pendaftaran ulang bisa kontak kami melalui <a href="http://wa.me/{$wa}">WhatsApp</a></h4>
-<h2 style="text-align: center"><font color="#0d44b2" face="Roboto">Persyaratan Pendaftaran Ulang</font><span><br data-rich-text-line-break="true" style="margin: 0px;padding: 0px;font-family: Roboto, sans-serif;font-size: 15px;font-weight: 400;text-align: start;white-space: pre-wrap"></span><span style="font-family: Roboto, sans-serif;font-size: 15px;font-weight: 400;text-align: start;white-space: pre-wrap">• </span><font color="#4b4f58" face="Roboto, sans-serif"><span style="font-size: 15px;font-weight: 400">Membayarkan biaya kuliah tahap 1 sebesar Rp 1.000.000 (biaya tahap 1 termasuk dalam total biaya perkuliahan)</span></font><span><br data-rich-text-line-break="true" style="margin: 0px;padding: 0px;font-family: Roboto, sans-serif;font-size: 15px;font-weight: 400;text-align: start;white-space: pre-wrap"></p>
-<div style="text-align: center"><span style="font-family: Roboto, sans-serif;font-size: 15px;font-weight: 400;text-align: start">•</span><span style="font-family: Roboto, sans-serif;font-size: 15px;font-weight: 400;text-align: start"> </span><font color="#4b4f58" face="Roboto, sans-serif" style="font-size: 1.3em"><span style="font-size: 15px;font-weight: 400">Mengumpulkan fotocopy KK, KTP dan Akta Kelahiran sebanyak 1 lembar</span></font></div>
-<p></span><span style="font-family: Roboto, sans-serif;font-size: 15px;font-weight: 400;text-align: start"></p>
-<div style="text-align: center">• <font color="#4b4f58" face="Roboto, sans-serif" style="font-weight: 600;text-align: center;font-size: 1.3em"><span style="font-size: 15px;font-weight: 400">Jika sudah mendapatkan ijazah SMA/SMK bisa dikumpulkan fotocopy ijazah SMA/SMK sebanyak 1 lembar</span></font></div>
-<p></span></h2>
-<p style="text-align: center">Formulir pendaftaran mu telah dikirimkan ke {$email}.</p>
-<p style="text-align: center"></p>
-<div style="text-align: center">  <a href="http://wa.me/{$wa}" class="button wp-block-getwid-advanced-heading header_beasiswa" style="text-align: center;background-color: #0d44b2;border: none;color: white;padding: 10px 50px;text-align: center;text-decoration: none;display: inline-block;font-size: 16px;margin: 2px 2px;cursor: pointer">Kontak Whatsapp</a>  </div>
+<h4 style="text-align: center;color: #0d44b2;font-family: 'Roboto', sans-serif;font-weight: 500">Terima kasih sudah mengisi formulir pendaftaran online, segera melakukan pendaftaran ulang untuk penukaran diskon biaya kuliah yang kamu dapatkan, semakin cepat daftar ulang semakin banyak diskon biaya kuliah yang kamu dapatkan !</h4>
+<h4 style="text-align: center;color: #0d44b2;font-family: 'Roboto', sans-serif;font-weight: 500">Pendaftaran ulang bisa dilakukan via offline maupun online, untuk detail informasi pendaftaran ulang bisa kontak kami melalui <a href="https://wa.me/{$wa}">WhatsApp</a></h4>
+<h2 style="text-align: center"><font color="#0d44b2" face="Roboto">Persyaratan Pendaftaran Ulang</font></h2>
+<div style="text-align: center;color: #4b4f58;font-family: Roboto, sans-serif;font-size: 15px;font-weight: 400">
+<p style="margin: 0.5em 0">• Membayarkan biaya kuliah tahap 1 sebesar Rp 1.000.000 (biaya tahap 1 termasuk dalam total biaya perkuliahan)</p>
+<p style="margin: 0.5em 0">• Mengumpulkan fotocopy KK, KTP dan Akta Kelahiran sebanyak 1 lembar</p>
+<p style="margin: 0.5em 0">• Jika sudah mendapatkan ijazah SMA/SMK bisa dikumpulkan fotocopy ijazah SMA/SMK sebanyak 1 lembar</p>
+</div>
+<p style="text-align: center">Formulir pendaftaranmu telah dikirimkan ke {$email}.</p>
+<div style="text-align: center;margin-top: 1em">
+<a href="https://wa.me/{$wa}" class="button wp-block-getwid-advanced-heading header_beasiswa" style="background-color: #0d44b2;border: none;color: white;padding: 10px 50px;text-decoration: none;display: inline-block;font-size: 16px;margin: 2px;cursor: pointer">Kontak Whatsapp</a>
+</div>
 
 HTML;
 }

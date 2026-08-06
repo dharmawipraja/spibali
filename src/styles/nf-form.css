@@ -80,11 +80,60 @@
   outline: none;
 }
 
-/* Success panel — matches live Ninja Forms .nf-response-msg (probed 2026-08-04). */
+/* Success panel — matches live Ninja Forms .nf-response-msg (spibali.id/pendaftaran/). */
 .nf-response-msg {
   display: none;
 }
 
 .nf-response-msg:not([hidden]) {
   display: block;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 0 10px;
+  text-align: center;
+  font-family: 'Roboto', sans-serif;
+  color: #444444;
+}
+
+.nf-response-msg h1 {
+  color: #0d44b2;
+  font-weight: 900;
+  font-size: 2em;
+  line-height: 1.2;
+  margin: 0.67em 0;
+}
+
+.nf-response-msg h2 {
+  color: #0d44b2;
+  font-weight: 700;
+  font-size: 1.25em;
+  line-height: 1.4;
+  margin: 0.83em 0;
+}
+
+.nf-response-msg h4 {
+  color: #0d44b2;
+  font-weight: 500;
+  font-size: 1em;
+  line-height: 1.5;
+  margin: 1em 0;
+}
+
+.nf-response-msg a:not(.button) {
+  color: #0d44b2;
+  text-decoration: underline;
+}
+
+.nf-response-msg .button,
+.nf-response-msg .header_beasiswa {
+  background-color: #0d44b2;
+  border: none;
+  color: #fff;
+  padding: 10px 50px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 2px;
+  cursor: pointer;
+  border-radius: 0;
 }
