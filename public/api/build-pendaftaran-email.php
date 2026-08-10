@@ -272,17 +272,20 @@ function build_pendaftaran_success_message_html(array $data, string $whatsapp = 
     $wa = pendaf_esc(preg_replace('/\D+/', '', $whatsapp) ?: '6287761424284');
 
     return <<<HTML
-<h1 style="text-align: center;color: #0d44b2;font-family: 'Roboto', sans-serif;font-weight: 900">SELAMAT {$nama}</h1>
-<h2 style="text-align: center"><font color="#0d44b2" face="Roboto">Kamu telah sukses melakukan pendaftaran online dan booking kuota diskon biaya kuliah di Kampus SPI</font></h2>
-<h4 style="text-align: center;color: #0d44b2;font-family: 'Roboto', sans-serif;font-weight: 500">Terima kasih sudah mengisi formulir pendaftaran online, segera melakukan pendaftaran ulang untuk penukaran diskon biaya kuliah yang kamu dapatkan, semakin cepat daftar ulang semakin banyak diskon biaya kuliah yang kamu dapatkan !</h4>
-<h4 style="text-align: center;color: #0d44b2;font-family: 'Roboto', sans-serif;font-weight: 500">Pendaftaran ulang bisa dilakukan via offline maupun online, untuk detail informasi pendaftaran ulang bisa kontak kami melalui <a href="https://wa.me/{$wa}">WhatsApp</a></h4>
+<h1 style="text-align: center;color: #0d44b2;font-family: 'Roboto', sans-serif;font-weight: 900">Selamat, {$nama}!</h1>
+<h2 style="text-align: center"><font color="#0d44b2" face="Roboto">Pendaftaran online dan booking kuota diskon biaya kuliah kamu di Sekolah Perhotelan Internasional (SPI) telah <strong>berhasil</strong>.</font></h2>
+<h4 style="text-align: center;color: #0d44b2;font-family: 'Roboto', sans-serif;font-weight: 500">Terima kasih telah mengisi formulir pendaftaran online. Selanjutnya, kamu dapat segera melakukan <strong>pendaftaran ulang</strong> agar resmi terdaftar sebagai SPINERS dan mendapatkan potongan biaya kuliah sesuai program yang berlaku.</h4>
+<h4 style="text-align: center;color: #0d44b2;font-family: 'Roboto', sans-serif;font-weight: 500"><strong>Semakin cepat melakukan pendaftaran ulang, semakin besar diskon biaya kuliah yang bisa kamu peroleh.</strong></h4>
+<h4 style="text-align: center;color: #0d44b2;font-family: 'Roboto', sans-serif;font-weight: 500">Pendaftaran ulang dapat dilakukan <strong>secara offline maupun online</strong>. Untuk informasi lebih lanjut mengenai proses pendaftaran ulang, silakan hubungi kami melalui <strong><a href="https://wa.me/{$wa}">WhatsApp</a></strong>.</h4>
 <h2 style="text-align: center"><font color="#0d44b2" face="Roboto">Persyaratan Pendaftaran Ulang</font></h2>
 <div style="text-align: center;color: #4b4f58;font-family: Roboto, sans-serif;font-size: 15px;font-weight: 400">
-<p style="margin: 0.5em 0">• Membayarkan biaya kuliah tahap 1 sebesar Rp 1.000.000 (biaya tahap 1 termasuk dalam total biaya perkuliahan)</p>
-<p style="margin: 0.5em 0">• Mengumpulkan fotocopy KK, KTP dan Akta Kelahiran sebanyak 1 lembar</p>
-<p style="margin: 0.5em 0">• Jika sudah mendapatkan ijazah SMA/SMK bisa dikumpulkan fotocopy ijazah SMA/SMK sebanyak 1 lembar</p>
+<p style="margin: 0.5em 0">• Melakukan pembayaran <strong>Biaya Kuliah Tahap I</strong> sebesar <strong>Rp1.000.000</strong>. (Pembayaran ini merupakan bagian dari total biaya perkuliahan.)</p>
+<p style="margin: 0.5em 0">• Menyerahkan fotokopi <strong>Kartu Keluarga (KK)</strong>, <strong>KTP</strong>, dan <strong>Akta Kelahiran</strong>, masing-masing <strong>1 lembar</strong>.</p>
+<p style="margin: 0.5em 0">• Bagi yang telah memperoleh ijazah SMA/SMK, harap menyerahkan <strong>fotokopi ijazah SMA/SMK sebanyak 1 lembar</strong>.</p>
 </div>
-<p style="text-align: center">Formulir pendaftaranmu telah dikirimkan ke {$email}.</p>
+<hr style="max-width: 480px;margin: 1.5em auto;border: none;border-top: 1px solid #d0d4dc">
+<p style="text-align: center"><strong>Formulir pendaftaran kamu telah berhasil dikirimkan ke {$email}</strong></p>
+<p style="text-align: center">Terima kasih telah mendaftar di Kampus SPI! Kami tunggu kehadiranmu untuk melanjutkan proses pendaftaran ulang. Sampai jumpa dan selamat datang, calon SPINERS!</p>
 <div style="text-align: center;margin-top: 1em">
 <a href="https://wa.me/{$wa}" class="button wp-block-getwid-advanced-heading header_beasiswa" style="background-color: #0d44b2;border: none;color: white;padding: 10px 50px;text-decoration: none;display: inline-block;font-size: 16px;margin: 2px;cursor: pointer">Kontak Whatsapp</a>
 </div>
