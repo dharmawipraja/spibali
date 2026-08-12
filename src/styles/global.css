@@ -1,47 +1,103 @@
 @import 'tailwindcss';
-@import '@fontsource/roboto/400.css';
-@import '@fontsource/roboto/700.css';
-@import '@fontsource/roboto/900.css';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/plus-jakarta-sans';
 
 @theme {
   --color-navy: #05376c;
   --color-orange: #e57930;
   --color-blue-bright: #4296ff;
   --color-body: #7a7a7a;
-  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Bricolage Grotesque Variable', 'Plus Jakarta Sans Variable', ui-sans-serif, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
-body { @apply font-sans text-body; }
+body { @apply font-sans text-body antialiased; }
 
 @layer base {
   h1, h2, h3, h4 { @apply font-heading text-navy; }
+  h1, h2 { letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid var(--color-blue-bright); outline-offset: 2px; }
+  ::selection { background: color-mix(in srgb, var(--color-blue-bright) 25%, transparent); }
 }
-/* --- Live animation system (probed): Elementor animate.css subset + Chaty pulse. --- */
-[data-anim] { visibility: hidden; }
-.animated { visibility: visible; animation-duration: 1.25s; animation-fill-mode: both; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fadeInLeft { from { opacity: 0; transform: translate3d(-100%, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-@keyframes fadeInRight { from { opacity: 0; transform: translate3d(100%, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+@layer components {
+  /* Buttons — pill radius is inherited brand language; two weights only. */
+  .btn, .btn-primary, .btn-navy, .btn-ghost, .btn-on-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-sans font-bold leading-none transition duration-300;
+  }
+  .btn-primary {
+    @apply bg-orange px-7 py-3.5 text-white shadow-[0_10px_24px_-12px_var(--color-orange)] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_16px_30px_-12px_var(--color-orange)];
+  }
+  .btn-navy {
+    @apply bg-navy px-7 py-3.5 text-white shadow-[0_10px_24px_-14px_var(--color-navy)] hover:-translate-y-0.5 hover:bg-navy/90;
+  }
+  .btn-ghost {
+    @apply border border-navy/20 px-7 py-3.5 text-navy hover:border-navy/40 hover:bg-navy/5;
+  }
+  .btn-on-navy {
+    @apply border border-white/25 px-7 py-3.5 text-white hover:border-white/50 hover:bg-white/10;
+  }
+  /* Arrow inside a button nudges right on hover. */
+  .btn-arrow { @apply transition-transform duration-300; }
+  :is(.btn, .btn-primary, .btn-navy, .btn-ghost, .btn-on-navy):hover .btn-arrow { transform: translateX(4px); }
+
+  /* Eyebrow — small tracked label with a short orange rule; names the section. */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-sans text-[13px] font-bold uppercase tracking-[0.18em] text-orange;
+  }
+  .eyebrow::before { content: ''; @apply h-px w-8 bg-orange; }
+  .eyebrow-center::after { content: ''; @apply h-px w-8 bg-orange; }
+  .eyebrow-on-navy { @apply text-blue-bright; }
+  .eyebrow-on-navy::before, .eyebrow-on-navy::after { @apply bg-blue-bright; }
+
+  /* Card shell — quiet hairline, soft lift on hover. */
+  .card {
+    @apply rounded-2xl border border-navy/10 bg-white transition duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-navy/20 hover:shadow-[0_24px_48px_-24px_rgba(5,55,108,0.35)];
+  }
+
+  /* Deep-sea ground: navy→blue gradient shared by hero / CTA / footer bands. */
+  .sea-band {
+    background: linear-gradient(160deg, var(--color-navy) 0%, color-mix(in srgb, var(--color-navy) 72%, var(--color-blue-bright)) 78%, color-mix(in srgb, var(--color-navy) 55%, var(--color-blue-bright)) 100%);
+  }
+
+  /* Display sizes (fluid). */
+  .display-1 { @apply font-heading font-extrabold text-navy; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.12; letter-spacing: -0.02em; }
+  .display-2 { @apply font-heading font-extrabold text-navy; font-size: clamp(1.75rem, 3.6vw, 2.625rem); line-height: 1.15; letter-spacing: -0.02em; }
+}
+
+/* --- Scroll-entrance system (IntersectionObserver adds .animated + variant).
+   Hidden via opacity (not visibility) so content stays visible to assistive
+   tech, find-in-page, and tests before the entrance plays. --- */
+[data-anim] { opacity: 0; }
+.animated { animation-duration: 0.8s; animation-fill-mode: both; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInLeft { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeInRight { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(36px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .animated.fadeIn { animation-name: fadeIn; }
 .animated.fadeInLeft { animation-name: fadeInLeft; }
 .animated.fadeInRight { animation-name: fadeInRight; }
+.animated.rise { animation-name: rise; }
 .hover-float { transition: transform 0.3s ease-out; }
-.hover-float:hover, .hover-float:focus, .hover-float:active { transform: translateY(-8px); }
+.hover-float:hover, .hover-float:focus, .hover-float:active { transform: translateY(-6px); }
 @keyframes chaty-pulse { 0% { transform: scale(1); box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2); border-radius: 50%; } 100% { transform: scale(1.1); box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2); border-radius: 45%; } }
 .chaty-pulse { border-radius: 50%; animation: 0.4s infinite alternate chaty-pulse; }
 @media (prefers-reduced-motion: reduce) {
-  [data-anim] { visibility: visible; }
+  [data-anim] { opacity: 1; }
   .animated { animation: none; }
   .chaty-pulse { animation: none; }
   .hover-float { transition: none; }
+  .btn, .card { transition: none; }
 }
 
-/* Animated-headline squiggle draw (live: Elementor animated-headline widget). The
-   generic [data-anim] hidden rule must not hide the heading text — only the path
-   is opacity-hidden until the 1.2s dash animation draws it on scroll-into-view. */
-[data-anim='headline-dash'] { visibility: visible; }
+/* Brand swoosh underline draw (the site's one loud motif). The generic [data-anim]
+   hidden rule must not hide the heading text — only the path is opacity-hidden
+   until the 1.2s dash animation draws it on scroll-into-view. */
+[data-anim='headline-dash'] { opacity: 1; }
 [data-anim='headline-dash'] path { stroke-dasharray: 0, 1500; opacity: 0; transition: 0.3s; }
 [data-anim='headline-dash'].e-animated path { animation: elementor-headline-dash 1.2s ease forwards; }
 @keyframes elementor-headline-dash { 0% { stroke-dasharray: 0, 1500; opacity: 1; } 100% { stroke-dasharray: 1500, 1500; opacity: 1; } }

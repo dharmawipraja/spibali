@@ -20,63 +20,53 @@ const videoIntro =
   '<p><span style="font-weight: bold; color: #ffffff; font-size: 20px;">Fasilitas di Kampus SPI berstandar internasional sesuai kebutuhan industri perhotelan dan kapal pesiar</span><span style="color: #ffffff; font-size: 20px;">, pembelajaran akan dipandu oleh instruktur atau dosen berpengalaman yang masih aktif di industri perhotelan dan kapal pesiar. Kampus SPI memiliki SPINERS Garden Villa sebagai lab praktikum dilengkapi dengan <i>kitchen</i>, <i>restaurant, bar</i>, dan <i>room berstandar</i> internasional.</span></p>';
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero
-    title={page.heroTitle}
-    underline="CAMPUS TOUR"
-    class="!px-[10px] !pt-[10px] !pb-[55px]"
-  />
+  <PageHero title={page.heroTitle} underline="CAMPUS TOUR" eyebrow="Kampus" />
 
-  <!-- Live: 640px band, flex row 622+518, columns stretch to 620px with justify-center. -->
-  <section
-    class="min-h-[640px] bg-auto bg-left-top bg-repeat px-[10px]"
-    style={`background-image:url(${bg.src})`}
-  >
-    <div class="mx-auto flex min-h-[640px] max-w-[1140px] flex-col py-[10px] md:flex-row md:items-stretch">
-      <div class="flex flex-col justify-center p-[10px] md:w-[622px] md:shrink-0">
+  <!-- Video band on the deep-sea ground. -->
+  <section class="sea-band relative overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center opacity-30" style={`background-image:url(${bg.src})`} aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-[1.2fr_1fr] md:py-20">
+      <div data-anim="fadeInLeft" class="overflow-hidden rounded-2xl shadow-[0_40px_80px_-32px_rgba(2,20,40,0.6)]">
         <VideoEmbed
           src="/media/campus-tour.mp4"
           title="Virtual Campus Tour SPI Bali"
           preload="metadata"
-          class="aspect-video h-[338px] w-full max-w-[602px] object-cover"
+          class="aspect-video w-full object-cover"
         />
       </div>
-      <div class="flex flex-col justify-center p-[10px] md:w-[518px] md:shrink-0">
-        <div
-          class="mx-auto max-w-[486px] [&_i]:italic [&_p]:mb-[28.8px] [&_span]:text-[20px] [&_span]:leading-[37.14px] [&_span]:text-white"
-          set:html={videoIntro}
-        />
-      </div>
+      <div
+        data-anim="fadeInRight"
+        class="[&_i]:italic [&_p+p]:mt-6 [&_span]:text-[18px] [&_span]:leading-[1.9] [&_span]:text-white/90 md:[&_span]:text-[20px]"
+        set:html={videoIntro}
+      />
     </div>
   </section>
 
-  <Divider class="my-[70px]" />
-  <section class="px-[10px] pb-12">
-    <div class="mx-auto max-w-[1140px] py-[10px]">
-      {page.sections.map((s) => (
-        <>
-          <h1 class="mb-5 text-[40px] font-black leading-[48px] text-navy">{s.heading}</h1>
+  <section class="px-4 py-16 md:py-20">
+    <div class="mx-auto max-w-4xl">
+      {page.sections.map((s, i) => (
+        <div data-anim="fadeIn" class:list={[{ 'mt-12': i > 0 }]}>
+          <h2 class="mb-5 font-heading text-[28px] font-extrabold leading-tight tracking-tight text-navy md:text-[34px]">{s.heading}</h2>
           <div
-            class="ml-5 max-w-[1120px] text-lg leading-[1.86] text-body [&_a]:font-bold [&_ul]:mb-[27px] [&_ul]:ml-0 [&_ul]:list-disc [&_ul]:list-outside [&_ul]:pl-0 [&_ul]:space-y-0"
+            class="text-lg leading-[1.86] text-body [&_a]:font-bold [&_a]:text-navy [&_ul]:mb-6 [&_ul]:list-outside [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5"
             set:html={s.body}
           />
-        </>
+        </div>
       ))}
     </div>
   </section>
 
-  <!-- Same Accordion component as study-program, fasilitas variant matches live Elementor settings. -->
-  <section class="px-[10px] pb-12">
-    <div class="mx-auto max-w-[1140px] py-[10px]">
-      <div class="mx-auto max-w-[1120px]">
-        {facilities.map((f, i) => (
-          <Accordion summary={f.data.name} groupName="fasilitas" variant="fasilitas" open={i === 0}>
-            <Gallery images={f.data.gallery.map(resolveImage)} alt={f.data.name} />
-          </Accordion>
-        ))}
-      </div>
+  <Divider />
+  <section class="px-4 py-16 md:py-20">
+    <div class="mx-auto max-w-4xl" data-anim="fadeIn">
+      {facilities.map((f, i) => (
+        <Accordion summary={f.data.name} groupName="fasilitas" variant="fasilitas" open={i === 0}>
+          <Gallery images={f.data.gallery.map(resolveImage)} alt={f.data.name} />
+        </Accordion>
+      ))}
     </div>
   </section>
 
-  <Divider class="mt-[25px] mb-[166px]" />
+  <div class="mt-8 md:mt-24"></div>
   <CtaBand photo />
 </BaseLayout>

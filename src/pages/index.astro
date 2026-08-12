@@ -37,107 +37,128 @@ function section(key: string): string {
   return s;
 }
 
-// Live's hero is a CSS background texture (reused for the YAYASAN/SPI gradient cards
-// too, see 2.4/5.1) with 3 transparent image layers composited on top — not a single
-// flattened banner image. See MASTER-FIX-PLAN.md 2.1.
 const bg = await getImage({ src: bgTexture, width: 1600 });
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <!-- Hero: live's 4-layer composition (texture bg + splash/people + headline text + ship/ribbon).
-       No visible HTML heading/paragraph/buttons on live's hero band itself (confirmed via
-       live screenshot with popup dismissed) — kept accessible via sr-only heading/intro. -->
-  <section
-    class="relative aspect-[16/5] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
-    style={`background-image:url(${bg.src})`}
-  >
+  <!-- Hero: the brand's 3 transparent layers (students / headline graphic / ship
+       badge) re-grounded on the deep-sea gradient, entering in sequence. The
+       headline lives in the graphic; kept accessible via sr-only heading/intro. -->
+  <section class="sea-band relative overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center opacity-30" style={`background-image:url(${bg.src})`} aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute -left-24 top-0 h-[420px] w-[420px] rounded-full bg-blue-bright/25 blur-3xl"></div>
+      <div class="absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-blue-bright/15 blur-3xl"></div>
+    </div>
     <h1 class="sr-only">{page.heroTitle}</h1>
     <p class="sr-only">{page.heroSubtitle}</p>
-    <!-- Layer anchors probed off live's band element at 1280w AND 1512w: the students
-         hug the band's bottom edge (flush at wide widths), the headline keeps a fixed
-         ~90px top offset (22.5% of the 400px band at 1280), and the ship badge sits in
-         the lower-right corner — so layers are anchored bottom/top like live, not
-         top-proportional. -->
-    <Image src={heroSplash} alt="Mahasiswa SPI Bali" width={768} class="absolute bottom-0 left-0 w-[30%]" loading="eager" fetchpriority="high" />
-    <Image src={heroTextGraphic} alt="Bisa kerja ke Kapal Pesiar!! Di Umur 18 Tahun" width={968} class="absolute left-1/2 top-[22.5%] w-[37.8%] -translate-x-1/2 xl:top-[90px]" loading="eager" fetchpriority="high" />
-    <Image src={heroShip} alt="Guaranteed Work On Board" width={532} class="absolute bottom-[6%] right-[2.5%] w-[23%]" loading="eager" />
+    <div class="relative mx-auto aspect-[16/9] w-full max-w-[1600px] md:aspect-[16/5.5]">
+      <Image src={heroSplash} alt="Mahasiswa SPI Bali" width={768} data-anim="fadeInLeft"
+        class="absolute bottom-0 left-0 w-[34%] md:w-[32%]" loading="eager" fetchpriority="high" />
+      <Image src={heroTextGraphic} alt="Bisa kerja ke Kapal Pesiar!! Di Umur 18 Tahun" width={968} data-anim="fadeIn" style="animation-delay:150ms"
+        class="absolute left-1/2 top-[14%] w-[52%] -translate-x-1/2 md:top-[18%] md:w-[38%]" loading="eager" fetchpriority="high" />
+      <Image src={heroShip} alt="Guaranteed Work On Board" width={532} data-anim="fadeInRight" style="animation-delay:300ms"
+        class="absolute bottom-[6%] right-[2.5%] w-[23%]" loading="eager" />
+    </div>
   </section>
 
-  <!-- Live: 18px / 1.86 line-height in the standard 1120px content column (probed). -->
-  <section class="mx-auto max-w-6xl px-4 py-10">
-    <p class="text-lg leading-[1.86]" set:html={page.intro} />
+  <section class="mx-auto max-w-4xl px-4 py-16 text-center md:py-20">
+    <p class="text-lg leading-[1.86]" data-anim="fadeIn" set:html={page.intro} />
   </section>
 
-  <section class="px-4 py-14">
+  <section class="px-4 pb-16 md:pb-20">
     <SectionHeading first="Mulai karir impian mu" rest="disini !" />
-    <div class="mx-auto grid max-w-xl gap-3">
-      {quickLinks.map((l) => (
-        <a href={l.href} class="flex items-center justify-between rounded-lg bg-navy px-5 py-3.5 font-bold text-white transition hover:bg-navy/90">{l.label}<span>›</span></a>
+    <div class="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {quickLinks.map((l, i) => (
+        <a href={l.href} data-anim="rise" style={`animation-delay:${(i % 3) * 90}ms`}
+           class="card card-hover group flex items-center justify-between gap-4 px-6 py-5 font-bold text-navy">
+          <span class="leading-snug">{l.label}</span>
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange/10 text-orange transition duration-300 group-hover:bg-orange group-hover:text-white">
+            <svg viewBox="0 0 448 512" class="h-3.5 w-3.5 fill-current" aria-hidden="true"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
+          </span>
+        </a>
       ))}
     </div>
   </section>
 
-  <Divider />
-  <section class="px-4 py-14">
-    <SectionHeading first="SPINERS" rest="Career Program" />
-    <div class="mx-auto max-w-6xl">
-      <div class="rounded-2xl bg-[linear-gradient(188deg,var(--color-blue-bright)_0%,#1337D5_100%)] p-6 text-white md:mx-[calc(50%-50vw)] md:w-screen md:rounded-none md:p-10">
-        <div class="md:mx-auto md:max-w-6xl">
-          <Carousel images={igImages} href={s.instagram} label="Testimoni mahasiswa SPI Bali di Instagram" />
-          <div class="mx-auto mt-8 max-w-3xl space-y-4">
-            <p set:html={`${section('SPINERS Career Program')} <a href="${ROUTES.career}" class="font-bold text-white underline">Baca selengkapnya disini</a>`} />
-            <p>{section('SPINERS Career Program 2')} <a href={s.instagram} target="_blank" rel="noopener" class="font-bold text-white underline">testimoni mahasiswa disini !</a></p>
-          </div>
-          <div class="mt-6 text-center"><a href={ROUTES.career} class="inline-block rounded-[40px] bg-orange px-6 py-3 font-medium text-white">Selengkapnya</a></div>
-        </div>
+  <!-- Career program: full-bleed deep-sea band with the alumni strip. -->
+  <section class="sea-band relative overflow-hidden py-16 md:py-20">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-bright/20 blur-3xl"></div>
+    </div>
+    <div class="relative mx-auto max-w-6xl px-4">
+      <div class="mb-12 text-center" data-anim="fadeIn">
+        <p class="eyebrow eyebrow-center eyebrow-on-navy mb-4 justify-center">Program</p>
+        <h2 class="display-2 text-white">SPINERS Career Program</h2>
+      </div>
+      <Carousel images={igImages} href={s.instagram} label="Testimoni mahasiswa SPI Bali di Instagram" />
+      <div class="mx-auto mt-10 max-w-3xl space-y-4 text-center text-white/85">
+        <p set:html={`${section('SPINERS Career Program')} <a href="${ROUTES.career}" class="font-bold text-white underline decoration-blue-bright decoration-2 underline-offset-4">Baca selengkapnya disini</a>`} />
+        <p>{section('SPINERS Career Program 2')} <a href={s.instagram} target="_blank" rel="noopener" class="font-bold text-white underline decoration-blue-bright decoration-2 underline-offset-4">testimoni mahasiswa disini !</a></p>
+      </div>
+      <div class="mt-10 text-center">
+        <a href={ROUTES.career} class="btn-primary">
+          Selengkapnya
+          <svg viewBox="0 0 448 512" class="btn-arrow h-3.5 w-3.5 fill-current" aria-hidden="true"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
+        </a>
       </div>
     </div>
   </section>
 
-  <Divider />
-  <section class="px-4 py-14">
-    <SectionHeading first="SPINERS" rest="Study Program" />
+  <section class="px-4 py-16 md:py-20">
+    <SectionHeading first="SPINERS" rest="Study Program" eyebrow="Program" />
     <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
-      {majors.map((m) => (
-        <div class="flex flex-col items-center">
+      {majors.map((m, i) => (
+        <div class="card card-hover flex flex-col items-center p-6" data-anim="rise" style={`animation-delay:${i * 120}ms`}>
           <Image src={resolveImage(m.data.image)} alt={m.data.name} width={640} class="w-full max-w-xs" />
-          <a href={ROUTES.study} class="mt-4 inline-block rounded-[40px] bg-navy px-5 py-2.5 font-medium text-white">Selengkapnya</a>
+          <a href={ROUTES.study} class="btn-ghost mt-6 px-6 py-3 text-[15px]">
+            Selengkapnya
+            <svg viewBox="0 0 448 512" class="btn-arrow h-3 w-3 fill-current" aria-hidden="true"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
+          </a>
         </div>
       ))}
     </div>
   </section>
 
   <Divider />
-  <section class="px-4 py-14">
-    <SectionHeading first="Virtual" rest="Campus Tour" />
-    <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
-      <VideoEmbed src="/media/campus-tour.mp4" poster={resolveImage('/src/assets/facilities/kitchen-01.jpg')} title="Virtual Campus Tour SPI Bali" />
-      <div>
-        <p>{section('Virtual Campus Tour')}</p>
-        <a href={ROUTES.fasilitas} class="mt-6 inline-block rounded-[40px] bg-navy px-6 py-3 font-medium text-white">Selengkapnya</a>
+  <section class="px-4 py-16 md:py-20">
+    <SectionHeading first="Virtual" rest="Campus Tour" eyebrow="Kampus" />
+    <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
+      <div data-anim="fadeInLeft" class="overflow-hidden rounded-2xl shadow-[0_32px_64px_-32px_rgba(5,55,108,0.45)]">
+        <VideoEmbed src="/media/campus-tour.mp4" poster={resolveImage('/src/assets/facilities/kitchen-01.jpg')} title="Virtual Campus Tour SPI Bali" />
+      </div>
+      <div data-anim="fadeInRight">
+        <p class="text-lg leading-[1.86]">{section('Virtual Campus Tour')}</p>
+        <a href={ROUTES.fasilitas} class="btn-navy mt-8">
+          Selengkapnya
+          <svg viewBox="0 0 448 512" class="btn-arrow h-3.5 w-3.5 fill-current" aria-hidden="true"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
+        </a>
       </div>
     </div>
   </section>
 
   <Divider />
-  <section class="px-4 py-14">
-    <SectionHeading first="Our" rest="Company Profile" />
-    <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
-      <div class="rounded-2xl bg-cover bg-center p-8 text-center" style={`background-image:url(${bg.src})`}>
-        <h3 class="text-[31px] font-black text-white">YAYASAN CAHAYA PERSADA</h3>
-        <div class="mx-auto mt-4 grid max-w-md grid-cols-3 items-center gap-4">
+  <section class="px-4 py-16 md:py-20">
+    <SectionHeading first="Our" rest="Company Profile" eyebrow="Profil" />
+    <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
+      <div data-anim="fadeInLeft" class="overflow-hidden rounded-2xl bg-cover bg-center p-10 text-center shadow-[0_32px_64px_-32px_rgba(5,55,108,0.45)]" style={`background-image:url(${bg.src})`}>
+        <h3 class="font-heading text-[28px] font-extrabold tracking-tight text-white">YAYASAN CAHAYA PERSADA</h3>
+        <div class="mx-auto mt-6 grid max-w-md grid-cols-3 items-center gap-4">
           {institutions.map((inst) => (
             <Image src={resolveImage(inst.data.logo)} alt={inst.data.name} width={200} />
           ))}
         </div>
       </div>
-      <div>
-        <p set:html={section('Our Company Profile')} />
-        <p class="mt-3">Berikut company profile dari 3 lembaga yang ada di Yayasan Cahaya Persada:</p>
-        <a href={ROUTES.sejarah} class="mt-6 inline-block rounded-[40px] bg-navy px-6 py-3 font-medium text-white">Selengkapnya</a>
+      <div data-anim="fadeInRight">
+        <p class="text-lg leading-[1.86]" set:html={section('Our Company Profile')} />
+        <p class="mt-3 text-lg leading-[1.86]">Berikut company profile dari 3 lembaga yang ada di Yayasan Cahaya Persada:</p>
+        <a href={ROUTES.sejarah} class="btn-navy mt-8">
+          Selengkapnya
+          <svg viewBox="0 0 448 512" class="btn-arrow h-3.5 w-3.5 fill-current" aria-hidden="true"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
+        </a>
       </div>
     </div>
   </section>
 
-  <Divider class="mt-[25px] mb-[166px]" />
+  <div class="mt-8 md:mt-24"></div>
   <CtaBand photo />
 </BaseLayout>

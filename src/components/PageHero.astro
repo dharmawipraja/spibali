@@ -1,21 +1,19 @@
 ---
-// Shared secondary-page hero heading band. Live has NO navy band on any of these
-// six pages (study/career/fasilitas/lokasi/sejarah/pendaftaran) — the heading sits
-// directly on the white page background. See MASTER-FIX-PLAN.md 1.3.
-//
-// `underline` optionally names the exact trailing substring of `title` that should
-// get the orange swoosh underline (e.g. pendaftaran's "Your Future Career Starts
-// Here" only underlines "Starts Here"). When omitted, the whole title is underlined.
+// Shared secondary-page hero band. `underline` optionally names the exact
+// trailing substring of `title` that gets the orange swoosh (e.g. pendaftaran's
+// "Your Future Career Starts Here" only underlines "Starts Here"). When
+// omitted, the whole title is underlined. `eyebrow` names the section.
 import Underline from './Underline.astro';
-interface Props { title: string; underline?: string; class?: string }
-const { title, underline, class: className } = Astro.props;
+interface Props { title: string; underline?: string; eyebrow?: string; class?: string }
+const { title, underline, eyebrow, class: className } = Astro.props;
 const idx = underline ? title.indexOf(underline) : -1;
 const before = idx >= 0 ? title.slice(0, idx) : '';
 const target = idx >= 0 ? (underline as string) : title;
 const after = idx >= 0 ? title.slice(idx + (underline as string).length) : '';
 ---
-<section class:list={['px-4 pt-12 pb-8 text-center', className]}>
-  <h1 class="font-heading text-[50px] font-black leading-[1.4] text-navy">
+<section class:list={['px-4 pb-10 pt-16 text-center md:pt-20', className]}>
+  {eyebrow && <p class="eyebrow eyebrow-center mb-5 justify-center" data-anim="fadeIn">{eyebrow}</p>}
+  <h1 class="display-1 mx-auto max-w-4xl" data-anim="fadeIn">
     {before}<Underline>{target}</Underline>{after}
   </h1>
 </section>

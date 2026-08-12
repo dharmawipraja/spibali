@@ -44,7 +44,7 @@ const s = (await getEntry('settings', 'site'))!.data;
     <WhatsAppButton />
     <ScrollTop />
     <WelcomePopup />
-    <noscript><style>[data-anim] { visibility: visible; }</style></noscript>
+    <noscript><style>[data-anim] { opacity: 1; }</style></noscript>
     <script>
       // Entrance animations (mirrors live's Elementor waypoint behavior): elements
       // marked data-anim stay hidden until scrolled into view, then play once.

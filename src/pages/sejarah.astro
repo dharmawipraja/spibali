@@ -16,19 +16,17 @@ const institutions = (await getCollection('institutions')).sort((a, b) => a.data
 const [spi, gsp, lsp] = institutions;
 const bg = await getImage({ src: bgTexture, width: 1600 });
 
-// Live body copy: 18px / 1.86 line-height, #7a7a7a, bold links, paragraph spacing.
 const prose =
-  'text-lg leading-[1.86] text-body [&_p+p]:mt-4 [&_a]:font-bold [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5';
+  'text-lg leading-[1.86] text-body [&_p+p]:mt-4 [&_a]:font-bold [&_a]:text-navy [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5';
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} underline="PROFILE" />
+  <PageHero title={page.heroTitle} underline="PROFILE" eyebrow="Profil" />
 
-  <!-- Live (probed): 444px gradient card + intro copy; SPI logo full-width, GSP/LSP row below. -->
-  <section class="px-4 pb-12">
-    <div class="mx-auto grid max-w-6xl items-center gap-[30px] md:grid-cols-[444px_1fr]">
-      <div class="rounded-[15px] bg-cover bg-center p-[10px] text-center" style={`background-image:url(${bg.src})`}>
-        <h2 class="text-[31px] font-black text-white">YAYASAN CAHAYA PERSADA</h2>
-        <div class="mx-auto mt-4 max-w-md space-y-4">
+  <section class="px-4 pb-16 pt-6 md:pb-20">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[440px_1fr]">
+      <div data-anim="fadeInLeft" class="overflow-hidden rounded-2xl bg-cover bg-center p-8 text-center shadow-[0_32px_64px_-32px_rgba(5,55,108,0.45)]" style={`background-image:url(${bg.src})`}>
+        <h2 class="font-heading text-[28px] font-extrabold tracking-tight text-white">YAYASAN CAHAYA PERSADA</h2>
+        <div class="mx-auto mt-6 max-w-md space-y-5">
           <Image src={resolveImage(spi.data.logo)} alt={spi.data.name} width={404} class="mx-auto w-full max-w-[202px]" />
           <div class="flex items-center justify-center gap-4">
             <Image src={resolveImage(gsp.data.logo)} alt={gsp.data.name} width={364} class="max-w-[182px]" />
@@ -36,45 +34,43 @@ const prose =
           </div>
         </div>
       </div>
-      <div class={prose} set:html={page.intro} />
+      <div data-anim="fadeInRight" class={prose} set:html={page.intro} />
     </div>
   </section>
 
   {institutions.map((inst) => (
     <>
       <Divider />
-      <section class="px-4 pb-12">
+      <section class="px-4 py-16 md:py-20">
         <div class="mx-auto max-w-6xl">
-          <h2 class="text-center font-heading text-[50px] font-black leading-tight text-navy">{inst.data.name}</h2>
+          <h2 class="display-2 text-center" data-anim="fadeIn">{inst.data.name}</h2>
 
           {inst.id === 'spi' && (
             <div
-              class="mt-6 flex items-center justify-center gap-8 rounded-[15px] bg-cover bg-center py-[25px]"
+              data-anim="fadeIn"
+              class="mt-10 flex flex-col items-center justify-center gap-6 rounded-2xl bg-cover bg-center px-6 py-10 shadow-[0_32px_64px_-32px_rgba(5,55,108,0.45)] md:flex-row md:gap-10"
               style={`background-image:url(${bg.src})`}
             >
               <Image src={spiBannerLogo} alt={inst.data.name} width={416} class="max-w-[208px]" />
-              <Image src={caringTagline} alt="Caring your future" width={872} class="max-w-[436px]" />
+              <Image src={caringTagline} alt="Caring your future" width={872} class="max-w-[320px] md:max-w-[436px]" />
             </div>
           )}
 
           {inst.id === 'spi' ? (
-            <div class="mt-6 grid gap-8 md:grid-cols-2">
-              <div class={prose} set:html={inst.data.description} />
-              <div class={prose} set:html={spiInstitution.visionMissionHtml} />
-            </div>
-          ) : inst.id === 'lsp' ? (
-            <div class="mt-6 grid gap-8 md:grid-cols-[440px_1fr]">
-              <div aria-hidden="true" />
-              <div class={prose} set:html={inst.data.description} />
+            <div class="mt-10 grid gap-10 md:grid-cols-2">
+              <div data-anim="fadeIn" class={prose} set:html={inst.data.description} />
+              <div data-anim="fadeIn" style="animation-delay:120ms" class="card h-fit p-7">
+                <div class={prose} set:html={spiInstitution.visionMissionHtml} />
+              </div>
             </div>
           ) : (
-            <div class={`mt-6 ${prose}`} set:html={inst.data.description} />
+            <div data-anim="fadeIn" class={`mx-auto mt-10 max-w-4xl ${prose}`} set:html={inst.data.description} />
           )}
         </div>
       </section>
     </>
   ))}
 
-  <Divider class="mt-[25px] mb-[166px]" />
+  <div class="mt-8 md:mt-24"></div>
   <CtaBand />
 </BaseLayout>

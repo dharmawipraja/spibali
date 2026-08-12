@@ -28,6 +28,7 @@
   background: #e80000 no-repeat center / 20px 20px
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath fill='%23ffffff' d='M569.5 440c18.5 32-4.7 72-41.5 72H48c-36.9 0-60-40.1-41.5-72L246.4 24c18.5-32 64.7-32 83.2 0L569.5 440zM288 354c-25.4 0-46 20.6-46 46s20.6 46 46 46 46-20.6 46-46-20.6-46-46-46zm-43.7-165.3l7.4 136c.3 6.4 5.6 11.3 12 11.3h48.5c6.4 0 11.6-5 12-11.3l7.4-136c.4-6.9-5.1-12.7-12-12.7h-63.4c-6.9 0-12.4 5.8-12 12.7z'/%3E%3C/svg%3E");
   bottom: 1px;
+  border-radius: 0 7px 7px 0;
   content: '';
   display: block;
   height: 48px;
@@ -58,25 +59,30 @@
   display: none;
 }
 
-/* Date field — Flatpickr alt input matches live Ninja Forms text input styling */
+/* Date field — Flatpickr alt input matches the shared text-input styling */
 .date-wrap .pikaday__container input[type='text'].ninja-forms-field,
 .date-wrap .pikaday__container input.form-control.input {
   height: 50px;
   width: 100%;
-  border-radius: 0;
-  border: 1px solid #c4c4c4;
-  background: #f7f7f7;
-  padding: 12px;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-navy) 15%, transparent);
+  background: #fff;
+  padding: 0 16px;
   font-size: 16px;
-  color: #6b6b6b;
-  transition: all 0.5s;
+  color: color-mix(in srgb, var(--color-navy) 80%, transparent);
+  transition: all 0.3s;
   box-shadow: none;
+}
+
+.date-wrap .pikaday__container input[type='text'].ninja-forms-field::placeholder {
+  color: color-mix(in srgb, var(--color-navy) 35%, transparent);
 }
 
 .date-wrap .pikaday__container input[type='text'].ninja-forms-field:focus,
 .date-wrap .pikaday__container input.form-control.input:focus {
   background: #fff;
-  border-color: #919191;
+  border-color: var(--color-blue-bright);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-bright) 25%, transparent);
   outline: none;
 }
 
@@ -91,7 +97,7 @@
   margin: 0 auto;
   padding: 0 10px;
   text-align: center;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Plus Jakarta Sans Variable', sans-serif;
   color: #444444;
 }
 

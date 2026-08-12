@@ -11,41 +11,36 @@ const page = (await getEntry('pages', 'career'))!.data;
 const programs = (await getCollection('programs', (p) => p.data.kind === 'career')).sort(
   (a, b) => a.data.order - b.data.order,
 );
-// Live image widths within the 399px left column (probed at 1280):
-// intro collage (1.1) 379px at column edge; cruise ship-badge (1.2) 322px;
-// land-base landmarks (1.3) 359px.
-const imgWidth = (name: string) => (name.includes('Cruise') ? 322 : 359);
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} underline="Career Program" />
+  <PageHero title={page.heroTitle} underline="Career Program" eyebrow="Program" />
 
-  <!-- Intro: two-column (probed): 1.1 collage 379px left, 18px/1.86 copy right, 20px gap. -->
-  <section class="mx-auto max-w-6xl px-4 pb-12">
-    <div class="grid items-start gap-5 md:grid-cols-[379px_1fr]">
-      <Image src={resolveImage('/src/assets/career-01.webp')} alt="SPINERS Career Program" width={758} class="w-full max-w-[379px]" loading="eager" />
-      <p class="text-lg leading-[1.86]" set:html={page.intro} />
+  <section class="mx-auto max-w-6xl px-4 pb-16 pt-6 md:pb-20">
+    <div class="grid items-center gap-10 md:grid-cols-[400px_1fr]">
+      <Image src={resolveImage('/src/assets/career-01.webp')} alt="SPINERS Career Program" width={758} data-anim="fadeInLeft" class="w-full max-w-[400px] rounded-2xl shadow-[0_32px_64px_-32px_rgba(5,55,108,0.45)]" loading="eager" />
+      <p data-anim="fadeInRight" class="text-lg leading-[1.86]" set:html={page.intro} />
     </div>
   </section>
 
-  {programs.map((p) => (
+  {programs.map((p, i) => (
     <>
     <Divider />
-    <!-- Live structure (probed): centered navy 50px/900 name, then left orange 35px/600
-         tagline, then image (399px col, centered) beside 18px/1.86 copy. -->
-    <section class="px-4 pb-12">
+    <section class="px-4 py-16 md:py-20">
       <div class="mx-auto max-w-6xl">
-        <h2 class="text-center font-heading text-[50px] font-black leading-tight text-navy">{p.data.name}</h2>
-        {p.data.tagline && <h3 class="mt-5 text-[35px] font-semibold leading-tight text-orange">{p.data.tagline}</h3>}
-        <div class="mt-10 grid items-start gap-5 md:grid-cols-[399px_1fr]">
-          <div class="flex justify-center">
+        <div class="text-center" data-anim="fadeIn">
+          <h2 class="display-2">{p.data.name}</h2>
+          {p.data.tagline && <h3 class="mx-auto mt-4 max-w-3xl font-heading text-[24px] font-semibold leading-snug text-orange md:text-[28px]">{p.data.tagline}</h3>}
+        </div>
+        <div class="mt-12 grid items-start gap-10 md:grid-cols-[400px_1fr]">
+          <div class:list={['flex justify-center', { 'md:order-2': i % 2 === 1 }]} data-anim={i % 2 === 1 ? 'fadeInRight' : 'fadeInLeft'}>
             {p.data.image && (
-              <Image src={resolveImage(p.data.image)} alt={p.data.name} width={imgWidth(p.data.name) * 2} class="w-full" style={`max-width:${imgWidth(p.data.name)}px`} />
+              <Image src={resolveImage(p.data.image)} alt={p.data.name} width={720} class="w-full max-w-[360px]" />
             )}
           </div>
-          <div class="space-y-4 text-lg leading-[1.86] [&_p+p]:mt-4">
+          <div class:list={['space-y-4 text-lg leading-[1.86] [&_p+p]:mt-4', { 'md:order-1': i % 2 === 1 }]} data-anim={i % 2 === 1 ? 'fadeInLeft' : 'fadeInRight'}>
             <div set:html={p.data.descriptionBefore ?? p.data.description} />
             {p.data.accreditationList && (
-              <ul class="list-disc pl-5">{p.data.accreditationList.map((a) => <li>{a}</li>)}</ul>
+              <ul class="list-disc space-y-1 pl-5">{p.data.accreditationList.map((a) => <li>{a}</li>)}</ul>
             )}
             {p.data.descriptionAfter && <div set:html={p.data.descriptionAfter} />}
           </div>
@@ -55,6 +50,6 @@ const imgWidth = (name: string) => (name.includes('Cruise') ? 322 : 359);
     </>
   ))}
 
-  <Divider class="mt-[25px] mb-[166px]" />
+  <div class="mt-8 md:mt-24"></div>
   <CtaBand photo />
 </BaseLayout>

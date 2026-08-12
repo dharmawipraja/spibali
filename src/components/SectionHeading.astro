@@ -1,8 +1,14 @@
 ---
+// Section opener: optional tracked eyebrow naming the section, then the display
+// heading. `first`/`rest` stay a single h2 so accessible names are unchanged;
+// the brand swoosh underlines `rest`.
 import Underline from './Underline.astro';
-interface Props { first: string; rest: string }
-const { first, rest } = Astro.props;
+interface Props { first: string; rest: string; eyebrow?: string }
+const { first, rest, eyebrow } = Astro.props;
 ---
-<h2 class="mb-8 text-center font-heading text-[50px] font-black text-navy">
-  {first && `${first} `}<Underline>{rest}</Underline>
-</h2>
+<div class="mb-12 text-center" data-anim="fadeIn">
+  {eyebrow && <p class="eyebrow eyebrow-center mb-4 justify-center">{eyebrow}</p>}
+  <h2 class="display-2">
+    {first && `${first} `}<Underline>{rest}</Underline>
+  </h2>
+</div>

@@ -3,7 +3,7 @@ interface Props { query: string; label: string; immediate?: boolean }
 const { query, label, immediate = false } = Astro.props;
 const src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=m&z=10&output=embed&iwloc=near`;
 ---
-<div data-map class="relative h-[300px] w-full overflow-hidden bg-navy/5">
+<div data-map class="relative h-[300px] w-full overflow-hidden rounded-2xl border border-navy/10 bg-navy/5">
   {immediate ? (
     <iframe
       src={src}

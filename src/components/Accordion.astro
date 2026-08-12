@@ -1,35 +1,31 @@
 ---
-// Elementor "e-n-accordion" — shared component, two live variants probed at 1280px:
-// • study (/spiners-study-program): summary p-[10px], 24px/600, content pl-[21px], 1140px
-// • fasilitas (/fasilitas-kampus): summary px-[25px] py-[15px], 24px/800, content p-[10px], 1120px
+// Shared disclosure list. `variant` is kept for API compatibility; both render
+// the same card treatment now.
 interface Props {
   summary: string;
   groupName: string;
   open?: boolean;
   variant?: 'study' | 'fasilitas';
 }
-const { summary, groupName, open = false, variant = 'study' } = Astro.props;
+const { summary, groupName, open = false } = Astro.props;
 
 const summaryClass =
-  variant === 'fasilitas'
-    ? 'flex cursor-pointer list-none items-center gap-[10px] border border-[#D5D8DC] px-[25px] py-[15px] text-[24px] font-extrabold leading-[1.857] text-navy [&::-webkit-details-marker]:hidden'
-    : 'flex cursor-pointer list-none items-center gap-[10px] border border-[#D5D8DC] p-[10px] text-[24px] font-semibold leading-[1.875] text-navy [&::-webkit-details-marker]:hidden';
+  'flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 font-heading text-lg font-bold leading-snug text-navy transition hover:bg-navy/[0.03] md:px-7 md:text-[22px] [&::-webkit-details-marker]:hidden';
 
 const contentClass =
-  variant === 'fasilitas'
-    ? 'border border-[#D5D8DC] p-[10px]'
-    : 'border border-[#D5D8DC] py-[10px] pl-[21px] pr-[10px] text-lg leading-[1.86] text-body [&_p+p]:mt-4';
+  'px-5 pb-6 pt-1 text-lg leading-[1.86] text-body md:px-7 [&_p+p]:mt-4';
 ---
 <details
   data-accordion-group={groupName}
   open={open}
-  class="accordion-item group flex flex-col"
+  class="accordion-item card group mb-3 flex flex-col overflow-hidden open:border-navy/20 open:shadow-[0_20px_40px_-28px_rgba(5,55,108,0.4)]"
   data-accordion-item
 >
   <summary class={summaryClass}>
-    <svg viewBox="0 0 448 512" class="h-[15px] w-[13px] shrink-0 fill-navy group-open:hidden" aria-hidden="true"><path d="M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"></path></svg>
-    <svg viewBox="0 0 448 512" class="hidden h-[15px] w-[13px] shrink-0 fill-navy group-open:block" aria-hidden="true"><path d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z"></path></svg>
     {summary}
+    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange/10 text-orange transition duration-300 group-open:rotate-180 group-open:bg-orange group-open:text-white">
+      <svg viewBox="0 0 448 512" class="h-3.5 w-3.5 fill-current" aria-hidden="true"><path d="M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"></path></svg>
+    </span>
   </summary>
   <div
     class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out group-open:grid-rows-[1fr] [.is-animating_&]:transition-none"

@@ -23,37 +23,36 @@ function section(key: string): string {
   if (body === undefined) throw new Error(`pages/study.json is missing required section heading: "${key}"`);
   return body;
 }
-// Live styles the DISINI WhatsApp link blue+underline inside the konsultasi line.
 const consultText = section('Konsultasi Karir Gratis').replace(
   '<a href=',
-  '<a class="font-bold text-[#0133B7] underline" href=',
+  '<a class="font-bold text-white underline decoration-blue-bright decoration-2 underline-offset-4" href=',
 );
 const bg = await getImage({ src: bgTexture, width: 1600 });
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero title={page.heroTitle} underline="Study Program" />
+  <PageHero title={page.heroTitle} underline="Study Program" eyebrow="Program" />
 
-  <!-- Hero band (probed live at 1280): texture bg, 650px tall — 2.1 group photo 672px
-       centered 56px from top, then a 1140px rounded-[15px] translucent box with the
-       intro copy in 18px near-white, band closes with ~46px padding. -->
-  <section class="bg-cover bg-center bg-no-repeat" style={`background-image:url(${bg.src})`}>
-    <div class="px-4 pb-[46px] pt-[56px]">
-      <Image src={bandPhoto} alt="Mahasiswa SPI Bali — Caring your future" width={1344} class="mx-auto w-full max-w-[672px]" loading="eager" fetchpriority="high" />
-      <div class="mx-auto mt-[9px] w-full max-w-[1140px] rounded-[15px] bg-white/25 px-[10px] py-[10px]">
-        <p class="text-center text-lg leading-relaxed text-[#F5F5F5]" set:html={page.intro} />
+  <!-- Intro band: group collage riding a deep-sea gradient with the texture blended in. -->
+  <section class="sea-band relative overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center opacity-30" style={`background-image:url(${bg.src})`} aria-hidden="true"></div>
+    <div class="relative px-4 pb-14 pt-14">
+      <Image src={bandPhoto} alt="Mahasiswa SPI Bali — Caring your future" width={1344} data-anim="rise" class="mx-auto w-full max-w-[672px] drop-shadow-[0_32px_48px_rgba(2,20,40,0.45)]" loading="eager" fetchpriority="high" />
+      <div data-anim="fadeIn" style="animation-delay:150ms" class="mx-auto mt-8 w-full max-w-4xl rounded-2xl border border-white/15 bg-white/10 px-6 py-6 backdrop-blur-sm md:px-8">
+        <p class="text-center text-lg leading-relaxed text-white/90" set:html={page.intro} />
       </div>
     </div>
   </section>
 
-  <Divider />
-  <section class="px-4 pb-[55px] pt-[56px]">
-    <h2 class="mb-8 text-center font-heading text-[50px] font-black leading-[1.3] text-navy">Program Studi</h2>
-    <!-- Live geometry: 2.2 card 436px left at x80, copy 664px at x536 (18px/1.86 gray). -->
-    <div class="mx-auto grid max-w-[1120px] items-start gap-5 pb-10 md:grid-cols-[436px_1fr]">
-      <Image src={programCard} alt="Caring Your Future — Program Studi SPI Bali" width={872} class="w-full max-w-[436px]" />
-      <div class="text-lg leading-[1.86] [&_p+p]:mt-4" set:html={section('Program Studi')} />
+  <section class="px-4 py-16 md:py-20">
+    <div class="mb-12 text-center" data-anim="fadeIn">
+      <p class="eyebrow eyebrow-center mb-4 justify-center">Jenjang</p>
+      <h2 class="display-2">Program Studi</h2>
     </div>
-    <div class="mx-auto max-w-[1140px]">
+    <div class="mx-auto grid max-w-6xl items-start gap-10 pb-12 md:grid-cols-[420px_1fr]">
+      <Image src={programCard} alt="Caring Your Future — Program Studi SPI Bali" width={872} data-anim="fadeInLeft" class="w-full max-w-[420px] rounded-2xl shadow-[0_32px_64px_-32px_rgba(5,55,108,0.45)]" />
+      <div data-anim="fadeInRight" class="text-lg leading-[1.86] [&_p+p]:mt-4" set:html={section('Program Studi')} />
+    </div>
+    <div class="mx-auto max-w-4xl" data-anim="fadeIn">
       {programs.map((p) => (
         <Accordion summary={p.data.name} groupName="program-studi">
           <div set:html={p.data.description} />
@@ -63,14 +62,16 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
   </section>
 
   <Divider />
-  <section class="px-4 pb-[55px] pt-[56px]">
-    <h2 class="mb-8 text-center font-heading text-[50px] font-black leading-[1.3] text-navy">Jurusan</h2>
-    <!-- Live geometry: 2.3 collage 602px left at x80, copy 498px at x702. -->
-    <div class="mx-auto grid max-w-[1120px] items-start gap-5 pb-10 md:grid-cols-[602px_1fr]">
-      <Image src={jurusanCollage} alt="Jurusan SPINERS Study Program" width={1204} class="w-full max-w-[602px]" />
-      <div class="text-lg leading-[1.86]" set:html={section('Jurusan')} />
+  <section class="px-4 py-16 md:py-20">
+    <div class="mb-12 text-center" data-anim="fadeIn">
+      <p class="eyebrow eyebrow-center mb-4 justify-center">Keahlian</p>
+      <h2 class="display-2">Jurusan</h2>
     </div>
-    <div class="mx-auto max-w-[1140px]">
+    <div class="mx-auto grid max-w-6xl items-start gap-10 pb-12 md:grid-cols-[560px_1fr]">
+      <Image src={jurusanCollage} alt="Jurusan SPINERS Study Program" width={1204} data-anim="fadeInLeft" class="w-full max-w-[560px] rounded-2xl shadow-[0_32px_64px_-32px_rgba(5,55,108,0.45)]" />
+      <div data-anim="fadeInRight" class="text-lg leading-[1.86]" set:html={section('Jurusan')} />
+    </div>
+    <div class="mx-auto max-w-4xl" data-anim="fadeIn">
       {majors.map((m) => (
         <Accordion summary={m.data.name} groupName="jurusan">
           <div set:html={m.data.description} />
@@ -79,17 +80,17 @@ const bg = await getImage({ src: bgTexture, width: 1600 });
     </div>
   </section>
 
-  <!-- Mid-page WhatsApp consult banner — live: gradient band, 24px/700 near-white copy
-       (verbatim incl. the site's own "GARTIS" typo), caring script beneath. -->
+  <!-- Free career-consult band (copy verbatim from live, incl. its "GARTIS" typo). -->
   <section class="px-4 py-14">
-    <div class="mx-auto max-w-4xl rounded-2xl bg-cover bg-center p-8 text-center md:mx-[calc(50%-50vw)] md:w-screen md:max-w-none md:rounded-none" style={`background-image:url(${bg.src})`}>
-      <div class="mx-auto max-w-6xl">
-        <p class="text-2xl font-bold text-[#F5F5F5]" set:html={consultText} />
-        <Image src={caringTagline} alt="Caring your future" width={556} class="mx-auto mt-4 w-[278px]" />
+    <div data-anim="fadeIn" class="sea-band relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-6 py-12 text-center md:px-12">
+      <div class="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25" style={`background-image:url(${bg.src})`} aria-hidden="true"></div>
+      <div class="relative">
+        <p class="mx-auto max-w-3xl font-heading text-2xl font-bold leading-snug text-white" set:html={consultText} />
+        <Image src={caringTagline} alt="Caring your future" width={556} class="mx-auto mt-6 w-[260px]" />
       </div>
     </div>
   </section>
 
-  <Divider class="mt-[25px] mb-[166px]" />
+  <div class="mt-8 md:mt-24"></div>
   <CtaBand photo />
 </BaseLayout>

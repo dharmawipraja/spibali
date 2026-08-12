@@ -1,13 +1,9 @@
 ---
-import { Image } from 'astro:assets';
-import icon from '../assets/scroll-top.png';
+// Back-to-top: appears after ~100px of scroll, sits above the WhatsApp button.
 ---
-<!-- Live (WPFront Scroll Top plugin, probed): 50x50 at right 30 / bottom 100,
-     50% opacity (100% on hover), appears after ~100px of scroll, uses the
-     plugin's stock arrow icon. -->
 <button id="scroll-top" aria-label="Kembali ke atas" hidden
-        class="fixed bottom-[100px] right-[30px] z-40 h-[50px] w-[50px] cursor-pointer opacity-50 transition-opacity duration-200 hover:opacity-100">
-  <Image src={icon} alt="" width={64} class="h-[50px] w-[50px]" />
+        class="fixed bottom-[100px] right-[30px] z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-navy/80 text-white shadow-[0_8px_20px_-8px_rgba(5,55,108,0.6)] backdrop-blur transition hover:-translate-y-0.5 hover:bg-navy">
+  <svg viewBox="0 0 384 512" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>
 </button>
 
 <script>

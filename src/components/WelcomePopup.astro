@@ -28,8 +28,8 @@ const socials = [
 <div id="welcome-popup" class="fixed inset-0 z-[70] hidden items-center justify-center p-4">
   <div data-popup-backdrop class="absolute inset-0 bg-black/50"></div>
   <div role="dialog" aria-modal="true" aria-label="Selamat datang di SPI Bali"
-       class="relative z-10 max-h-[90vh] w-[min(92vw,1088px)] overflow-y-auto rounded-[25px] bg-white px-6 py-8 md:px-10 md:py-10">
-    <button id="popup-close" aria-label="Tutup" class="absolute right-4 top-4 flex h-7 w-7 items-center justify-center rounded-[3px] border border-gray-300 text-gray-400 transition hover:text-gray-600 md:border-0">
+       class="relative z-10 max-h-[90vh] w-[min(92vw,1088px)] overflow-y-auto rounded-3xl bg-white px-6 py-8 shadow-[0_48px_96px_-32px_rgba(5,55,108,0.5)] md:px-10 md:py-10">
+    <button id="popup-close" aria-label="Tutup" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-navy/5 text-navy/60 transition hover:bg-navy/10 hover:text-navy">
       <svg viewBox="0 0 320 512" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"></path></svg>
     </button>
     <div class="grid items-center justify-center gap-6 md:grid-cols-[minmax(0,460px)_321px] md:gap-12">
@@ -42,7 +42,7 @@ const socials = [
           {ctas.map((cta) => (
             <a href={cta.href} data-popup-cta
                target={cta.external ? '_blank' : undefined} rel={cta.external ? 'noopener' : undefined}
-               class={`relative block w-full max-w-[296px] rounded-[15px] px-9 py-3 text-center text-[15px] font-medium leading-tight text-white transition hover:brightness-110 md:max-w-[259px] ${cta.bg}`}>
+               class={`relative block w-full max-w-[296px] rounded-full px-9 py-3.5 text-center text-[14px] font-bold leading-tight text-white transition hover:-translate-y-0.5 hover:brightness-105 md:max-w-[270px] ${cta.bg}`}>
               {cta.label}
               <svg viewBox="0 0 320 512" class="absolute right-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2 fill-current" aria-hidden="true"><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"></path></svg>
             </a>

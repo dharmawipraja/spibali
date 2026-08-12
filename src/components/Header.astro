@@ -11,39 +11,50 @@ const menu = [
     { label: 'Virtual Campus Tour', href: ROUTES.fasilitas },
     { label: 'Lokasi & Galeri', href: ROUTES.lokasi } ] },
 ];
+const navLink = 'rounded-full px-4 py-2 text-[14px] font-bold tracking-wide text-navy/70 transition hover:bg-navy/5 hover:text-navy';
 ---
-<header class="sticky top-0 z-40 bg-white text-[#7a7a7a] shadow-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
-    <a href={ROUTES.home} aria-label="Beranda SPI Bali">
-      <Image src={logo} alt="Sekolah Perhotelan Internasional" width={200} class="h-12 w-auto" loading="eager" />
+<header class="sticky top-0 z-40 border-b border-navy/10 bg-white/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <a href={ROUTES.home} aria-label="Beranda SPI Bali" class="shrink-0">
+      <Image src={logo} alt="Sekolah Perhotelan Internasional" width={200} class="h-11 w-auto" loading="eager" />
     </a>
     <nav aria-label="Menu utama" class="hidden items-center gap-1 md:flex">
-      <a href={ROUTES.home} class="px-4 py-3 font-bold text-[#7a7a7a] hover:text-navy">HOME</a>
+      <a href={ROUTES.home} class={navLink}>HOME</a>
       {menu.map((group) => (
         <div class="group relative">
-          <button class="px-4 py-3 font-bold text-[#7a7a7a] group-hover:text-navy" aria-haspopup="true" aria-expanded="false">{group.label} ▾</button>
-          <div class="invisible absolute left-0 top-full min-w-56 rounded-b bg-white text-navy opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-            {group.items.map((i) => <a href={i.href} class="block px-4 py-3 hover:bg-navy/5">{i.label}</a>)}
+          <button class={`${navLink} flex items-center gap-1.5 group-hover:bg-navy/5 group-hover:text-navy`} aria-haspopup="true" aria-expanded="false">
+            {group.label}
+            <svg viewBox="0 0 448 512" class="h-2.5 w-2.5 fill-current transition-transform duration-300 group-hover:rotate-180" aria-hidden="true"><path d="M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
+          </button>
+          <div class="invisible absolute left-0 top-full min-w-64 translate-y-2 rounded-2xl border border-navy/10 bg-white p-2 opacity-0 shadow-[0_24px_48px_-16px_rgba(5,55,108,0.25)] transition-all duration-300 group-hover:visible group-hover:translate-y-1 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-1 group-focus-within:opacity-100">
+            {group.items.map((i) => (
+              <a href={i.href} class="block rounded-xl px-4 py-3 text-[15px] font-semibold text-navy/80 transition hover:bg-navy/5 hover:text-navy">{i.label}</a>
+            ))}
           </div>
         </div>
       ))}
-      <a href={ROUTES.pendaftaran} class="px-[20px] py-[13px] font-semibold text-[#7a7a7a] transition hover:text-orange">PENDAFTARAN</a>
+      <a href={ROUTES.pendaftaran} class="btn-primary ml-3 px-6 py-2.5 text-[14px] tracking-wide">PENDAFTARAN</a>
     </nav>
-    <button id="menu-toggle" class="p-3 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
-      <span class="block h-0.5 w-6 bg-navy"></span><span class="mt-1.5 block h-0.5 w-6 bg-navy"></span><span class="mt-1.5 block h-0.5 w-6 bg-navy"></span>
+    <button id="menu-toggle" class="rounded-lg p-3 transition hover:bg-navy/5 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
+      <span class="block h-0.5 w-6 rounded-full bg-navy transition-transform duration-300"></span>
+      <span class="mt-1.5 block h-0.5 w-6 rounded-full bg-navy transition-opacity duration-300"></span>
+      <span class="mt-1.5 block h-0.5 w-6 rounded-full bg-navy transition-transform duration-300"></span>
     </button>
   </div>
-  <div id="mobile-menu" hidden class="border-t border-navy/10 bg-white px-4 pb-4 md:hidden">
-    <a href={ROUTES.home} class="block py-3 font-bold text-[#7a7a7a]">HOME</a>
+  <div id="mobile-menu" hidden class="border-t border-navy/10 bg-white px-4 pb-6 pt-2 md:hidden">
+    <a href={ROUTES.home} class="block rounded-xl px-3 py-3 font-bold text-navy/80">HOME</a>
     {menu.map((group) => (
       <div>
-        <button class="mobile-group flex w-full items-center justify-between py-3 font-bold text-[#7a7a7a]" aria-expanded="false">{group.label}<span>▾</span></button>
-        <div hidden class="pl-4">
-          {group.items.map((i) => <a href={i.href} class="block py-3 text-[#7a7a7a] hover:text-navy">{i.label}</a>)}
+        <button class="mobile-group flex w-full items-center justify-between rounded-xl px-3 py-3 font-bold text-navy/80" aria-expanded="false">
+          {group.label}
+          <svg viewBox="0 0 448 512" class="h-3 w-3 fill-current transition-transform duration-300" aria-hidden="true"><path d="M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
+        </button>
+        <div hidden class="ml-3 border-l border-navy/10 pl-3">
+          {group.items.map((i) => <a href={i.href} class="block rounded-xl px-3 py-3 font-semibold text-navy/60 transition hover:text-navy">{i.label}</a>)}
         </div>
       </div>
     ))}
-    <a href={ROUTES.pendaftaran} class="mt-2 block px-[20px] py-[13px] text-center font-semibold text-[#7a7a7a]">PENDAFTARAN</a>
+    <a href={ROUTES.pendaftaran} class="btn-primary mt-4 w-full py-3.5 text-[15px] tracking-wide">PENDAFTARAN</a>
   </div>
 </header>
 <script>
@@ -59,6 +70,7 @@ const menu = [
       const sub = btn.nextElementSibling as HTMLElement;
       sub.hidden = !sub.hidden;
       btn.setAttribute('aria-expanded', String(!sub.hidden));
+      btn.querySelector('svg')?.classList.toggle('rotate-180', !sub.hidden);
     });
   });
 </script>

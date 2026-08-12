@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
-import logo from '../assets/logo.webp';
+import logoAlt from '../assets/logo-alt.webp';
 import { ROUTES } from '../lib/routes';
 import { SOCIAL_ICONS as icons } from '../lib/social-icons';
 const settings = (await getEntry('settings', 'site'))!.data;
@@ -25,35 +25,33 @@ const socialLinks = [
 ] satisfies { label: keyof typeof icons; href: string }[];
 
 const year = 2025;
+const colHeading = 'font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-blue-bright';
 ---
-<!-- Live footer (probed at 1280w): WHITE main area in the 1120px column — logo +
-     navy 20px/600 contact lines at x80, plain gray link list at x556 (no column
-     headings), navy-circle icons with blue #0133B7 uppercase labels at x888 —
-     followed by a full-width navy copyright strip (14px/600, 24px side padding). -->
-<footer class="bg-white" role="contentinfo">
-  <!-- Column starts probed at x80/556/888 within the 1120 col → 436/292/312 + gap-10. -->
-  <div data-anim="fadeIn" class="mx-auto grid max-w-6xl gap-10 px-4 pb-24 pt-[142px] md:grid-cols-[436fr_292fr_312fr]">
+<footer class="sea-band text-white" role="contentinfo">
+  <div data-anim="fadeIn" class="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-20 md:grid-cols-[1.4fr_1fr_1fr]">
     <div>
-      <Image src={logo} alt="Sekolah Perhotelan Internasional" width={552} class="w-[276px] max-w-full" />
-      <address class="mt-6 space-y-4 not-italic">
-        <a href={settings.mapsUrl} target="_blank" rel="noopener" class="block max-w-[358px] text-[20px] font-semibold leading-snug text-navy hover:text-orange">{settings.address}</a>
-        <span class="block text-[20px] font-semibold text-navy">Telp. {settings.phone}</span>
-        <a href={`mailto:${settings.email}`} class="block text-[20px] font-semibold text-navy hover:text-orange">Email {settings.email}</a>
+      <Image src={logoAlt} alt="Sekolah Perhotelan Internasional" width={552} class="w-[240px] max-w-full" />
+      <address class="mt-8 space-y-4 not-italic">
+        <a href={settings.mapsUrl} target="_blank" rel="noopener" class="block max-w-[360px] text-[15px] leading-relaxed text-white/75 transition hover:text-white">{settings.address}</a>
+        <span class="block text-[15px] text-white/75">Telp. {settings.phone}</span>
+        <a href={`mailto:${settings.email}`} class="block text-[15px] text-white/75 transition hover:text-white">Email {settings.email}</a>
       </address>
     </div>
-    <nav aria-label="Tautan halaman" class="md:pt-2">
-      <ul class="space-y-6">
+    <nav aria-label="Tautan halaman">
+      <p class={colHeading}>Halaman</p>
+      <ul class="mt-6 space-y-4">
         {pageLinks.map((link) => (
-          <li><a href={link.href} class="text-[15px] font-medium text-[#33373D] hover:text-navy">{link.label}</a></li>
+          <li><a href={link.href} class="text-[15px] font-medium text-white/75 transition hover:text-white">{link.label}</a></li>
         ))}
       </ul>
     </nav>
-    <nav aria-label="Tautan sosial" class="md:pt-2">
-      <ul class="space-y-5">
+    <nav aria-label="Tautan sosial">
+      <p class={colHeading}>Terhubung</p>
+      <ul class="mt-6 space-y-4">
         {socialLinks.map((link) => (
           <li>
-            <a href={link.href} target="_blank" rel="noopener" class="flex items-center gap-4 text-[15px] font-semibold uppercase text-[#0133B7] hover:text-orange">
-              <span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-navy text-white">
+            <a href={link.href} target="_blank" rel="noopener" class="group flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.12em] text-white/75 transition hover:text-white">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 transition group-hover:border-orange group-hover:bg-orange">
                 <svg viewBox={icons[link.label].viewBox} class="h-4 w-4 fill-current" aria-hidden="true"><path d={icons[link.label].path}></path></svg>
               </span>
               {link.label}
@@ -63,9 +61,10 @@ const year = 2025;
       </ul>
     </nav>
   </div>
-  <div class="bg-navy">
-    <div data-anim="fadeIn" class="flex flex-col items-center justify-between gap-2 px-6 py-8 text-sm font-semibold text-[#F5F5F5] md:flex-row">
+  <div class="border-t border-white/10">
+    <div data-anim="fadeIn" class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-[13px] font-medium text-white/60 md:flex-row">
       <p>&copy; {year} Sekolah Perhotelan Internasional. All rights reserved.</p>
+      <p class="font-heading text-[13px] font-semibold text-white/60">Caring your future</p>
     </div>
   </div>
 </footer>

@@ -1,12 +1,11 @@
 ---
-// Live's Elementor section divider: 1px solid navy, 1140px boxed width, centered.
-// The wrapper breaks out of any constrained parent container (same technique as the
-// career-program gradient card) so the rule is always viewport-centered at 1140px.
-// Live rhythm (probed): ~81px divider→next heading (sections carry 56px padding, so
-// the divider adds 25px each side); pre-CTA dividers pass a larger bottom margin.
+// Section break: a small centered three-crest wave (the voyage motif) instead of
+// a full-width rule — quiet, nautical, and it keeps vertical rhythm.
 interface Props { class?: string }
 const { class: className = 'my-[25px]' } = Astro.props;
 ---
-<div class:list={['mx-[calc(50%-50vw)] w-screen', className]}>
-  <hr class="mx-auto w-[calc(100%-2rem)] max-w-[1140px] border-t border-navy" aria-hidden="true" />
+<div class:list={['flex justify-center', className]} aria-hidden="true">
+  <svg viewBox="0 0 96 12" class="h-3 w-24 text-navy/25" fill="none">
+    <path d="M2 8c8-8 16-8 24 0s16 8 24 0 16-8 24 0 16 8 20 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+  </svg>
 </div>

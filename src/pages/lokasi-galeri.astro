@@ -21,31 +21,25 @@ const introHtml =
   '<p><b>Lokasi Kampus SPI sangat strategis berada di pusat kota Denpasar</b>, dengan <b>akses jalan raya utama</b> dan dikelilingi berbagai fasilitas yang memudahkan mahasiswa untuk <b>kuliah, bersosialisasi, maupun menikmati waktu luang tanpa harus bepergian jauh !</b></p><p>Di sekitar Kampus SPI tersedia banyak kos-kosan, tempat makan, tempat nongkrong, hingga pusat perbelanjaan ditambah dengan tempat hiburan seperti pantai, mall dan juga taman kota yang nyaman sehingga mahasiswa bisa bersantai setelah kesibukan perkuliahan.</p><p>Gedung utama Kampus SPI dan head office GSP Bali berada di satu gedung yang sama dan SPINERS Garden Villa sebagai tempat praktikum mahasiswa berada di lokasi yang sangat dekat dengan gedung utama Kampus SPI.</p>';
 ---
 <BaseLayout title={page.title} description={page.description}>
-  <!-- Live: 50px/600 hero, underline on "GALERI" only, 1140px band with 10px padding. -->
-  <PageHero
-    title={page.heroTitle}
-    underline="GALERI"
-    class="!px-[10px] !pt-[10px] !pb-[10px] [&_h1]:!font-semibold [&_h1]:!leading-[1.8]"
-  />
+  <PageHero title={page.heroTitle} underline="GALERI" eyebrow="Kampus" />
 
-  <!-- Live intro: 1140px, 18px / 33.43px, #7a7a7a, 28.8px paragraph gap. -->
-  <section class="px-[10px]">
+  <section class="px-4">
     <div
-      class="mx-auto max-w-[1140px] py-[10px] text-lg leading-[1.857] text-body [&_p+p]:mt-[28.8px] [&_b]:font-bold"
+      data-anim="fadeIn"
+      class="mx-auto max-w-4xl text-lg leading-[1.86] text-body [&_b]:font-bold [&_b]:text-navy/80 [&_p+p]:mt-5"
       set:html={introHtml}
     />
   </section>
 
-  <!-- Live: 2-column map cards — heading, 550×300 embed, address below. -->
-  <section class="px-[10px]">
-    <div class="mx-auto grid max-w-[1140px] grid-cols-1 gap-[10px] py-[10px] md:grid-cols-2">
-      {page.sections.map((sec) => (
-        <div class="py-[10px]">
-          <h2 class="mb-[20px] whitespace-pre-line text-[30px] font-semibold leading-[39px] text-navy">
+  <section class="px-4 py-16 md:py-20">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
+      {page.sections.map((sec, i) => (
+        <div class="card card-hover p-6" data-anim="rise" style={`animation-delay:${i * 120}ms`}>
+          <h2 class="mb-5 whitespace-pre-line font-heading text-[24px] font-bold leading-snug tracking-tight text-navy md:text-[27px]">
             {sec.heading}
           </h2>
           <MapEmbed query={sec.mapQuery ?? sec.heading} label={sec.heading.split('\n')[0]} immediate />
-          <p class="mb-[24px] mt-[20px] text-[15px] leading-[27.86px] text-body">{sec.body}</p>
+          <p class="mt-5 text-[15px] leading-[1.86] text-body">{sec.body}</p>
         </div>
       ))}
     </div>
@@ -53,18 +47,17 @@ const introHtml =
 
   <Divider />
 
-  <!-- Live: "GALERI SPI" — underline on GALERI only; 50px/600 centered. -->
-  <section class="px-[10px] pt-[10px]">
-    <div class="mx-auto max-w-[1140px] py-[10px] text-center">
-      <h2 class="font-heading text-[50px] font-semibold leading-[1.8] text-navy">
+  <section class="px-4 pt-16 md:pt-20">
+    <div class="mx-auto max-w-6xl text-center" data-anim="fadeIn">
+      <p class="eyebrow eyebrow-center mb-4 justify-center">Galeri</p>
+      <h2 class="display-2">
         <Underline>GALERI</Underline> SPI
       </h2>
-      <!-- Live IG button: #408bd1, 4px radius, 13px, 7px 14px padding. -->
       <a
         href={s.instagram}
         target="_blank"
         rel="noopener"
-        class="mt-[49px] inline-flex items-center gap-2 rounded bg-[#408bd1] px-[14px] py-[7px] text-[13px] font-normal text-white transition hover:brightness-110"
+        class="btn-navy mt-8 px-6 py-3 text-[14px]"
       >
         <svg viewBox="0 0 448 512" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>
         Follow on Instagram
@@ -72,15 +65,12 @@ const introHtml =
     </div>
   </section>
 
-  <Divider />
-
-  <!-- Live gallery: 1140px, 4 cols, 10px gap, 8 images. -->
-  <section class="px-[10px] pb-[10px]">
-    <div class="mx-auto max-w-[1140px] py-[10px]">
+  <section class="px-4 py-14">
+    <div class="mx-auto max-w-6xl" data-anim="fadeIn">
       <Gallery images={igImages} alt="Galeri Kampus SPI Bali" />
     </div>
   </section>
 
-  <Divider class="mt-[25px] mb-[166px]" />
+  <div class="mt-8 md:mt-24"></div>
   <CtaBand photo />
 </BaseLayout>

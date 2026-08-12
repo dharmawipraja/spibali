@@ -3,21 +3,22 @@ import { Image } from 'astro:assets';
 interface Props { images: ImageMetadata[]; alt: string }
 const { images, alt } = Astro.props;
 ---
-<div class="grid grid-cols-2 gap-[10px] md:grid-cols-4" data-lightbox-gallery>
+<div class="grid grid-cols-2 gap-3 md:grid-cols-4" data-lightbox-gallery>
   {images.map((img, i) => (
     <button
       type="button"
       data-index={i}
       data-src={img.src}
       data-alt={`${alt} ${i + 1}`}
-      class="gallery-thumb relative block aspect-[3/2] cursor-pointer overflow-hidden border-0 bg-transparent p-0"
+      class="gallery-thumb relative block aspect-[3/2] cursor-pointer overflow-hidden rounded-xl border-0 bg-transparent p-0"
     >
-      <Image src={img} alt={`${alt} ${i + 1}`} width={640} class="h-full w-full object-cover" />
-      <!-- Live Elementor gallery hover: 50% black overlay, 800ms transition. -->
+      <Image src={img} alt={`${alt} ${i + 1}`} width={640} class="h-full w-full object-cover transition duration-500" />
       <span
-        class="gallery-thumb-overlay pointer-events-none absolute inset-0 bg-black/0 transition-[background-color] duration-[800ms]"
+        class="gallery-thumb-overlay pointer-events-none absolute inset-0 flex items-center justify-center bg-navy/0 transition duration-300"
         aria-hidden="true"
-      />
+      >
+        <svg viewBox="0 0 512 512" class="h-6 w-6 fill-white opacity-0 transition duration-300" aria-hidden="true"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM184 296c0 13.3 10.7 24 24 24s24-10.7 24-24V232h64c13.3 0 24-10.7 24-24s-10.7-24-24-24H232V120c0-13.3-10.7-24-24-24s-24 10.7-24 24v64H120c-13.3 0-24 10.7-24 24s10.7 24 24 24h64v64z"/></svg>
+      </span>
     </button>
   ))}
 </div>
@@ -126,7 +127,14 @@ const { images, alt } = Astro.props;
 <style>
   .gallery-thumb:hover .gallery-thumb-overlay,
   .gallery-thumb:focus-visible .gallery-thumb-overlay {
-    background-color: rgb(0 0 0 / 0.5);
+    background-color: color-mix(in srgb, var(--color-navy) 45%, transparent);
+  }
+  .gallery-thumb:hover .gallery-thumb-overlay svg,
+  .gallery-thumb:focus-visible .gallery-thumb-overlay svg {
+    opacity: 1;
+  }
+  .gallery-thumb:hover img {
+    transform: scale(1.05);
   }
 </style>
 
