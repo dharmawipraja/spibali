@@ -120,9 +120,23 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     json_response(400, ['success' => false, 'message' => 'Invalid email address']);
 }
 
+// Two sequential SMTP conversations follow; give them more headroom than
+// the default 30s so a slow server degrades to a JSON error, not a fatal.
+set_time_limit(90);
+
 $html = build_pendaftaran_email_html($data);
 $subject = build_pendaftaran_email_subject($data);
 $adminInbox = (string) $config['mail_to'][0];
+
+// Local-dev bypass: 'skip_send' => true in config.php (gitignored) returns the
+// success state without opening any SMTP connection. Never set in production.
+if (!empty($config['skip_send'])) {
+    json_response(200, [
+        'success' => true,
+        'message' => 'skip_send enabled — no email was sent',
+        'success_message' => build_pendaftaran_success_message_html($data),
+    ]);
+}
 
 // Email 1/2 — notification to the SPI Bali inbox(es).
 foreach (array_values($config['mail_to']) as $adminTo) {

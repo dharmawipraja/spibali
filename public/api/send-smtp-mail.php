@@ -41,11 +41,14 @@ function send_smtp_mail(
         return ['ok' => false, 'status' => 503, 'message' => 'Invalid mail_from address in config.php'];
     }
 
+    // Timeouts must stay well below PHP's max_execution_time (default 30s),
+    // otherwise a blocked SMTP port kills the script with a fatal error
+    // before the graceful JSON error below can be returned.
     $socket = @stream_socket_client(
         'tcp://' . $host . ':' . $port,
         $errno,
         $errstr,
-        30,
+        10,
         STREAM_CLIENT_CONNECT,
     );
 
@@ -53,7 +56,7 @@ function send_smtp_mail(
         return ['ok' => false, 'status' => 500, 'message' => 'Could not connect to mail server: ' . $errstr];
     }
 
-    stream_set_timeout($socket, 30);
+    stream_set_timeout($socket, 15);
 
     try {
         smtp_expect($socket, [220]);

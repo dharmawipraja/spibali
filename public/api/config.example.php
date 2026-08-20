@@ -14,4 +14,7 @@ return [
     'smtp_pass' => 'your-16-char-app-password',
     'mail_from' => 'Sekolah Perhotelan Internasional <info.spibali@gmail.com>',
     'mail_to' => ['info.spibali@gmail.com'],
+    // Optional, local dev only: skip SMTP entirely and return the success
+    // state directly (useful when the network blocks outbound SMTP).
+    // 'skip_send' => true,
 ];
