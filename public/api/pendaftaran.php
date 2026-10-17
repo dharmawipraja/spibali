@@ -153,7 +153,9 @@ foreach (array_values($config['mail_to']) as $adminTo) {
     error_log("pendaftaran {$email}: admin {$adminTo} {$adminResult['message']}");
     if (!$adminResult['ok']) {
         // Keep the payload so the registration can be recovered by hand.
-        error_log("pendaftaran {$email}: data {$raw}");
+        // Re-encode instead of logging $raw: json_encode escapes newlines,
+        // so client input cannot forge extra log lines.
+        error_log("pendaftaran {$email}: data " . json_encode($data, JSON_UNESCAPED_UNICODE));
         json_response($adminResult['status'], ['success' => false, 'message' => $adminResult['message']]);
     }
 }
