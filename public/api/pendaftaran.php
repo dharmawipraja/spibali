@@ -7,8 +7,17 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 
+// Log one level above public_html: never web-readable (it holds applicant
+// data) and untouched by the FTP deploy. PHP warnings/fatals land here too.
+// ponytail: no rotation, ~1 line per registration; add when the file gets big.
+ini_set('log_errors', '1');
+ini_set('error_log', dirname(__DIR__, 2) . '/pendaftaran.log');
+
 function json_response(int $status, array $body): never
 {
+    if ($status >= 400) {
+        error_log("pendaftaran {$status}: {$body['message']}");
+    }
     http_response_code($status);
     echo json_encode($body, JSON_UNESCAPED_UNICODE);
     exit;
@@ -141,7 +150,10 @@ if (!empty($config['skip_send'])) {
 // Email 1/2 — notification to the SPI Bali inbox(es).
 foreach (array_values($config['mail_to']) as $adminTo) {
     $adminResult = send_smtp_mail($config, $adminTo, $subject, $html, $email);
+    error_log("pendaftaran {$email}: admin {$adminTo} {$adminResult['message']}");
     if (!$adminResult['ok']) {
+        // Keep the payload so the registration can be recovered by hand.
+        error_log("pendaftaran {$email}: data {$raw}");
         json_response($adminResult['status'], ['success' => false, 'message' => $adminResult['message']]);
     }
 }
@@ -149,13 +161,14 @@ foreach (array_values($config['mail_to']) as $adminTo) {
 // Email 2/2 — formulir to the applicant, with the pendaftaran-ulang intro.
 // Non-fatal: SPI already has the data, so a bad applicant inbox must not
 // turn the registration into an error.
-send_smtp_mail(
+$applicantResult = send_smtp_mail(
     $config,
     $email,
     $subject,
     build_pendaftaran_email_applicant_html($data),
     $adminInbox,
 );
+error_log("pendaftaran {$email}: applicant {$applicantResult['message']}");
 
 json_response(200, [
     'success' => true,
